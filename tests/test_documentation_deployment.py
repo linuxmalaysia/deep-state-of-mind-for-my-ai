@@ -16,7 +16,7 @@ sync:
    entries in the "Key Documents" table.
 3. `llms.txt` references both GitHub Pages and GitBook.
 4. Several governance documents (`AI-MASTER-PROTOCOL.md`,
-   `DSOM-EFFICIENCY-PROTOCOLS.md`, `DSOM-TOKEN-EFFICIENCY-REPORT.md`,
+   `DSOM-EFFICIENCY-PROTOCOLS.md`,
    `OPERATIONAL-SOVEREIGNTY.md`, `PERSONALIZATION.md`) reference both hosts.
 5. `.agents/skills/publish-to-blogger/SKILL.md` updates both its prose
    instructions and its embedded HTML snippet to link to both hosts.
@@ -71,8 +71,7 @@ READTHEDOCS_URL = "https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest
 GOVERNANCE_DOCS_WITH_BOTH_LINKS = [
     REPO_ROOT / "docs" / "governance" / "AI-MASTER-PROTOCOL.md",
     REPO_ROOT / "docs" / "governance" / "DSOM-EFFICIENCY-PROTOCOLS.md",
-    REPO_ROOT / "docs" / "governance" / "DSOM-TOKEN-EFFICIENCY-REPORT.md",
-    REPO_ROOT / "docs" / "governance" / "OPERATIONAL-SOVEREIGNTY.md",
+        REPO_ROOT / "docs" / "governance" / "OPERATIONAL-SOVEREIGNTY.md",
     REPO_ROOT / "docs" / "PERSONALIZATION.md",
 ]
 
@@ -515,8 +514,7 @@ class EfficiencyDocsFileSpecificTests(unittest.TestCase):
 
     PATHS = [
         REPO_ROOT / "docs" / "governance" / "DSOM-EFFICIENCY-PROTOCOLS.md",
-        REPO_ROOT / "docs" / "governance" / "DSOM-TOKEN-EFFICIENCY-REPORT.md",
-    ]
+            ]
 
     def test_gitbook_line_matches_expected_format(self):
         expected_line = f"- **GitBook:** [DSOM GitBook Documentation]({GITBOOK_URL})"
