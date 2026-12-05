@@ -43,7 +43,7 @@ Adopting the DSOM protocol into any new or existing project delivers four transf
 
 | Core Capability / Benefit | How DSOM Achieves It | Empirical Impact / Value |
 | :--- | :--- | :--- |
-| **1. 98%+ Token &amp; Cost Reduction** | **OKF YAML Frontmatter** + **Native OpenWiki (`./openwiki/`)** pre-distill codebase structures into lightweight metadata and 10 concept nodes. | AI agents search metadata in ~50 tokens instead of loading 500,000+ raw code tokens into context windows. |
+| **1. Token &amp; Cost Reduction** | **OKF YAML Frontmatter** + **Native OpenWiki (`./openwiki/`)** pre-distill codebase structures into lightweight metadata and 10 concept nodes. | AI agents search metadata before loading full files into context windows. |
 | **2. Zero Memory Loss Across Sessions** | **Spatial Memory (`.agents/brain/`)** records session walkthrough anchors (`task.md`, `walkthrough.md`, `palace_registry.md`). | AI digital twins (Gemini, Jules, Claude) reanimate instantly with exact past mental state across chat reboots. |
 | **3. Zero-Binary &amp; Zero-Cost Portability** | Native Python scripts (**`uv run python tools/openwiki_emulator.py`**) replace heavy Node.js binaries and third-party APIs. | Bypasses `NODE_MODULE_VERSION` native compilation crashes, UAC elevation hangs, 135 MB bloat, and LLM API rate limits. |
 | **4. Multi-Agent Cognitive Alignment** | **27 Constitutional AI Laws (`AGENTS.md`)** + **FastMCP Knowledge Server (`tools/mcp/server.py`)**. | Google Jules, Antigravity, Cursor, and Claude Desktop share identical rules, security guardrails, and test contracts. |
@@ -747,7 +747,7 @@ Once Step 6 is complete, the AI knows:
 | [`docs/governance/AI-SKILL-ARCHITECTURE.md`](docs/governance/AI-SKILL-ARCHITECTURE.md) | ⚙️ AI Skill Architecture — Progressive Disclosure &amp; Semantic Routing mechanics |
 | [`docs/governance/DSOM-ARCHITECTURE-ANALYSIS.md`](docs/governance/DSOM-ARCHITECTURE-ANALYSIS.md) | 🏗️ Architecture Analysis — Codebase and Structural breakdown of the framework |
 | [`docs/governance/ZERO-GLOBAL-MEMORY.md`](docs/governance/ZERO-GLOBAL-MEMORY.md) | 🧠 Zero-Global Memory — The Sovereign AI Memory Architecture &amp; Cognitive Flow |
-| [`docs/governance/DSOM-TOKEN-PERFORMANCE-PLAYBOOK.md`](docs/governance/DSOM-TOKEN-PERFORMANCE-PLAYBOOK.md) | ⚡ Token Efficiency Playbook — Benchmarks proving 96.23% context reduction |
+| [`docs/governance/DSOM-TOKEN-PERFORMANCE-PLAYBOOK.md`](docs/governance/DSOM-TOKEN-PERFORMANCE-PLAYBOOK.md) | ⚡ Token Efficiency Playbook — Token efficiency playbook |
 | [`docs/governance/BYTE-CAPPED-EXECUTION-FRAMEWORK.md`](docs/governance/BYTE-CAPPED-EXECUTION-FRAMEWORK.md) | 🛡️ Byte-Capped Execution — Circuit breaker preventing context flooding |
 | [`docs/governance/AUTOMATION-AUDIT-LIST.md`](docs/governance/AUTOMATION-AUDIT-LIST.md) | 📋 Automation Audit Ledger — Comprehensive index of all execution scripts |
 | [`docs/governance/PYTHON-UV-ENVIRONMENT-GUIDE.md`](docs/governance/PYTHON-UV-ENVIRONMENT-GUIDE.md) | 🐍 Python UV Guide — Governance policy for isolated Python environments |
@@ -1412,7 +1412,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Knowledge-First Protocol Embedded as Entry Point:** Elevated the Knowledge-First Discovery Protocol to the 11th Entry Point in `START-HERE.md` and explicitly mandated its inclusion in `docs/HOWTO-CLONE-DSOM-PROJECT.md` to ensure it operates as the baseline cognitive engine for all new DSOM clones.
 - **Temporal Knowledge Verification (Rule 21):** Established a mandate requiring AI agents to check OKF document timestamps. If deemed stale, the AI must cross-reference external sources, compare findings, and await human verification before executing or modifying knowledge.
 - **Local Knowledge-First Protocol (Rule 20):** Mandated that the AI must perform OKF frontmatter search via `grep_search` on `.agents/brain/` and `docs/` before issuing exploratory terminal commands, formalizing context preservation prior to node execution.
-- **Token Efficiency &amp; Byte-Capped Execution:** Engineered the `dsom-token-calculator` AI skill and documented proofs showing DSOM Progressive Disclosure saves 96% of context tokens.
+- **Token Efficiency &amp; Byte-Capped Execution:** Engineered the `dsom-token-calculator` AI skill and documented proofs showing DSOM Progressive Disclosure is intended to reduce context token use.
 - **Android Termux Extrapolation:** Benchmarked Android FUSE latency directly (`tools/bench_brain.py`) to map expected mobile pipelines.
 - **Cognitive Flow Map:** Injected a visual Mermaid mapping into `ZERO-GLOBAL-MEMORY.md` to diagram Sovereign AI memory retrieval.
 
@@ -4506,7 +4506,7 @@ resource: "file:///docs/governance/DSOM-TOKEN-PERFORMANCE-PLAYBOOK.md"
 
 ## Abstract
 
-With this playbook, any new or existing DSOM project inherits the complete token efficiency architecture proven in the `deep-state-of-mind-for-my-ai` baseline repository. The core finding: **DSOM's Progressive Disclosure, OKF frontmatter tagging, and Byte-Capped Executions reduce per-session context consumption by 96.23%** versus monolithic document loading strategies.
+With this playbook, any new or existing DSOM project inherits the complete token efficiency architecture proven in the `deep-state-of-mind-for-my-ai` baseline repository. DSOM's Progressive Disclosure, OKF frontmatter tagging, and Byte-Capped Executions are intended to reduce per-session context consumption.
 
 ---
 
