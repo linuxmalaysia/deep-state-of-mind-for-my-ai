@@ -214,7 +214,7 @@ Because all memory is in Git, not in the AI:
 
 ## 6. The Token Efficiency Connection
 
-Zero-Global Memory directly enables the DSOM token efficiency gains (96.23% reduction) because:
+Zero-Global Memory supports DSOM token efficiency because:
 
 1. **Bounded loads**, only declared files are ever loaded; no speculative reads.
 2. **OKF frontmatter routing**, the `topics:` tag on every `SKILL.md` means skill discovery costs ~375 tokens instead of ~14,400 tokens (full bodies).
@@ -253,7 +253,7 @@ Without Zero-Global Memory, there is no mechanism to enforce any of this discipl
 | Document | Description |
 |---|---|
 | [AGENTS.md](https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/.agents/AGENTS.md) | Core rulebook: Rules 1, 8, 10, 18 governing memory architecture. |
-| [DSOM-TOKEN-PERFORMANCE-PLAYBOOK.md](DSOM-TOKEN-PERFORMANCE-PLAYBOOK) | Token efficiency playbook showing how Zero-Global Memory enables 96.23% context reduction. |
+| [DSOM-TOKEN-PERFORMANCE-PLAYBOOK.md](DSOM-TOKEN-PERFORMANCE-PLAYBOOK) | Token efficiency playbook for Zero-Global Memory. |
 | [BYTE-CAPPED-EXECUTION-FRAMEWORK.md](BYTE-CAPPED-EXECUTION-FRAMEWORK.md) | Circuit breaker enforcement preventing context flooding. |
 | [DSOM-INGESTION-LATENCY-ARCHITECTURE.md](DSOM-INGESTION-LATENCY-ARCHITECTURE) | Empirical benchmarks: local OKF reads vs. remote RAG latency. |
 | [DSOM-EPISODIC-RECORD-TEMPLATE.md](../DSOM-EPISODIC-RECORD-TEMPLATE.md) | Canonical template for the session anchor serialisation format. |
