@@ -109,7 +109,7 @@ status: "active"
 ```
 
 **Why this forces AI to honor DSOM:**
-- AI crawlers read `topics:` in sub-millisecond grep passes rather than reading full document bodies (98% token reduction).
+- AI crawlers read `topics:` in sub-millisecond grep passes rather than reading full document bodies .
 - Trust signals (`verified: true`, `sources: [...]`) explicitly inform the AI which files are authoritative.
 
 ---
@@ -196,7 +196,7 @@ downstream-client-repo/
 |:---|:---|:---|
 | **Multi-AI Collaboration** | Agents overwrite each other's work and lose context. | All agents synchronize through `.agents/brain/` and `[DSOM EPISODIC RECORD]`. |
 | **New Developer Onboarding** | Days spent reading outdated wikis and chat logs. | Minutes to understand state via `START-HERE.md` and `task.md`. |
-| **Token Consumption** | Re-uploading entire codebases on every chat prompt. | 98% token reduction via OKF metadata and spatial memory. |
+| **Token Consumption** | Re-uploading entire codebases on every chat prompt. | OKF metadata and spatial memory limit re-reading. |
 | **Security & Cleanliness** | Leaked API keys and rogue files cluttering the root. | Blocked deterministically by `guardrails-ai-dsom`. |
 | **Vendor Independence** | Locked into a single AI tool's proprietary memory. | Sovereign Git-native memory accessible by ANY AI model. |
 

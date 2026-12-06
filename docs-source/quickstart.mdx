@@ -53,7 +53,7 @@ Adopting the DSOM protocol into any new or existing project delivers four transf
 
 | Core Capability / Benefit | How DSOM Achieves It | Empirical Impact / Value |
 | :--- | :--- | :--- |
-| **1. 98%+ Token & Cost Reduction** | **OKF YAML Frontmatter** + **Native OpenWiki (`./openwiki/`)** pre-distil codebase structures into lightweight metadata and 10 concept nodes. | AI agents search metadata in ~50 tokens instead of loading 500,000+ raw code tokens into context windows. |
+| **1. Token & Cost Reduction** | **OKF YAML Frontmatter** + **Native OpenWiki (`./openwiki/`)** pre-distil codebase structures into lightweight metadata and 10 concept nodes. | AI agents search metadata in ~50 tokens instead of loading 500,000+ raw code tokens into context windows. |
 | **2. Zero Memory Loss Across Sessions** | **Spatial Memory (`.agents/brain/`)** records session walkthrough anchors (`task.md`, `walkthrough.md`, `palace_registry.md`). | AI digital twins (Gemini, Jules, Claude) reanimate instantly with exact past mental state across chat reboots. |
 | **3. Zero-Binary & Zero-Cost Portability** | Native Python scripts (**`uv run python tools/openwiki_emulator.py`**) replace heavy Node.js binaries and third-party APIs. | Bypasses `NODE_MODULE_VERSION` native compilation crashes, UAC elevation hangs, 135 MB bloat, and LLM API rate limits. |
 | **4. Multi-Agent Cognitive Alignment** | **27 Constitutional AI Laws (`AGENTS.md`)** + **FastMCP Knowledge Server (`tools/mcp/server.py`)**. | Google Jules, Antigravity, Cursor, and Claude Desktop share identical rules, security guardrails, and test contracts. |
@@ -219,7 +219,7 @@ To configure your AI client, point it to our `uv`-managed server script:
 
 **Read This First:** [`OKF-ADOPTION-GUIDE.md`](OKF-ADOPTION-GUIDE) (Live URL: [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/OKF-ADOPTION-GUIDE/`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/OKF-ADOPTION-GUIDE/))
 
-**Why it matters:** OKF is Google Cloud's vendor-neutral specification that powers DSOM's spatial memory architecture (`.agents/brain/` and `.agents/skills/`). It achieves 98%+ token compression, enables progressive disclosure directory routing, and preserves persistent memory across AI agent reboots.
+**Why it matters:** OKF is Google Cloud's vendor-neutral specification that powers DSOM's spatial memory architecture (`.agents/brain/` and `.agents/skills/`). It enables progressive disclosure directory routing, and preserves persistent memory across AI agent reboots.
 
 > [!IMPORTANT]
 > **Adoption & Migration Rule for Downstream Projects:**

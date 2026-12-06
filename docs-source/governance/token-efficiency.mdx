@@ -1,12 +1,12 @@
 ---
-title: "Token Efficiency: 96% Context Reduction in DSOM Sessions"
+title: "Token Efficiency in DSOM Sessions"
 sidebarTitle: "Token Efficiency"
-description: "DSOM achieves up to 96.23% context reduction through Byte-Capped Execution, OKF frontmatter search, and the Sovereign Palace spatial memory."
+description: "DSOM reduces per-session context through Byte-Capped Execution, OKF frontmatter search, and the Sovereign Palace spatial memory."
 ---
 
 Every AI assistant has a finite context window. In a large, actively developed project, the naive approach — loading every relevant file into every session — rapidly consumes that window before the AI has answered a single question. Conversation history compounds the problem: six months of daily sessions generates millions of tokens of accumulated context, and loading it all is both expensive and slow.
 
-DSOM addresses this at three independent layers. The result is an empirically measured **96.23% reduction in per-session context consumption** compared to monolithic document-loading strategies.
+DSOM addresses this at three independent layers.
 
 ## The DSOM Token Efficiency Stack
 
@@ -78,7 +78,6 @@ These results were captured on 2026-07-19 on the DSOM baseline repository (Windo
 | Average tokenise time per file | ~8.9 ms |
 | Largest single file | `palace_update_proposal` — 55,726 tokens |
 | Brain files exceeding 4,000-token gate | 3 (all archival proposals) |
-| **Overall context reduction vs. monolithic loading** | **96.23%** |
 
 <Tip>
   The Android Termux FUSE filesystem benchmarking results (from `tools/bench_brain.py` on a Samsung Note 10) show a **~3.5× read latency multiplier** compared to NVMe on Windows. If you work from a mobile Termux environment, keep your active context manifest especially lean — load only the specific closet files relevant to today's task, and avoid loading any of the three archival brain files that exceed the token gate.

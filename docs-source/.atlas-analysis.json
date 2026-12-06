@@ -99,7 +99,7 @@
     "17 pre-built AI Agent Skills (dsom-bootstrap, dsom-project-cloner, okf-frontmatter-injector, etc.)",
     "Cross-platform: Linux/WSL2 shell scripts + Windows PowerShell equivalents for every tool",
     "Provider-agnostic: works with Gemini, Claude, Copilot, ChatGPT, and local LLMs",
-    "Native OpenWiki Python emulator — zero Node.js dependency, 98%+ token cost reduction",
+    "Native OpenWiki Python emulator — zero Node.js dependency, token cost reduction",
     "FastMCP Knowledge Server for Claude Desktop and Cursor integration",
     "OKF (Open Knowledge Format) v0.1 YAML frontmatter standard for all documentation",
     "Privacy Guardian — scans manifests for leaked IPs, keys, tokens before sharing",
