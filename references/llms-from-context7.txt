@@ -202,6 +202,22 @@ sudo apt install ansible
 
 --------------------------------
 
+### DSOM Commit Examples
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/tools/git-ritual.mdx
+
+Various examples demonstrating the application of the DSOM commit convention across different types of changes.
+
+```text
+feat(brain): add Mental Anchor for Session 42 [Phase-3/v10.4]
+fix(playbooks): correct nginx vhost path [Phase-2]
+docs(palace): add wing_operations closet summary
+chore(brain): update task.md for EOD — mark Phase-3 tasks complete
+refactor(ansible): extract common hardening to roles/common [Phase-2/v9.8]
+```
+
+--------------------------------
+
 ### OKF Frontmatter Example
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/llms-full.txt
@@ -216,22 +232,6 @@ title: "Reference: refactor_okf.py"
 timestamp: "2026-08-13T12:00:00Z"
 topics: ["dsom", "reference", "okf", "refactor"]
 ---
-```
-
---------------------------------
-
-### DSOM Commit Examples
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/tools/git-ritual.mdx
-
-Various examples demonstrating the application of the DSOM commit convention across different types of changes.
-
-```text
-feat(brain): add Mental Anchor for Session 42 [Phase-3/v10.4]
-fix(playbooks): correct nginx vhost path [Phase-2]
-docs(palace): add wing_operations closet summary
-chore(brain): update task.md for EOD — mark Phase-3 tasks complete
-refactor(ansible): extract common hardening to roles/common [Phase-2/v9.8]
 ```
 
 --------------------------------
@@ -413,22 +413,6 @@ ls -la .agents/brain/wings/
 
 --------------------------------
 
-### Initialise the Knowledge Graph
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/tools/openwiki-usage.mdx
-
-Run this command to perform a full rebuild of the knowledge graph from scratch. Use it during initial setup or after major documentation restructuring.
-
-```bash
-uv run --with pyyaml python tools/openwiki_emulator.py --init
-```
-
-```powershell
-uv run --with pyyaml python tools/openwiki_emulator.py --init
-```
-
---------------------------------
-
 ### Decision Log Example
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/governance/research-reasoning-gap.mdx
@@ -442,6 +426,22 @@ A concrete example of a decision log entry detailing network configuration choic
  Reason: Nodes need routable IPs for cluster discovery. Bridge caused split-brain 
           under 3-node load test on 2026-03-15.
  Context: Revisit if we move to Kubernetes (CNI handles this differently)."
+```
+
+--------------------------------
+
+### Initialise the Knowledge Graph
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/tools/openwiki-usage.mdx
+
+Run this command to perform a full rebuild of the knowledge graph from scratch. Use it during initial setup or after major documentation restructuring.
+
+```bash
+uv run --with pyyaml python tools/openwiki_emulator.py --init
+```
+
+```powershell
+uv run --with pyyaml python tools/openwiki_emulator.py --init
 ```
 
 --------------------------------
@@ -566,23 +566,19 @@ Example output confirming the repository is up to date.
 
 --------------------------------
 
-### Active Context Manifest Configuration
+### Execute the 6-Step Boot Checklist
 
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/governance/ZERO-GLOBAL-MEMORY.md
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/README.md
 
-Example of the manifest file used to selectively load files into the AI context.
+Follow these steps in order to initialize a new DSOM project and establish the AI's cognitive state.
 
-```markdown
-## Active Files
-
-- .agents/brain/task.md
-- .agents/brain/walkthrough.md
-- .agents/brain/palace_registry.md
-- .agents/brain/wings/wing_dsom_core/hall_facts/room_tooling/closet.md
-
-## Excluded (Archival — load via view_file with line ranges only)
-
-# palace_update_proposal files: 30,000–55,000 tokens each
+```text
+[ ] 1. Clone and run template-reset.sh
+[ ] 2. Run init-brain.sh
+[ ] 3. Fill in docs/AI-COGNITIVE-TWIN-PROTOCOL.md (ALL [PLACEHOLDER] fields)
+[ ] 4. Run HOWTO-SETUP-ANSIBLE-BASELINE.md (infra projects)
+[ ] 5. Run audit-pre-flight.sh — confirm all PASS
+[ ] 6. Run reanimate.sh — upload manifest to AI — get Handshake
 ```
 
 --------------------------------
@@ -603,19 +599,23 @@ uv run --with pyyaml --with pytest --with mcp==1.2.1 --with fastmcp pytest tests
 
 --------------------------------
 
-### Execute the 6-Step Boot Checklist
+### Active Context Manifest Configuration
 
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/README.md
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/governance/ZERO-GLOBAL-MEMORY.md
 
-Follow these steps in order to initialize a new DSOM project and establish the AI's cognitive state.
+Example of the manifest file used to selectively load files into the AI context.
 
-```text
-[ ] 1. Clone and run template-reset.sh
-[ ] 2. Run init-brain.sh
-[ ] 3. Fill in docs/AI-COGNITIVE-TWIN-PROTOCOL.md (ALL [PLACEHOLDER] fields)
-[ ] 4. Run HOWTO-SETUP-ANSIBLE-BASELINE.md (infra projects)
-[ ] 5. Run audit-pre-flight.sh — confirm all PASS
-[ ] 6. Run reanimate.sh — upload manifest to AI — get Handshake
+```markdown
+## Active Files
+
+- .agents/brain/task.md
+- .agents/brain/walkthrough.md
+- .agents/brain/palace_registry.md
+- .agents/brain/wings/wing_dsom_core/hall_facts/room_tooling/closet.md
+
+## Excluded (Archival — load via view_file with line ranges only)
+
+# palace_update_proposal files: 30,000–55,000 tokens each
 ```
 
 --------------------------------
@@ -1757,18 +1757,6 @@ lookup gw.api.openshift.io on 127.0.0.53:53: no such host"
 
 --------------------------------
 
-### Confirm Initialisation Output
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/tools/openwiki-usage.mdx
-
-Expected confirmation message after running the initialization command.
-
-```text
-[OpenWiki Emulator] Successfully updated ./openwiki/ structure.
-```
-
---------------------------------
-
 ### Execute OpenWiki via Native Python Emulator
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/governance/OPENWIKI-INTEGRATION-GUIDE.md
@@ -1777,6 +1765,18 @@ Use this command for local development, CI/CD pipelines, and environments withou
 
 ```bash
 uv run --with pyyaml python tools/openwiki_emulator.py
+```
+
+--------------------------------
+
+### Confirm Initialisation Output
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/tools/openwiki-usage.mdx
+
+Expected confirmation message after running the initialization command.
+
+```text
+[OpenWiki Emulator] Successfully updated ./openwiki/ structure.
 ```
 
 --------------------------------
@@ -2531,19 +2531,6 @@ if __name__ == "__main__":
 
 --------------------------------
 
-### Execute Start-of-Day (SOD) Automation
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/llms-full.txt
-
-Run the SOD script on T2 (Linux/WSL2) to initialize the daily workflow.
-
-```bash
-# On T2 (Linux/WSL2) — Run this first every morning
-bash tools/sod-palace.sh  # (Windows: .\tools\sod-palace.ps1)
-```
-
---------------------------------
-
 ### Implement OpenWiki Emulator in Python
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/governance/openwiki-integration-guide.mdx
@@ -2604,6 +2591,19 @@ def main():
 
 if __name__ == "__main__":
     main()
+```
+
+--------------------------------
+
+### Execute Start-of-Day (SOD) Automation
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/llms-full.txt
+
+Run the SOD script on T2 (Linux/WSL2) to initialize the daily workflow.
+
+```bash
+# On T2 (Linux/WSL2) — Run this first every morning
+bash tools/sod-palace.sh  # (Windows: .\tools\sod-palace.ps1)
 ```
 
 --------------------------------
@@ -3325,6 +3325,20 @@ Your distilled knowledge here.
 
 --------------------------------
 
+### Consolidate Context Prompt
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/ai-setup/claude.mdx
+
+Use this prompt at the end of a session to update task and walkthrough documentation files.
+
+```text
+We are ending the session. Update .agents/brain/task.md — mark completed tasks [x]
+and set tomorrow's targets [ ]. Update .agents/brain/walkthrough.md with today's
+Mental Anchor.
+```
+
+--------------------------------
+
 ### DSOM Meta-Prompt Configuration
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/HOWTO-CREATE-DSOM-GEMINI-GEM.md
@@ -3354,20 +3368,6 @@ You are operating under the DSOM Framework for Gemini. Your core functions are c
 - Conclude major milestones by generating a compact summary block strictly labeled: "[DSOM EPISODIC RECORD]". 
 - Instruct the user to save this record so it can be pasted into the next chat session to restore your exact mental state instantly.
 
-```
-
---------------------------------
-
-### Consolidate Context Prompt
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/ai-setup/claude.mdx
-
-Use this prompt at the end of a session to update task and walkthrough documentation files.
-
-```text
-We are ending the session. Update .agents/brain/task.md — mark completed tasks [x]
-and set tomorrow's targets [ ]. Update .agents/brain/walkthrough.md with today's
-Mental Anchor.
 ```
 
 --------------------------------
@@ -3903,20 +3903,6 @@ okf-sqlite produce --db ./app.db --out ./catalog --profile
 
 --------------------------------
 
-### Automated Push to Production
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/mintlify-docs-compiler.mdx
-
-Git commands to stage, commit, and push documentation updates to the main branch.
-
-```bash
-git add docs/ docs-source/ .agents/skills/
-git commit -m "docs: update sovereign guides and regenerate mdx tree"
-git push origin main
-```
-
---------------------------------
-
 ### CLI Operations
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/reference/openwiki_emulator.md
@@ -3938,19 +3924,16 @@ Commands to initialize, update, search, and export the OpenWiki documentation wo
 
 --------------------------------
 
-### Configure GitHub Copilot Instructions
+### Automated Push to Production
 
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/governance/multi-agent.mdx
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/mintlify-docs-compiler.mdx
 
-Define DSOM compliance requirements within the .github/copilot-instructions.md file to ensure the agent adheres to Advisory Mode.
+Git commands to stage, commit, and push documentation updates to the main branch.
 
-```text
-# .github/copilot-instructions.md
-
-YOU ARE A DSOM-COMPLIANT AGENT.
-BEFORE ANSWERING, READ: docs/AI-MASTER-PROTOCOL.md
-FOLLOW: docs/PERSONALIZATION.md
-CRITICAL: Advisory Mode only. Do not execute commands on remote nodes.
+```bash
+git add docs/ docs-source/ .agents/skills/
+git commit -m "docs: update sovereign guides and regenerate mdx tree"
+git push origin main
 ```
 
 --------------------------------
@@ -3965,6 +3948,23 @@ Create empty brain artifacts to prevent startup warnings.
 mkdir -p .agents/brain
 echo "# 📝 Task List" > .agents/brain/task.md
 echo "# 🚶 Session Walkthrough" > .agents/brain/walkthrough.md
+```
+
+--------------------------------
+
+### Configure GitHub Copilot Instructions
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/governance/multi-agent.mdx
+
+Define DSOM compliance requirements within the .github/copilot-instructions.md file to ensure the agent adheres to Advisory Mode.
+
+```text
+# .github/copilot-instructions.md
+
+YOU ARE A DSOM-COMPLIANT AGENT.
+BEFORE ANSWERING, READ: docs/AI-MASTER-PROTOCOL.md
+FOLLOW: docs/PERSONALIZATION.md
+CRITICAL: Advisory Mode only. Do not execute commands on remote nodes.
 ```
 
 --------------------------------
@@ -4277,6 +4277,26 @@ bash tools/palace-sync.sh --backfill
 
 --------------------------------
 
+### Troubleshoot Connectivity and Dependencies
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/reference-architectures/HOWTO-SETUP-ANSIBLE-BASELINE.md
+
+Commands for resolving common SSH connectivity issues and missing Python interpreter errors on target nodes.
+
+```bash
+ssh-copy-id [USER]@[HOST]
+```
+
+```bash
+sudo apt install -y python3
+```
+
+```bash
+sudo dnf install -y python3
+```
+
+--------------------------------
+
 ### Configure Declarative Guardrails
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/governance/BYTE-CAPPED-EXECUTION-FRAMEWORK.md
@@ -4297,26 +4317,6 @@ timestamp: 2026-07-18T14:52:39Z
 
 - Trigger this skill dynamically before any output loop that handles extensive datasets or raw configurations.
 - If payload calculations return totals greater than **4000 tokens**, the system must block raw screen serialization and switch to targeted `view_file` calls or chunked reading.
-```
-
---------------------------------
-
-### Troubleshoot Connectivity and Dependencies
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/reference-architectures/HOWTO-SETUP-ANSIBLE-BASELINE.md
-
-Commands for resolving common SSH connectivity issues and missing Python interpreter errors on target nodes.
-
-```bash
-ssh-copy-id [USER]@[HOST]
-```
-
-```bash
-sudo apt install -y python3
-```
-
-```bash
-sudo dnf install -y python3
 ```
 
 --------------------------------
@@ -5105,6 +5105,23 @@ Define the MCP server in the workspace's .vscode/mcp.json file for use with GitH
 
 --------------------------------
 
+### Clone and Reset Project Template
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/README.md
+
+Clones the repository and executes the reset script to clear existing history and brain files for a new project.
+
+```bash
+# Clone the DSOM skeleton
+git clone https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai.git my-new-project
+cd my-new-project
+
+# Reset for your new project (clears old Git history and brain files)
+bash tools/template-reset.sh
+```
+
+--------------------------------
+
 ### Use DSOM Validators in Standalone Mode
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/tools/guardrails-ai-dsom/README.md
@@ -5128,23 +5145,6 @@ cred_val = GuardrailsCredentialGuardian()
 res = cred_val.validate("Here is my secret token: ghp_123456789012345678901234567890123456")
 if not res.is_valid:
     print(f"Blocked: {res.error_message}")
-```
-
---------------------------------
-
-### Clone and Reset Project Template
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/README.md
-
-Clones the repository and executes the reset script to clear existing history and brain files for a new project.
-
-```bash
-# Clone the DSOM skeleton
-git clone https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai.git my-new-project
-cd my-new-project
-
-# Reset for your new project (clears old Git history and brain files)
-bash tools/template-reset.sh
 ```
 
 --------------------------------
@@ -5262,6 +5262,18 @@ Run the hibernation verification tool to ensure all tasks are completed and cont
 
 --------------------------------
 
+### Perform Dry-Run Synchronization
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/README.md
+
+Execute a dry-run of the documentation sync script locally to verify changes before committing.
+
+```bash
+DOCS_REPO_TOKEN=<pat> python scripts/sync_docs.py --dry-run
+```
+
+--------------------------------
+
 ### Run OKF frontmatter enforcement via CLI
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/reference/apply_okf_frontmatter.md
@@ -5272,18 +5284,6 @@ Executes the tool against a specified directory to scan and standardize Markdown
 # Scan and standardise files in a target directory (defaults to current directory)
 
 uv run python tools/apply_okf_frontmatter.py docs/
-```
-
---------------------------------
-
-### Perform Dry-Run Synchronization
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/README.md
-
-Execute a dry-run of the documentation sync script locally to verify changes before committing.
-
-```bash
-DOCS_REPO_TOKEN=<pat> python scripts/sync_docs.py --dry-run
 ```
 
 --------------------------------
@@ -5484,18 +5484,6 @@ git merge dsom-onboarding-YYYY-MM-DD-HHMMSS
 
 --------------------------------
 
-### Automated Ansible SOD Execution
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/CLAUDE-SETUP.md
-
-Use this command to run the automated Start-of-Day ritual via Ansible.
-
-```bash
-bash tools/sod-palace.sh  # (Windows: .\tools\sod-palace.ps1)
-```
-
---------------------------------
-
 ### Create Genesis Commit
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/tutorials/TEAM-DSOM-MASTERCLASS.md
@@ -5505,6 +5493,18 @@ Stages and commits the initial project structure, triggering the pre-commit vali
 ```bash
 git add .
 git commit -m "chore(dsom): scaffold genesis DSOM architecture and Universal Gateway Matrix"
+```
+
+--------------------------------
+
+### Automated Ansible SOD Execution
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/CLAUDE-SETUP.md
+
+Use this command to run the automated Start-of-Day ritual via Ansible.
+
+```bash
+bash tools/sod-palace.sh  # (Windows: .\tools\sod-palace.ps1)
 ```
 
 --------------------------------
@@ -5881,22 +5881,18 @@ bash tools/palace-sync.sh
 
 --------------------------------
 
-### Define OKF v0.1 YAML Frontmatter
+### Start-of-Day Memory Reanimation Procedure
 
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/llms-full.txt
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/governance/ZERO-GLOBAL-MEMORY.md
 
-Standard header required for all project documentation to enable metadata-first discovery and temporal verification.
+Sequence of operations to restore project state and context at the beginning of a session.
 
-```yaml
----
-okf_version: 0.1
-type: documentation
-title: "GitHub Actions Security Scanning — CRDA Deprecation & Snyk Migration"
-timestamp: "2026-07-27T04:49:00Z"
-topics: ["snyk", "github-actions", "security", "crda", "ci-cd", "sarif", "governance"]
-description: "L2 analysis document capturing the CRDA deprecation, Snyk replacement pattern, and proven workflow template for DSOM GitHub repositories."
-resource: "file:///docs/governance/GITHUB-ACTIONS-SECURITY-SCANNING.md"
----
+```text
+1. Read active_context_manifest.md  → determine which files to load
+2. Read task.md                     → restore current task state
+3. Read walkthrough.md              → read session anchor
+4. Read palace_registry.md          → orient spatial memory index
+5. Load only declared wing closets  → domain-specific context
 ```
 
 --------------------------------
@@ -5922,18 +5918,22 @@ git remote set-url --add --push all https://gitlab.com/your-org/my-awesome-servi
 
 --------------------------------
 
-### Start-of-Day Memory Reanimation Procedure
+### Define OKF v0.1 YAML Frontmatter
 
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/governance/ZERO-GLOBAL-MEMORY.md
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/llms-full.txt
 
-Sequence of operations to restore project state and context at the beginning of a session.
+Standard header required for all project documentation to enable metadata-first discovery and temporal verification.
 
-```text
-1. Read active_context_manifest.md  → determine which files to load
-2. Read task.md                     → restore current task state
-3. Read walkthrough.md              → read session anchor
-4. Read palace_registry.md          → orient spatial memory index
-5. Load only declared wing closets  → domain-specific context
+```yaml
+---
+okf_version: 0.1
+type: documentation
+title: "GitHub Actions Security Scanning — CRDA Deprecation & Snyk Migration"
+timestamp: "2026-07-27T04:49:00Z"
+topics: ["snyk", "github-actions", "security", "crda", "ci-cd", "sarif", "governance"]
+description: "L2 analysis document capturing the CRDA deprecation, Snyk replacement pattern, and proven workflow template for DSOM GitHub repositories."
+resource: "file:///docs/governance/GITHUB-ACTIONS-SECURITY-SCANNING.md"
+---
 ```
 
 --------------------------------
@@ -6212,6 +6212,19 @@ flowchart TD
 
 --------------------------------
 
+### Create a Feature Branch
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/CONTRIBUTING.md
+
+Create a new branch for feature development.
+
+```bash
+git checkout -b feat/[your-feature-name]
+# Example: feat/add-template-reset-playbook
+```
+
+--------------------------------
+
 ### Execute Workspace Validation Commands
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/openwiki/quickstart.md
@@ -6224,19 +6237,6 @@ uv run --with pyyaml --with pytest --with mcp==1.2.1 --with fastmcp --with pydan
 
 # Initialise/Update the OpenWiki Knowledge Graph
 uv run --with pyyaml python tools/openwiki_emulator.py --init
-```
-
---------------------------------
-
-### Create a Feature Branch
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/CONTRIBUTING.md
-
-Create a new branch for feature development.
-
-```bash
-git checkout -b feat/[your-feature-name]
-# Example: feat/add-template-reset-playbook
 ```
 
 --------------------------------
@@ -6281,24 +6281,6 @@ Provide clear, step-by-step markdown instructions.
 
 --------------------------------
 
-### Generate Claude Context Manifest
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/CLAUDE-SETUP.md
-
-Commands to generate the project manifest for Claude's knowledge base.
-
-```bash
-# Recommended on T2 (Linux / WSL2)
-
-bash tools/sod-palace.sh  # (Windows: .\tools\sod-palace.ps1)
-
-# Or manual fallback
-
-bash tools/reanimate.sh
-```
-
---------------------------------
-
 ### Execute Checkpoint on Windows
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/tools/HOWTO-CHECKPOINT.md
@@ -6315,24 +6297,20 @@ Run the PowerShell script to perform a checkpoint on a native Windows environmen
 
 --------------------------------
 
-### Verify Ansible Connectivity
+### Generate Claude Context Manifest
 
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/HOWTO-SETUP-ANSIBLE-BASELINE.md
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/CLAUDE-SETUP.md
 
-Commands to test node reachability and execute the pre-flight playbook in check or live modes.
+Commands to generate the project manifest for Claude's knowledge base.
 
 ```bash
-# Basic connectivity ping
+# Recommended on T2 (Linux / WSL2)
 
-ansible all -m ping -i inventory/hosts.yml
+bash tools/sod-palace.sh  # (Windows: .\tools\sod-palace.ps1)
 
-# Run the pre-flight playbook in check mode first
+# Or manual fallback
 
-ansible-playbook playbooks/preflight.yml --check
-
-# Run the pre-flight playbook live
-
-ansible-playbook playbooks/preflight.yml
+bash tools/reanimate.sh
 ```
 
 --------------------------------
@@ -6366,6 +6344,28 @@ From this point, operate under DSOM Protocol v6.1:
 - Every change goes to Git before execution.
 - Ansible is the only executor for OS-level tasks.
 - Wait for my output after each step before proceeding.
+```
+
+--------------------------------
+
+### Verify Ansible Connectivity
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/HOWTO-SETUP-ANSIBLE-BASELINE.md
+
+Commands to test node reachability and execute the pre-flight playbook in check or live modes.
+
+```bash
+# Basic connectivity ping
+
+ansible all -m ping -i inventory/hosts.yml
+
+# Run the pre-flight playbook in check mode first
+
+ansible-playbook playbooks/preflight.yml --check
+
+# Run the pre-flight playbook live
+
+ansible-playbook playbooks/preflight.yml
 ```
 
 --------------------------------
@@ -6889,6 +6889,18 @@ flowchart TD
 
 --------------------------------
 
+### Back Up Brain Directory
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/palace/migration.mdx
+
+Create a dated backup of the brain directory before performing migration steps.
+
+```bash
+cp -r .agents/brain .agents/brain-backup-$(date +%Y%m%d)
+```
+
+--------------------------------
+
 ### Execute Slide Compiler
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/odp-slide-generator.mdx
@@ -6932,18 +6944,6 @@ timestamp: 2026-07-18T14:52:39Z
 # Operational Enforcements:
 - Trigger this skill dynamically before any output loop that handles extensive datasets or raw configurations.
 - If payload calculations return totals greater than **4000 tokens**, the system must block raw screen serialization and switch to targeted `view_file` calls or chunked reading.
-```
-
---------------------------------
-
-### Back Up Brain Directory
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/palace/migration.mdx
-
-Create a dated backup of the brain directory before performing migration steps.
-
-```bash
-cp -r .agents/brain .agents/brain-backup-$(date +%Y%m%d)
 ```
 
 --------------------------------
@@ -7004,6 +7004,18 @@ Executes the script once to display the current state of all sessions.
 
 --------------------------------
 
+### Run Regression Verification Tests
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/openwiki-compiler.mdx
+
+Executes unit test assertions to verify the integrity of the OpenWiki emulator and update workflows.
+
+```bash
+uv run --with pyyaml python -m unittest tests/test_openwiki_emulator.py tests/test_openwiki_update_workflow.py tests/test_okf_frontmatter_bom_reorder.py
+```
+
+--------------------------------
+
 ### Generate Manifest Injection
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/governance/OPERATIONAL-GUIDE.md
@@ -7018,18 +7030,6 @@ Aggregates project context into a single truth file for AI ingestion.
 # Windows
 
 .\tools\reanimate.ps1
-```
-
---------------------------------
-
-### Run Regression Verification Tests
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/openwiki-compiler.mdx
-
-Executes unit test assertions to verify the integrity of the OpenWiki emulator and update workflows.
-
-```bash
-uv run --with pyyaml python -m unittest tests/test_openwiki_emulator.py tests/test_openwiki_update_workflow.py tests/test_okf_frontmatter_bom_reorder.py
 ```
 
 --------------------------------
@@ -7274,6 +7274,18 @@ print("Validated Output:\n", outcome.validated_output)
 
 --------------------------------
 
+### Backup Brain Artifacts
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/HOWTO-UPGRADE-DSOM.md
+
+Create a timestamped backup of the brain directory before performing upgrades.
+
+```bash
+cp -r .agents/brain .agents/brain_backup_$(date +%F)
+```
+
+--------------------------------
+
 ### Run the SOD Pre-Flight Check
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/ai-setup/copilot.mdx
@@ -7286,18 +7298,6 @@ bash tools/sod-palace.sh
 
 ```powershell
 .\tools\sod-palace.ps1
-```
-
---------------------------------
-
-### Backup Brain Artifacts
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/HOWTO-UPGRADE-DSOM.md
-
-Create a timestamped backup of the brain directory before performing upgrades.
-
-```bash
-cp -r .agents/brain .agents/brain_backup_$(date +%F)
 ```
 
 --------------------------------
@@ -7346,18 +7346,6 @@ uv run --with python-docx python tools/compile_proposal.py docs/proposal.md docs
 
 --------------------------------
 
-### Perform Semantic Search with OpenWiki
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/tools/openwiki-overview.mdx
-
-Executes a semantic search for a specific term across indexed file metadata using the OpenWiki emulator.
-
-```bash
-uv run --with pyyaml python tools/openwiki_emulator.py --search "Ansible"
-```
-
---------------------------------
-
 ### Token Estimation Formula
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/tools/HOWTO-CHECKUSAGE.md
@@ -7368,6 +7356,18 @@ Calculation methodology for estimating token counts based on file size.
 1 MB  =  ~250,000 characters  (binary file, predominantly text)
 1 token ≈ 4 characters         (Gemini / GPT average)
 ∴ 1 MB ≈ 62,500 tokens
+```
+
+--------------------------------
+
+### Perform Semantic Search with OpenWiki
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/tools/openwiki-overview.mdx
+
+Executes a semantic search for a specific term across indexed file metadata using the OpenWiki emulator.
+
+```bash
+uv run --with pyyaml python tools/openwiki_emulator.py --search "Ansible"
 ```
 
 --------------------------------
@@ -8074,27 +8074,6 @@ ansible-playbook playbooks/site.yml --check --diff
 
 --------------------------------
 
-### Multi-Remote GitOps Configuration
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/initialize-gitops.mdx
-
-Commands to configure a single 'all' remote that pushes to multiple endpoints simultaneously, followed by setting the upstream branch for pull operations.
-
-```bash
-git remote add all <Primary_URL>
-```
-
-```bash
-git remote set-url --add --push all <Primary_URL>
-git remote set-url --add --push all <Secondary_URL>
-```
-
-```bash
-git branch --set-upstream-to=origin/main main
-```
-
---------------------------------
-
 ### Integrate Validator into FastMCP Tool
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/governance/DSOM-CUSTOM-VALIDATORS-GUIDE.md
@@ -8121,6 +8100,27 @@ def safe_write_knowledge(path: str, content: str) -> str:
     # 2. Proceed with idempotent write
     # ... write logic ...
     return f"Successfully validated and written to {path}"
+```
+
+--------------------------------
+
+### Multi-Remote GitOps Configuration
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/initialize-gitops.mdx
+
+Commands to configure a single 'all' remote that pushes to multiple endpoints simultaneously, followed by setting the upstream branch for pull operations.
+
+```bash
+git remote add all <Primary_URL>
+```
+
+```bash
+git remote set-url --add --push all <Primary_URL>
+git remote set-url --add --push all <Secondary_URL>
+```
+
+```bash
+git branch --set-upstream-to=origin/main main
 ```
 
 --------------------------------
@@ -8281,6 +8281,22 @@ From this point, operate under DSOM Protocol v6.1:
 
 --------------------------------
 
+### Synchronize git history with Palace Rooms
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/palace/overview.mdx
+
+Use these commands to map git commits to the Palace structure. The backfill flag processes the entire repository history.
+
+```bash
+# Map current git commits into Palace Rooms
+bash tools/palace-sync.sh
+
+# Backfill the entire git history into Palace Rooms
+bash tools/palace-sync.sh --backfill
+```
+
+--------------------------------
+
 ### Apply OKF Frontmatter
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/dsom-bootstrap.mdx
@@ -8302,22 +8318,6 @@ Updates the local repository and lists member brain directories to prepare for w
 ```bash
 git pull origin main
 ls .agents/brain/member/
-```
-
---------------------------------
-
-### Synchronize git history with Palace Rooms
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/palace/overview.mdx
-
-Use these commands to map git commits to the Palace structure. The backfill flag processes the entire repository history.
-
-```bash
-# Map current git commits into Palace Rooms
-bash tools/palace-sync.sh
-
-# Backfill the entire git history into Palace Rooms
-bash tools/palace-sync.sh --backfill
 ```
 
 --------------------------------
@@ -8709,18 +8709,6 @@ cat .agents/brain/walkthrough.md | tail -30
 
 --------------------------------
 
-### Verify AGENTS.md existence
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/ai-setup/copilot.mdx
-
-Check for the presence of the root gateway file required for AI agent repository scanning.
-
-```bash
-ls AGENTS.md
-```
-
---------------------------------
-
 ### Read Current State
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/palace/migration.mdx
@@ -8729,6 +8717,18 @@ Capture the last Mental Anchor from the walkthrough file to establish a referenc
 
 ```bash
 cat .agents/brain/walkthrough.md | tail -50
+```
+
+--------------------------------
+
+### Verify AGENTS.md existence
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/ai-setup/copilot.mdx
+
+Check for the presence of the root gateway file required for AI agent repository scanning.
+
+```bash
+ls AGENTS.md
 ```
 
 --------------------------------
@@ -8953,31 +8953,6 @@ The required file structure for the DSOM token calculator skill within the agent
 
 --------------------------------
 
-### Edit Project Identity Card
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/README.md
-
-Opens the protocol file to fill in project-specific placeholders required for AI operation.
-
-```bash
-# Open and edit with your project-specific details
-nano docs/AI-COGNITIVE-TWIN-PROTOCOL.md
-```
-
---------------------------------
-
-### Ansible Playbook Audit Execution
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/CONTRIBUTING.md
-
-Use this command to run the audit-preflight Ansible playbook and save the output to a log file.
-
-```bash
-ansible-playbook playbooks/dsom/audit-preflight.yml -i localhost, | tee audit_ansible.log
-```
-
---------------------------------
-
 ### Continuity Loop Workflow
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/rituals/session-handover.mdx
@@ -8997,6 +8972,19 @@ EOD → Save new Hibernation Notes → Git holds updated state
 
 --------------------------------
 
+### Edit Project Identity Card
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/README.md
+
+Opens the protocol file to fill in project-specific placeholders required for AI operation.
+
+```bash
+# Open and edit with your project-specific details
+nano docs/AI-COGNITIVE-TWIN-PROTOCOL.md
+```
+
+--------------------------------
+
 ### Perform Pre-flight Cleanup
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/latex-proposal-compiler.mdx
@@ -9006,6 +8994,18 @@ Removes stale auxiliary files from the project root and client directories to pr
 ```powershell
 Remove-Item *.aux, *.toc, *.log, *.out -ErrorAction SilentlyContinue
 Remove-Item docs/proposal/<client>/*.aux, docs/proposal/<client>/*.toc, docs/proposal/<client>/*.out -ErrorAction SilentlyContinue
+```
+
+--------------------------------
+
+### Ansible Playbook Audit Execution
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/CONTRIBUTING.md
+
+Use this command to run the audit-preflight Ansible playbook and save the output to a log file.
+
+```bash
+ansible-playbook playbooks/dsom/audit-preflight.yml -i localhost, | tee audit_ansible.log
 ```
 
 --------------------------------
@@ -9270,35 +9270,6 @@ Sequence of operations to commit session progress and synchronize memory state t
 
 --------------------------------
 
-### Define the Active Context Manifest
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/governance/DSOM-TOKEN-PERFORMANCE-PLAYBOOK.md
-
-Update this markdown structure to declare files for agent loading, preventing excessive token consumption.
-
-```markdown
-## Active Files
-
-- .agents/brain/task.md
-- .agents/brain/walkthrough.md
-- .agents/brain/palace_registry.md
-- .agents/brain/wings/[relevant wing]/[relevant closet].md
-```
-
---------------------------------
-
-### Verify Palace Registry
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/palace/migration.mdx
-
-Check the contents of the automatically generated registry file.
-
-```bash
-cat .agents/brain/palace_registry.md
-```
-
---------------------------------
-
 ### Consolidate Session Context
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/ai-setup/copilot.mdx
@@ -9313,63 +9284,14 @@ Mental Anchor summarising today's session.
 
 --------------------------------
 
-### Execute Mid-Day Checkpoint
+### Verify Palace Registry
 
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/README.md
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/palace/migration.mdx
 
-Syncs state and commits changes mid-task without performing a full EOD ritual.
-
-```powershell
-.\tools\checkpoint.ps1            # Windows (T1)
-```
+Check the contents of the automatically generated registry file.
 
 ```bash
-bash tools/checkpoint.sh          # WSL2 (T2)
-```
-
---------------------------------
-
-### DSOM Ingestion Pipeline Architecture
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/governance/dsom-ingestion-latency-architecture.mdx
-
-Visual representation of the directory parsing and memory ingestion flow, showing the latency breakdown for each stage of the process.
-
-```text
-
-       [ REPOSITORY STEP ]           [ PROCESSING PIPELINE ]           [ TIME HORIZON ]
-
-    ┌────────────────────────┐
-    │ Parse Directory Array  │ ────►  Standard POSIX file read   ────►  ~5–50 Milliseconds
-    └────────────────────────┘
-                │
-                ▼
-    ┌────────────────────────┐
-    │ Filter Frontmatter     │ ────►  Regex match on OKF header  ────►  ~10–15 Milliseconds
-    └────────────────────────┘
-                │
-                ▼
-    ┌────────────────────────┐
-    │ Memory Ingestion Block │ ────►  Direct Context Insertion   ────►  Instantaneous (On-Load)
-    └────────────────────────┘
-```
-
---------------------------------
-
-### Execute EOD Palace Sync Script
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/eod-palace-sync.mdx
-
-Run the appropriate platform-specific script to commit and push the externalized memory state to the repository.
-
-```powershell
-# On Windows
-.\tools\eod-palace.ps1
-```
-
-```bash
-# On Linux/macOS
-bash tools/eod-palace.sh
+cat .agents/brain/palace_registry.md
 ```
 
 --------------------------------
@@ -9398,6 +9320,84 @@ Performs a search against OpenWiki YAML metadata.
 ### Export Graph
 `uv run python tools/openwiki_emulator.py --export-graph`
 Exports a standalone offline HTML interactive knowledge graph.
+```
+
+--------------------------------
+
+### Define the Active Context Manifest
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/governance/DSOM-TOKEN-PERFORMANCE-PLAYBOOK.md
+
+Update this markdown structure to declare files for agent loading, preventing excessive token consumption.
+
+```markdown
+## Active Files
+
+- .agents/brain/task.md
+- .agents/brain/walkthrough.md
+- .agents/brain/palace_registry.md
+- .agents/brain/wings/[relevant wing]/[relevant closet].md
+```
+
+--------------------------------
+
+### Execute Mid-Day Checkpoint
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/README.md
+
+Syncs state and commits changes mid-task without performing a full EOD ritual.
+
+```powershell
+.\tools\checkpoint.ps1            # Windows (T1)
+```
+
+```bash
+bash tools/checkpoint.sh          # WSL2 (T2)
+```
+
+--------------------------------
+
+### Execute EOD Palace Sync Script
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/eod-palace-sync.mdx
+
+Run the appropriate platform-specific script to commit and push the externalized memory state to the repository.
+
+```powershell
+# On Windows
+.\tools\eod-palace.ps1
+```
+
+```bash
+# On Linux/macOS
+bash tools/eod-palace.sh
+```
+
+--------------------------------
+
+### DSOM Ingestion Pipeline Architecture
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/governance/dsom-ingestion-latency-architecture.mdx
+
+Visual representation of the directory parsing and memory ingestion flow, showing the latency breakdown for each stage of the process.
+
+```text
+
+       [ REPOSITORY STEP ]           [ PROCESSING PIPELINE ]           [ TIME HORIZON ]
+
+    ┌────────────────────────┐
+    │ Parse Directory Array  │ ────►  Standard POSIX file read   ────►  ~5–50 Milliseconds
+    └────────────────────────┘
+                │
+                ▼
+    ┌────────────────────────┐
+    │ Filter Frontmatter     │ ────►  Regex match on OKF header  ────►  ~10–15 Milliseconds
+    └────────────────────────┘
+                │
+                ▼
+    ┌────────────────────────┐
+    │ Memory Ingestion Block │ ────►  Direct Context Insertion   ────►  Instantaneous (On-Load)
+    └────────────────────────┘
 ```
 
 --------------------------------
@@ -9449,6 +9449,18 @@ bash tools/privacy-guardian.sh
 
 --------------------------------
 
+### Automated OKF Frontmatter Injection Command
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/governance/okf-standard.mdx
+
+Use this command to trigger the AI agent skill for bulk frontmatter injection across the docs directory.
+
+```text
+Run the okf-frontmatter-injector skill on the docs/ directory.
+```
+
+--------------------------------
+
 ### Verify SSH Connection and Remote Execution
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/references/The Sovereign AI Agent Workspace_ Architecting Persistent Memory, Custom Skills, and Contextual Continuity - 20260612.md
@@ -9461,18 +9473,6 @@ ssh -t <target_alias> "hostname && uptime"
 
 ```bash
 ssh -t <jump_host_alias> "cd /path/to/repo && git pull"
-```
-
---------------------------------
-
-### Automated OKF Frontmatter Injection Command
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/governance/okf-standard.mdx
-
-Use this command to trigger the AI agent skill for bulk frontmatter injection across the docs directory.
-
-```text
-Run the okf-frontmatter-injector skill on the docs/ directory.
 ```
 
 --------------------------------
@@ -9753,18 +9753,19 @@ if __name__ == "__main__":
 
 --------------------------------
 
-### Agent Ecosystem Architecture Flowchart
+### Continuity Loop Visualization
 
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/governance/DSOM-AGENT-PLUGINS-SPECIFICATION.md
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/rituals/end-of-day.mdx
 
-Visual representation of the 5-layer agent ecosystem architecture.
+A text-based diagram illustrating the flow of Hibernation Notes between EOD and SOD processes.
 
-```mermaid
-flowchart TD
-    Find["1. Find It: Agentic Resource Discovery (ARD)<br/><code>agenticresourcediscovery.org</code>"] --> Describe["2. Describe It: AI Catalog<br/><code>application/agent-plugins+json</code>"]
-    Describe --> Package["3. Package It: Agent Plugins 1.0.0<br/><code>plugin.json</code> + <code>mcp.json</code> + <code>skills/</code>"]
-    Package --> Run["4. Run It: FastMCP & Agent Skills<br/><code>tools/mcp/server.py</code> & <code>SKILL.md</code>"]
-    Run --> Govern["5. Govern It: Deep State of Mind (DSOM)<br/>Spatial Memory + 10 Guardrails + OKF v0.2"]
+```text
+EOD → Step 2: Save Hibernation Notes
+         ↓  [sleep — Git holds the state]
+SOD → Step 3: Feed Hibernation Notes back to AI
+         ↓  [AI resumes with full context — no decay]
+EOD → Step 2: Save new Hibernation Notes
+         ↓  [repeats every day, forever]
 ```
 
 --------------------------------
@@ -9789,19 +9790,18 @@ resource: "file:///docs/RITUAL-OF-TRANSITION.md"
 
 --------------------------------
 
-### Continuity Loop Visualization
+### Agent Ecosystem Architecture Flowchart
 
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/rituals/end-of-day.mdx
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/governance/DSOM-AGENT-PLUGINS-SPECIFICATION.md
 
-A text-based diagram illustrating the flow of Hibernation Notes between EOD and SOD processes.
+Visual representation of the 5-layer agent ecosystem architecture.
 
-```text
-EOD → Step 2: Save Hibernation Notes
-         ↓  [sleep — Git holds the state]
-SOD → Step 3: Feed Hibernation Notes back to AI
-         ↓  [AI resumes with full context — no decay]
-EOD → Step 2: Save new Hibernation Notes
-         ↓  [repeats every day, forever]
+```mermaid
+flowchart TD
+    Find["1. Find It: Agentic Resource Discovery (ARD)<br/><code>agenticresourcediscovery.org</code>"] --> Describe["2. Describe It: AI Catalog<br/><code>application/agent-plugins+json</code>"]
+    Describe --> Package["3. Package It: Agent Plugins 1.0.0<br/><code>plugin.json</code> + <code>mcp.json</code> + <code>skills/</code>"]
+    Package --> Run["4. Run It: FastMCP & Agent Skills<br/><code>tools/mcp/server.py</code> & <code>SKILL.md</code>"]
+    Run --> Govern["5. Govern It: Deep State of Mind (DSOM)<br/>Spatial Memory + 10 Guardrails + OKF v0.2"]
 ```
 
 --------------------------------
@@ -10123,23 +10123,6 @@ Use this header template at the top of every 'closet.md' file during EOD Hiberna
 
 --------------------------------
 
-### T2 Environment Synchronization
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/llms-full.txt
-
-Ensures the WSL2 environment is updated to match the latest pushed commit from T1.
-
-```bash
-cd /mnt/d/Users/LinuxMalaysia/Projects/[YOUR_PROJECT]
-git pull origin main
-```
-
-```bash
-./tools/git-ritual.sh sod
-```
-
---------------------------------
-
 ### DSOM Operational Lifecycle Flowchart
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/tutorials/TEAM-DSOM-MASTERCLASS.md
@@ -10171,6 +10154,23 @@ flowchart TD
         JulesAsync --> SyncMatrix["12. Bidirectional Handover & Rebase Sync"]
         SyncMatrix --> EOD["13. Episodic Record & EOD Hibernation"]
     end
+```
+
+--------------------------------
+
+### T2 Environment Synchronization
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/llms-full.txt
+
+Ensures the WSL2 environment is updated to match the latest pushed commit from T1.
+
+```bash
+cd /mnt/d/Users/LinuxMalaysia/Projects/[YOUR_PROJECT]
+git pull origin main
+```
+
+```bash
+./tools/git-ritual.sh sod
 ```
 
 --------------------------------
@@ -10210,18 +10210,6 @@ EOD → Step 1b: Save new Hibernation Notes
 
 --------------------------------
 
-### Run Privacy Guardian Scan
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/rituals/end-of-day.mdx
-
-Scans manifest files for sensitive information like API keys, tokens, and private keys before external sharing.
-
-```bash
-bash tools/privacy-guardian.sh
-```
-
---------------------------------
-
 ### Reanimation Sequence Options
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/RITUAL-OF-TRANSITION.md
@@ -10240,6 +10228,18 @@ Step 2: audit-pre-flight.sh        → verify workspace (5 checks, all must PASS
 Step 3: reanimate.sh               → generate 14-section context manifest
 Step 4: privacy-guardian.sh        → scan manifest before upload
 Step 5: Upload manifest to AI      → Cognitive Handshake
+```
+
+--------------------------------
+
+### Run Privacy Guardian Scan
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/rituals/end-of-day.mdx
+
+Scans manifest files for sensitive information like API keys, tokens, and private keys before external sharing.
+
+```bash
+bash tools/privacy-guardian.sh
 ```
 
 --------------------------------
@@ -10492,18 +10492,6 @@ curl.exe -A "Mozilla/5.0" -L "<PDF_URL>" -o "temp_document.pdf"
 
 --------------------------------
 
-### Validate OKF bundle compliance
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/references/Optimizing OKF for AI Agents - Deep Research - 20260704.md
-
-Runs a validation tool to ensure the bundle meets v0.1 specification requirements, typically used in CI pipelines.
-
-```bash
-node validator/okf-validate.mjs ./.agents/brain
-```
-
---------------------------------
-
 ### Sunday Human Refresh Protocol Commands
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/llms-full.txt
@@ -10522,6 +10510,18 @@ git log --oneline -10
 
 # Read the current Mental Anchor
 cat .agents/brain/walkthrough.md | tail -30
+```
+
+--------------------------------
+
+### Validate OKF bundle compliance
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/references/Optimizing OKF for AI Agents - Deep Research - 20260704.md
+
+Runs a validation tool to ensure the bundle meets v0.1 specification requirements, typically used in CI pipelines.
+
+```bash
+node validator/okf-validate.mjs ./.agents/brain
 ```
 
 --------------------------------
@@ -10656,6 +10656,20 @@ Get-ExecutionPolicy -Scope CurrentUser
 
 --------------------------------
 
+### Define the Agent Skill directory structure
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/overview.mdx
+
+The required directory structure for an agent skill, where the SKILL.md file serves as the memory module.
+
+```text
+.agents/skills/
+└── my-custom-skill/
+    └── SKILL.md      ← The memory module the AI loads
+```
+
+--------------------------------
+
 ### Conventional Commit Format
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs/governance/GITOPS-AIOPS-ANSIBLE-STRATEGY.md
@@ -10672,20 +10686,6 @@ Examples:
   feat(ansible): add kafka broker idempotency role [Phase-12/v2.3]
   fix(inventory): correct 'dsom_suffix' variable for node-02 [Phase-14/v2.4]
   docs(brain): update walkthrough mental anchor for Phase 15
-```
-
---------------------------------
-
-### Define the Agent Skill directory structure
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/overview.mdx
-
-The required directory structure for an agent skill, where the SKILL.md file serves as the memory module.
-
-```text
-.agents/skills/
-└── my-custom-skill/
-    └── SKILL.md      ← The memory module the AI loads
 ```
 
 --------------------------------
@@ -11299,18 +11299,6 @@ uv run --with pyyaml python tools/apply_okf_frontmatter.py docs/
 
 --------------------------------
 
-### Enforce OKF Frontmatter Compliance
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/dsom-policy-adopter.mdx
-
-Applies strict OKF v0.1 YAML frontmatter schema to governance documents.
-
-```bash
-uv run python tools/apply_okf_frontmatter.py docs/governance/
-```
-
---------------------------------
-
 ### Revert Corrupted Repository State
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/README.md
@@ -11323,6 +11311,18 @@ cd my-knowledge-brain
 git log --oneline
 git revert <bad-sync-sha>
 git push origin main
+```
+
+--------------------------------
+
+### Enforce OKF Frontmatter Compliance
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/dsom-policy-adopter.mdx
+
+Applies strict OKF v0.1 YAML frontmatter schema to governance documents.
+
+```bash
+uv run python tools/apply_okf_frontmatter.py docs/governance/
 ```
 
 --------------------------------
@@ -11411,6 +11411,18 @@ Step 7:  Write tomorrow's Mental Anchor in your physical/digital notebook
 
 --------------------------------
 
+### Git Log Reconciliation Command
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/llms-full.txt
+
+Used to programmatically match brain walkthrough history against real Git commits during session initialization.
+
+```bash
+git log --oneline -n 10
+```
+
+--------------------------------
+
 ### Execute End-of-Day (EOD) Ritual
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/governance/ai-cognitive-twin-protocol.mdx
@@ -11431,18 +11443,6 @@ bash tools/eod-palace.sh  # (Windows: .\tools\eod-palace.ps1) --skip-tags palace
 .\tools\hibernation.ps1
 
 # hibernation.ps1 v2.1 runs palace-sync.ps1 automatically (Step 7)
-```
-
---------------------------------
-
-### Git Log Reconciliation Command
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/llms-full.txt
-
-Used to programmatically match brain walkthrough history against real Git commits during session initialization.
-
-```bash
-git log --oneline -n 10
 ```
 
 --------------------------------
@@ -11880,18 +11880,6 @@ Error output displayed when an invalid parameter is provided to the script.
 
 --------------------------------
 
-### Validate with Local Dry-Run
-
-Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/mintlify-docs-compiler.mdx
-
-Executes the synchronization script in dry-run mode to verify safety guards and preview changes.
-
-```powershell
-python scripts/sync_docs.py --dry-run
-```
-
---------------------------------
-
 ### EOD-RITUAL.md Metadata
 
 Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/llms-full.txt
@@ -11908,6 +11896,18 @@ topics: ["dsom", "documentation"]
 description: "OKF-compliant documentation for EOD-RITUAL.md."
 resource: "file:///docs/EOD-RITUAL.md"
 ---
+```
+
+--------------------------------
+
+### Validate with Local Dry-Run
+
+Source: https://gitlab.com/linuxmalaysia/deep-state-of-mind-for-my-ai/-/blob/main/docs-source/skills/mintlify-docs-compiler.mdx
+
+Executes the synchronization script in dry-run mode to verify safety guards and preview changes.
+
+```powershell
+python scripts/sync_docs.py --dry-run
 ```
 
 --------------------------------
