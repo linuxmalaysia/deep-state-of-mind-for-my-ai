@@ -64,10 +64,12 @@ class TaskMdFrontmatterTests(unittest.TestCase):
         self.assertEqual(self.frontmatter.get("okf_version"), 0.2)
         self.assertEqual(self.frontmatter.get("type"), "task_ledger")
         self.assertEqual(self.frontmatter.get("title"), "🗺️ DSOM Task List")
-        self.assertEqual(
-            self.frontmatter.get("topics"),
-            ["council", "mcp", "testing", "ci"],
-        )
+        # task.md is a rolling ledger: topics change per session, so only
+        # assert the shape, not the exact keywords.
+        topics = self.frontmatter.get("topics")
+        self.assertIsInstance(topics, list)
+        self.assertTrue(topics)
+        self.assertTrue(all(isinstance(t, str) and t for t in topics))
 
     def test_frontmatter_precedes_checklist_content(self):
         frontmatter_end = self.content.index("---\n", self.content.index("---\n") + 1) + len("---\n")
@@ -76,42 +78,36 @@ class TaskMdFrontmatterTests(unittest.TestCase):
 
 
 class TaskMdChecklistContentTests(unittest.TestCase):
-    """Verify the new Read the Docs checklist items in task.md."""
+    """Verify durable structure of the rolling task.md ledger.
+
+    task.md is rewritten each session, so the 2026-08-05 Read the Docs
+    checklist items no longer live here. That history is asserted through
+    walkthrough.md, CHANGELOG.md, and HISTORY.md in the classes below.
+    """
 
     @classmethod
     def setUpClass(cls):
         cls.content = TASK_MD_PATH.read_text(encoding="utf-8")
 
-    def test_new_checklist_items_present(self):
-        expected_items = [
-            "- `[x]` Create and configure `.readthedocs.yaml` at the root for Read the Docs integration.",
-            "- `[x]` Run `dsom-signature-injector` to sign `.readthedocs.yaml`.",
-            "- `[x]` Add unit tests for Read the Docs configuration and verify them.",
-            "- `[x]` Update brain artefacts (`task.md`, `walkthrough.md`) and ledgers (`CHANGELOG.md`, `HISTORY.md`).",
-        ]
-        for item in expected_items:
-            with self.subTest(item=item):
-                self.assertIn(item, self.content)
-
-    def test_new_items_appear_after_prior_eod_item(self):
-        eod_index = self.content.index(
-            "- `[x]` Complete End-of-Day (EOD) context saving and synchronization."
-        )
-        readthedocs_index = self.content.index(
-            "- `[x]` Create and configure `.readthedocs.yaml`"
-        )
-        self.assertLess(eod_index, readthedocs_index)
+    def test_checklist_items_present(self):
+        items = re.findall(r"^- `\[[ x]\]` \S", self.content, re.MULTILINE)
+        self.assertTrue(items, "task.md should contain at least one checklist item")
 
     def test_dsom_signature_footer_present(self):
-        valid_dates = ["2026-08-05", "2026-08-20", "2026-08-21", "2026-08-22", "2026-08-23", "2026-08-24", "2026-09-04", "2026-09-06", "2026-09-15", "2026-09-19"]
-        found = any(
-            f"*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | {d}*"
-            in self.content
-            for d in valid_dates
+        footer_re = re.compile(
+            r"\*Deep State of Mind \(DSOM\) For My AI Protocol \| "
+            r"Harisfazillah Jamel \(LinuxMalaysia\) \| (\d{4}-\d{2}-\d{2})\*"
         )
-        self.assertTrue(
-            found,
-            "task.md should contain an up-to-date DSOM signature footer",
+        match = footer_re.search(self.content)
+        self.assertIsNotNone(match, "task.md should contain a DSOM signature footer")
+        footer_date = match.group(1)
+        timestamp = str(_extract_frontmatter(
+            TASK_MD_PATH.read_text(encoding="utf-8-sig")
+        ).get("timestamp", ""))
+        self.assertGreaterEqual(
+            footer_date,
+            timestamp[:10],
+            "task.md signature footer date should not predate its OKF timestamp",
         )
 
 
