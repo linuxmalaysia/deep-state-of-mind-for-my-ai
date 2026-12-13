@@ -12,6 +12,7 @@ https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/soft
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/software/OPERATIONAL-GUIDE/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/software/implementation_plan/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/software/walkthrough/
+https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/state-antigravity/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/task/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/walkthrough/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/wings/wing_dsom_core/hall_discoveries/room_uncategorised/closet/
@@ -19,6 +20,7 @@ https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/wing
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/wings/wing_dsom_core/hall_events/room_ledger/closet/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/wings/wing_dsom_core/hall_events/room_sovereign_fabric_v9_8/closet/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/wings/wing_dsom_core/hall_facts/room_clean_architecture/closet/
+https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/wings/wing_dsom_core/hall_facts/room_council_governance/closet/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/wings/wing_dsom_core/hall_facts/room_crisp_strategy/closet/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/wings/wing_dsom_core/hall_facts/room_dsom_protocol/closet/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/wings/wing_dsom_core/hall_facts/room_tooling/closet/
@@ -233,6 +235,7 @@ https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/softw
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/software/OPERATIONAL-GUIDE/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/software/implementation_plan/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/software/walkthrough/
+https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/state-antigravity/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/task/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/walkthrough/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/wings/wing_dsom_core/hall_discoveries/room_uncategorised/closet/
@@ -240,6 +243,7 @@ https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/wings
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/wings/wing_dsom_core/hall_events/room_ledger/closet/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/wings/wing_dsom_core/hall_events/room_sovereign_fabric_v9_8/closet/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/wings/wing_dsom_core/hall_facts/room_clean_architecture/closet/
+https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/wings/wing_dsom_core/hall_facts/room_council_governance/closet/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/wings/wing_dsom_core/hall_facts/room_crisp_strategy/closet/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/wings/wing_dsom_core/hall_facts/room_dsom_protocol/closet/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/wings/wing_dsom_core/hall_facts/room_tooling/closet/
