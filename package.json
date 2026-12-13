@@ -10,7 +10,7 @@
     "@redocly/cli": "^2.52.1",
     "jest": "^30.0.0",
     "jest-environment-jsdom": "^30.0.0",
-    "markdownlint-cli": "0.49.1"
+    "markdownlint-cli": "0.50.1"
   },
   "jest": {
     "testEnvironment": "jsdom",
