@@ -144,7 +144,7 @@ REORDERED_FRONTMATTER_FILES = [
         ".agents/brain/palace_registry.md",
         "architecture_concept",
         "🏛️ Palace Registry: Sovereign Retrieval Map",
-        "2026-07-04T09:40:04Z",
+        "2026-12-13T13:40:00Z",
         ["dsom", "brain", "concept"],
         True,
         True,

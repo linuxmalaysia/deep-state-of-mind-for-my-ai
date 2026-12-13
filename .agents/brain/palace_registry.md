@@ -2,18 +2,23 @@
 okf_version: 0.2
 type: architecture_concept
 title: "🏛️ Palace Registry: Sovereign Retrieval Map"
-timestamp: "2026-07-04T09:40:04Z"
+timestamp: "2026-12-13T13:40:00Z"
 topics: ["dsom", "brain", "concept"]
 resource: "/.agents/brain/palace_registry.md"
 sources: [{author: Harisfazillah Jamel (LinuxMalaysia), id: dsom-core-spec, resource: /docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md,
-  title: Deep State of Mind (DSOM) Governance Architecture, type: architecture_spec}, {author: Google Cloud Platform, id: google-okf-v02-spec, resource: 'https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md',
-  title: Google Cloud Open Knowledge Format (OKF) v0.2 Specification, type: external_spec}]
+  title: Deep State of Mind (DSOM) Governance Architecture, type: architecture_spec, url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md"}, {author: Google Cloud Platform, id: google-okf-v02-spec, resource: 'https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md',
+  title: Google Cloud Open Knowledge Format (OKF) v0.2 Specification, type: external_spec, url: "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md"}]
 spec_version: "0.2"
-description: "OKF-compliant documentation for palace_registry.md."
+description: "Spatial index of the Sovereign Markdown Palace: wings, halls, rooms, Single-Writer brain ledgers, and the proposal review queue."
+concept_id: palace_registry
+status: stable
+stale_after: "2027-06-13"
+generated: {by: "Google Antigravity", timestamp: "2026-12-13T13:40:00Z"}
+verified: false
 ---
 # 🏛️ Palace Registry: Sovereign Retrieval Map
 
-This registry serves as the index (Open Knowledge Format (OKF) v0.1 compliant) for the AI to "walk" the **Sovereign Markdown Palace**. It defines the wings, halls, and rooms that provide specialized context retrieval beyond the chronological walkthrough. For full documentation on the architecture and rituals, see the [Sovereign Markdown Palace Protocol](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/docs/DIGITAL-SOVEREIGNTY-OPERATIONAL-MODEL-PALACE.md).
+This registry serves as the index (Open Knowledge Format (OKF) v0.2 compliant) for the AI to "walk" the **Sovereign Markdown Palace**. It defines the wings, halls, and rooms that provide specialised context retrieval beyond the chronological walkthrough. For full documentation on the architecture and rituals, see the [Sovereign Markdown Palace Protocol](../../docs/governance/DIGITAL-SOVEREIGNTY-OPERATIONAL-MODEL-PALACE.md).
 
 ---
 
@@ -51,6 +56,10 @@ This registry serves as the index (Open Knowledge Format (OKF) v0.1 compliant) f
   *Path:* `hall_facts/room_tooling/closet.md`
   *Context:* Full toolchain evolution from `reanimate.sh` v1.4 (2026-01-08) to `palace-sync` v1.0 (2026-04-08).
 
+- **Room: `room_council_governance`** *(NEW — 2026-12-13)*
+  *Path:* `hall_facts/room_council_governance/closet.md`
+  *Context:* Council of High Intelligence: adoption proposal, zero-binary emulator, `run_council` MCP tool, triads, and the Harisfazillah Jamel persona.
+
 ---
 
 ### Wing: `wing_dsom_core` → `hall_events`
@@ -61,7 +70,7 @@ This registry serves as the index (Open Knowledge Format (OKF) v0.1 compliant) f
 
 - **Room: `room_brain_artifacts`** *(NEW — Backfill 2026-04-08)*
   *Path:* `hall_events/room_brain_artifacts/closet.md`
-  *Context:* Evolution of `.agents/brain/` — task.md, walkthrough.md, Palace structure, hibernation notes, jules_pr_history.md, and jules_to_antigravity_migration.md.
+  *Context:* Evolution of `.agents/brain/` — task.md, walkthrough.md, state-antigravity.md, Palace structure, hibernation notes, jules_pr_history.md, and jules_to_antigravity_migration.md.
 
 - **Room: `room_ledger`** *(NEW — Backfill 2026-04-08)*
   *Path:* `hall_events/room_ledger/closet.md`
@@ -74,6 +83,26 @@ This registry serves as the index (Open Knowledge Format (OKF) v0.1 compliant) f
 - **Room: `room_uncategorised`** *(NEW — Backfill 2026-04-08)*
   *Path:* `hall_discoveries/room_uncategorised/closet.md`
   *Context:* PDF sovereign books, GitBook/MkDocs infrastructure, .github governance, ansible.cfg fixes.
+
+---
+
+## 🧾 Single-Writer Brain Ledgers (Rule 32)
+
+| Ledger | Writer | Status |
+| :--- | :--- | :--- |
+| `task.md`, `walkthrough.md` | Human lead session | ACTIVE |
+| `state-antigravity.md` | Google Antigravity | ACTIVE (created 2026-12-13) |
+| `state-openhand.md`, `task-openhand.md`, `walkthrough-openhand.md` | OpenHands | ABSENT (create only when OpenHands joins) |
+| `jules_pr_history.md` | Google Jules (via PR branches) | ARCHIVAL (Jules turndown 2026-12-31) |
+| `current_state.dsom` | CI (`dsom-pr-sync.yml`) | AUTO-GENERATED |
+
+---
+
+## 📥 Proposal Review Queue
+
+- 30 `palace_update_proposal_*.md` files exist (audited 2026-12-13): 28 still read `PENDING AI REVIEW` (2 of them partly ticked: `2026-04-08_2250`, `2026-07-17_0747`), 1 is `REVIEWED / COMPLETE` (`2026-08-02_0048`), and 1 is a hand-written record with no review status (`2026-11-06_0425`).
+- `palace-sync` v1.0 last produced a proposal on 2026-08-21. The 2026-11-06 proposal was written by hand.
+- `palace-sync` v1.0 routes `.agents/skills/`, `tests/`, `AGENTS.md`, and `.github/` commits to `room_uncategorised`, and targets `room_sovereign_fabric` instead of `room_sovereign_fabric_v9_8`.
 
 ---
 
@@ -99,4 +128,9 @@ This registry serves as the index (Open Knowledge Format (OKF) v0.1 compliant) f
 | PDF/GitBook/misc | `hall_discoveries/room_uncategorised` |
 
 ---
-*Last Human Audit: 2026-04-08 | Backfill Complete | Protocol Version: Palace v1.0 | Rooms: 8*
+*Last Human Audit: 2026-04-08 | Last AI Reconciliation: 2026-12-13 (Google Antigravity) | Protocol Version: Palace v1.0 | Rooms: 9*
+
+
+---
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-13*
+*Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*
