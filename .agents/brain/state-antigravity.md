@@ -2,7 +2,7 @@
 okf_version: 0.2
 type: ledger
 title: "🛸 Antigravity State Ledger (Single-Writer)"
-timestamp: "2026-12-14T01:15:00Z"
+timestamp: "2026-12-14T01:48:00Z"
 topics: ["antigravity", "state", "single-writer", "ledger", "dsom"]
 description: "Single-Writer state ledger owned exclusively by Google Antigravity under Rule 32. Records the Jules-to-Antigravity handshake, current operational state, and open brain-maintenance items."
 resource: "/.agents/brain/state-antigravity.md"
@@ -23,7 +23,7 @@ spec_version: "0.2"
 concept_id: state_antigravity
 status: stable
 stale_after: "2027-06-14"
-generated: {by: "Google Antigravity", timestamp: "2026-12-14T01:15:00Z"}
+generated: {by: "Google Antigravity", timestamp: "2026-12-14T01:48:00Z"}
 verified: false
 ---
 # 🛸 Antigravity State Ledger (Single-Writer)
@@ -60,31 +60,38 @@ The ritual is defined in `jules_to_antigravity_migration.md`.
 
 ### Export and Backup Status
 
-- **Status:** `MISSING ON THIS HOST`. `~/jules-export` (`scheduled-tasks.json`, `sources.json`, `memories.json`, `memories.md`, `sessions/`) is absent from all checked locations.
-- **Checked WSL2 distros:** `Ubuntu-26.04` (`/home/haris`, rebuilt 2026-11-17, `@google/jules` CLI not installed), `Ubuntu-24.04`, `AlmaLinux-9`, `AlmaLinux9-Podman`, `AlmaLinux-8`.
-- **Checked Windows mounts:** `/mnt/c/Users/User/{Downloads,Documents,Desktop,OneDrive}`, `/mnt/c/`, `/mnt/d/{Users/LinuxMalaysia,Downloads,GoogleDriveShare,WSL_Backups,WSL_Recovery/extracted,home,kerja,tmp}`, `/home/haris/recovered`, `/mnt/d/Users/LinuxMalaysia/Projects/recovered_data`.
-- **Checked Google Drive:** `harisfazillah@gmail.com` and `linuxmalaysia@gmail.com` hold only two older Google Docs (`Jules AI Technical Guide - 20260820` and a prompt doc).
-- **Unchecked locations:** `/mnt/g` (unreadable mount `d?????????`), external drives, Samsung DeX / Termux, other hosts, and private GitHub repos absent from `/home/haris/kerja/`.
-- **Timeline gap:** `jules_to_antigravity_migration.md` records the export on 2026-10-31. The WSL2 disk recovery and `Ubuntu-26.04` rebuild ran on 2026-11-17. Whether the export survived elsewhere is unconfirmed.
-- **Recovery window:** Jules stays read-only until 2026-12-31. Run `npm install -g @google/jules && jules login` to re-export into an off-repo directory, and keep `env-variables.json` outside Git (Rule 24). Both `harisfazillah@gmail.com` and `linuxmalaysia@gmail.com` received the 2026-10-29 wind-down notice.
+- **Status:** `EXPORTED LOCALLY (REST COMPLETE, $RPC 404)`. Full session archive saved at `/home/haris/jules-export` (`9.6 GB`, permissions `drwx------`, outside every Git repository).
+- **Exported assets (`export-report.json`):** `409/409` sessions (`2026-05-25` to `2026-11-06`, 10 active repos), `405` unified diff patches, complete `activities.json` and `summary.md` files, and `88` connected repository names (`sources-cli.txt`). Zero session errors.
+- **Root cause of earlier absence:** Session `5171910826711093965` (`2026-10-31`) ran inside Jules web UI without a local machine, so `~/jules-export` never existed on disk before `2026-12-14`.
+- **`$rpc` gap (reported verbatim):** All four `$rpc` endpoints in Google's `2026-10-29` script (`GetUserSettings`, `ListEnvironmentVariables`, `ListScheduledTasks`, `ListSources` — and therefore `ListMemories`) returned `HTTP 404` from `https://aida.googleapis.com/$rpc/language_labs.aida.swebot.proto.SweBotService`. Manual backup from the read-only Jules web UI is required before `2026-12-31` if env vars, settings, or UI memories are needed.
+- **Off-distro backup:** Pending lead approval to copy `/home/haris/jules-export` to `/mnt/d/WSL_Backups/jules-export` (`379 GB` free on `D:\`). Keep any future `env-variables.json` outside Git (Rule 24).
+- **CLI installed:** `@google/jules` `v0.1.42` at `/home/haris/.local/bin/jules`.
 
-### Scheduled-Job Migration Table (Partial — Gmail and Workflow Audit)
+### Scheduled and Proactive Job Migration Table
 
-Full `scheduled-tasks.json` coverage is unconfirmed until the export is located or re-run. Five weekly Jules proactive jobs appeared in `jules-noreply@google.com` notifications (`2026-09-26` to `2026-10-28` on `harisfazillah@gmail.com`), alongside three existing GitHub Actions schedules in this repository:
+Reconstructed from all 409 exported sessions (`taskOrigin`: `358` user, `50` proactive, `1` scheduled), Gmail logs (`jules-noreply@google.com`, `2026-09-26` to `2026-10-28`), and `.github/workflows/`. Full `scheduled-tasks.json` remains unconfirmed due to the `$rpc` `HTTP 404`.
 
-| Repository | Job / Cadence | Source | Proposed New Owner | Status |
+| Repository | Job / Evidence | Source | Proposed New Owner | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| `linuxmalaysia/deep-state-of-mind-for-my-ai` | Snyk/CRDA scan (`0 0 * * 1`), OpenWiki (`0 8 * * *`), Context7 (`0 2 * * 0`) | `.github/workflows/` | GitHub Actions (keep) | Active |
-| `linuxmalaysia/For-Review-Omni-View-Business-Command-Centre` | Weekly proactive code review (Sat ~09:45 -0700) | Gmail (`jules-noreply`) | Antigravity automation or retire | Needs lead decision |
-| `SongketMail/songketmail` | Weekly proactive code review (Sat ~10:59 -0700) | Gmail (`jules-noreply`) | Antigravity scheduled automation (`/home/haris/kerja/songketmail`) | Needs lead decision |
-| `linuxmalaysia/bda-ai-infra` | Weekly proactive code review (Sun ~08:19 -0700) | Gmail (`jules-noreply`) | GitHub Actions or Antigravity automation (`/home/haris/kerja/bda-ai-infra`) | Needs lead decision |
-| `linuxmalaysia/proposal-deployment-base-on-blockchain` | Weekly proactive code review (Tue ~09:13 -0700) | Gmail (`jules-noreply`) | Antigravity automation or retire | Needs lead decision |
-| `linuxmalaysia/ASIMP` | Weekly proactive code review (Wed ~05:05 -0700) | Gmail (`jules-noreply`) | Antigravity scheduled automation or GitHub Actions | Needs lead decision |
+| `linuxmalaysia/deep-state-of-mind-for-my-ai` | `59` user sessions (`0` scheduled, `0` proactive). Active crons: `crda.yml` (`0 0 * * 1`), `openwiki-update.yml` (`0 8 * * *`), `context7-sync.yml` (`0 2 * * 0`) | `sessions.json` and `.github/workflows/` | GitHub Actions (keep) | Active |
+| `CMSForNerd/CmsForNerd` | `1` `TASK_ORIGIN_SCHEDULED` (`1929350736051497644`, `2026-08-06`, OKF & `AGENTS.md` check) + `22` proactive PRs (`2026-05-25`..`2026-08-10`) | `sessions.json` | GitHub Actions OKF workflow + Antigravity automation | Needs lead decision |
+| `SongketMail/songketmail` | `8` proactive PRs (`2026-08-03`..`2026-08-16`) + weekly Sat ~10:59 -0700 digest | `sessions.json` and Gmail | Antigravity scheduled automation (`/home/haris/kerja/songketmail`) | Needs lead decision |
+| `linuxmalaysia/ASIMP` | `9` proactive PRs (`2026-08-06`..`2026-09-23`) + weekly Wed ~05:05 -0700 digest | `sessions.json` and Gmail | Antigravity scheduled automation or GitHub Actions | Needs lead decision |
+| `linuxmalaysia/aws-3tier-deployment-for-php-infra` | `7` proactive PRs (`2026-08-05`..`2026-08-29`) | `sessions.json` | GitHub Actions lint/check or retire | Needs lead decision |
+| `linuxmalaysia/podman-elastic-stack-ai` | `4` proactive PRs (`2026-08-08`..`2026-08-09`) | `sessions.json` | GitHub Actions shellcheck or retire | Needs lead decision |
+| `linuxmalaysia/bda-ai-infra` | Weekly Sun ~08:19 -0700 proactive digest (`44` user sessions) | Gmail (`jules-noreply`) | GitHub Actions or Antigravity automation (`/home/haris/kerja/bda-ai-infra`) | Needs lead decision |
+| `linuxmalaysia/For-Review-Omni-View-Business-Command-Centre` | Weekly Sat ~09:45 -0700 proactive digest (`18` user sessions) | Gmail (`jules-noreply`) | Antigravity automation or retire | Needs lead decision |
+| `linuxmalaysia/proposal-deployment-base-on-blockchain` | Weekly Tue ~09:13 -0700 proactive digest (`7` user sessions) | Gmail (`jules-noreply`) | Antigravity automation or retire | Needs lead decision |
 
-### Memory Distillation Status
+### Memory Distillation Proposals (Awaiting Lead Approval)
 
-- **Full corpus distillation:** Blocked until `jules-export` (`memories.md` / `memories.json`) is located or re-exported.
-- **Per-repo farewell archives:** Partial archives exist in merged November 2026 Jules PRs (`linuxmalaysia/ASIMP#92`, `linuxmalaysia/all-my-notes-as-linux-sysadmin#41`, `CMSForNerd/CmsForNerd#172`).
+`$rpc ListMemories` returned `HTTP 404`. Four durable correction themes extracted from human `userActivity.feedbackGiven` entries across the 59 DSOM sessions are proposed for Palace closets:
+
+- **Confidentiality boundary (`room_dsom_protocol`):** Never publish client names, agency acronyms, or internal multi-project checklists in public DSOM repositories (session `10380701794041866748`, `2026-10-19`).
+- **PR review triage discipline (`room_dsom_protocol`):** Always `git pull`, check each review comment against current code, fix only still-valid items, and skip resolved comments with a short reason (sessions `16673742360864513659` and `11524296172110678004`, `2026-08-05`..`06`).
+- **Relative doc links (`room_tooling`):** Replace absolute GitHub URLs in `mkdocs.yml` and docs with relative paths to keep Render and MkDocs builds warning-free (sessions `953684032961260099` and `2765033707433388428`, `2026-08-06`..`14`).
+- **Render Blueprint preference (`room_tooling`):** Manage Render static sites declaratively through `render.yaml` Blueprint config (session `953684032961260099`, `2026-08-06`).
+- **Per-repo farewell archives:** Partial memories already live in merged November 2026 PRs (`ASIMP#92`, `all-my-notes-as-linux-sysadmin#41`, `CmsForNerd#172`).
 
 ## Open Brain-Maintenance Items
 
@@ -98,12 +105,12 @@ Full `scheduled-tasks.json` coverage is unconfirmed until the export is located 
 
 ## Session Log
 
-### 2026-12-14 — WSL2 Reanimation and Jules Turndown Safety Audit
+### 2026-12-14 — WSL2 Reanimation and Jules Turndown Export
 
 - Booted in WSL2-only workspace, fast-forwarded `main` to `cc89c477`, and passed baseline OKF and pytest checks (236 passed).
-- Audited WSL2 distros, Windows mounts, recovery folders, and both Google Drive accounts for `~/jules-export`. The full export corpus is absent from this host and Drive.
-- Reconstructed five weekly Jules proactive jobs from Gmail logs and catalogued three existing DSOM GitHub Actions schedules.
-- Recorded recovery commands and awaits lead decision before installing `@google/jules` or migrating scheduled jobs.
+- Installed `@google/jules` `v0.1.42` into `~/.local/bin/jules` and exported all `409/409` Jules sessions (`405` patches, `9.6 GB`, `88` CLI repos) to `/home/haris/jules-export` outside Git.
+- Recorded `HTTP 404` on the four `$rpc` endpoints (`GetUserSettings`, `ListEnvironmentVariables`, `ListScheduledTasks`, `ListSources`).
+- Reconstructed scheduled and proactive jobs from `sessions.json` (`taskOrigin`), Gmail notifications, and `.github/workflows/`, and proposed four durable memory distillations from the 59 DSOM sessions for lead approval.
 
 ### 2026-12-13 — Reanimation and Handshake
 
