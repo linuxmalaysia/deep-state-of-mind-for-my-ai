@@ -4945,6 +4945,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#jules-turndown-safety-audit-2026-12-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jules Turndown Safety Audit (2026-12-14)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Jules Turndown Safety Audit (2026-12-14)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#export-and-backup-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export and Backup Status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scheduled-and-proactive-job-migration-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled and Proactive Job Migration Table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memory-distillation-proposals-awaiting-lead-approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memory Distillation Proposals (Awaiting Lead Approval)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#open-brain-maintenance-items" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4966,6 +5016,17 @@
   
     <nav class="md-nav" aria-label="Session Log">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2026-12-14-wsl2-reanimation-and-jules-turndown-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-12-14 — WSL2 Reanimation and Jules Turndown Export
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#2026-12-13-reanimation-and-handshake" class="md-nav__link">
@@ -5057,12 +5118,110 @@
 </table>
 <h2 id="operational-state-snapshot">Operational State Snapshot</h2>
 <ul>
-<li><strong>Branch / HEAD at session start:</strong> <code>main</code> at <code>0e813015</code> (fast-forwarded from <code>1462d3d1</code>; only <code>references/llms-from-context7.txt</code> changed).</li>
-<li><strong>Remotes on this node:</strong> <code>origin</code> (GitHub) only. The <code>gitlab</code> and <code>all</code> multi-remote setup described in Rule 7 is not configured here.</li>
-<li><strong>Node:</strong> Linux, repository at <code>/home/haris/kerja/deep-state-of-mind-for-my-ai</code>, <code>uv</code> 0.13.9.</li>
-<li><strong>Tooling caveat:</strong> the Antigravity shell tool on this node is pinned to a Windows working directory (<code>d:\Users\LinuxMalaysia\...</code>) that does not exist, so terminal commands fail. Workaround: run commands through a workflow script with an explicit Linux <code>Cwd</code>. Fix: remove or repoint the stale Windows workspace in the Antigravity project settings.</li>
-<li><strong>Last lead session anchor:</strong> 2026-10-31 (Jules turndown and Antigravity succession). <code>task.md</code> has no open items.</li>
-<li><strong>Jules lifecycle:</strong> read-only since 2026-11-11; full turndown on 2026-12-31.</li>
+<li><strong>Branch / HEAD:</strong> <code>main</code> at <code>cc89c477</code> (<code>main...origin/main</code>, fast-forwarded past <code>7f556171</code> via weekly Context7 snapshot).</li>
+<li><strong>Remotes on this node:</strong> <code>origin</code> (GitHub) only. The <code>gitlab</code> and <code>all</code> multi-remote setup in Rule 7 is absent here.</li>
+<li><strong>Node:</strong> WSL2 Ubuntu 26.04.1 LTS (<code>6.6.87.2-microsoft-standard-WSL2</code>), user <code>haris</code>, repository at <code>/home/haris/kerja/deep-state-of-mind-for-my-ai</code>, <code>uv</code> 0.13.9, Node v22.22.1, npm 9.2.0.</li>
+<li><strong>Shell status:</strong> Native bash execution works in this WSL2-only workspace. The earlier Windows path error is resolved.</li>
+<li><strong>Last lead session anchor:</strong> 2026-12-13 (Antigravity reanimation and handshake completion). <code>task.md</code> has zero open items.</li>
+<li><strong>Jules lifecycle:</strong> Read-only since 2026-11-11. Full turndown falls on 2026-12-31 (17 days remaining as of 2026-12-14).</li>
+<li><strong>Review branches on <code>origin</code>:</strong> <code>chore/markdownlint-cli-0.50.1</code> (<code>d3f114c8</code>) awaits lead review. The live Dependabot branch is now <code>dependabot/npm_and_yarn/npm_and_yarn-2c771cde01</code> (<code>b94bb50b</code>), replacing deleted <code>npm_and_yarn-9d667ccc76</code>.</li>
+</ul>
+<h2 id="jules-turndown-safety-audit-2026-12-14">Jules Turndown Safety Audit (2026-12-14)</h2>
+<h3 id="export-and-backup-status">Export and Backup Status</h3>
+<ul>
+<li><strong>Status:</strong> <code>EXPORTED LOCALLY (REST COMPLETE, $RPC 404)</code>. Full session archive saved at <code>/home/haris/jules-export</code> (<code>9.6 GB</code>, permissions <code>drwx------</code>, outside every Git repository).</li>
+<li><strong>Exported assets (<code>export-report.json</code>):</strong> <code>409/409</code> sessions (<code>2026-05-25</code> to <code>2026-11-06</code>, 10 active repos), <code>405</code> unified diff patches, complete <code>activities.json</code> and <code>summary.md</code> files, and <code>88</code> connected repository names (<code>sources-cli.txt</code>). Zero session errors.</li>
+<li><strong>Root cause of earlier absence:</strong> Session <code>5171910826711093965</code> (<code>2026-10-31</code>) ran inside Jules web UI without a local machine, so <code>~/jules-export</code> never existed on disk before <code>2026-12-14</code>.</li>
+<li><strong><code>$rpc</code> gap (reported verbatim):</strong> All four <code>$rpc</code> endpoints in Google's <code>2026-10-29</code> script (<code>GetUserSettings</code>, <code>ListEnvironmentVariables</code>, <code>ListScheduledTasks</code>, <code>ListSources</code> — and therefore <code>ListMemories</code>) returned <code>HTTP 404</code> from <code>https://aida.googleapis.com/$rpc/language_labs.aida.swebot.proto.SweBotService</code>. Manual backup from the read-only Jules web UI is required before <code>2026-12-31</code> if env vars, settings, or UI memories are needed.</li>
+<li><strong>Off-distro backup:</strong> Pending lead approval to copy <code>/home/haris/jules-export</code> to <code>/mnt/d/WSL_Backups/jules-export</code> (<code>379 GB</code> free on <code>D:\</code>). Keep any future <code>env-variables.json</code> outside Git (Rule 24).</li>
+<li><strong>CLI installed:</strong> <code>@google/jules</code> <code>v0.1.42</code> at <code>/home/haris/.local/bin/jules</code>.</li>
+</ul>
+<h3 id="scheduled-and-proactive-job-migration-table">Scheduled and Proactive Job Migration Table</h3>
+<p>Reconstructed from all 409 exported sessions (<code>taskOrigin</code>: <code>358</code> user, <code>50</code> proactive, <code>1</code> scheduled), Gmail logs (<code>jules-noreply@google.com</code>, <code>2026-09-26</code> to <code>2026-10-28</code>), and <code>.github/workflows/</code>. Full <code>scheduled-tasks.json</code> remains unconfirmed due to the <code>$rpc</code> <code>HTTP 404</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Repository</th>
+<th style="text-align: left;">Job / Evidence</th>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Proposed New Owner</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>linuxmalaysia/deep-state-of-mind-for-my-ai</code></td>
+<td style="text-align: left;"><code>59</code> user sessions (<code>0</code> scheduled, <code>0</code> proactive). Active crons: <code>crda.yml</code> (<code>0 0 * * 1</code>), <code>openwiki-update.yml</code> (<code>0 8 * * *</code>), <code>context7-sync.yml</code> (<code>0 2 * * 0</code>)</td>
+<td style="text-align: left;"><code>sessions.json</code> and <code>.github/workflows/</code></td>
+<td style="text-align: left;">GitHub Actions (keep)</td>
+<td style="text-align: left;">Active</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CMSForNerd/CmsForNerd</code></td>
+<td style="text-align: left;"><code>1</code> <code>TASK_ORIGIN_SCHEDULED</code> (<code>1929350736051497644</code>, <code>2026-08-06</code>, OKF &amp; <code>AGENTS.md</code> check) + <code>22</code> proactive PRs (<code>2026-05-25</code>..<code>2026-08-10</code>)</td>
+<td style="text-align: left;"><code>sessions.json</code></td>
+<td style="text-align: left;">GitHub Actions OKF workflow + Antigravity automation</td>
+<td style="text-align: left;">Needs lead decision</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SongketMail/songketmail</code></td>
+<td style="text-align: left;"><code>8</code> proactive PRs (<code>2026-08-03</code>..<code>2026-08-16</code>) + weekly Sat ~10:59 -0700 digest</td>
+<td style="text-align: left;"><code>sessions.json</code> and Gmail</td>
+<td style="text-align: left;">Antigravity scheduled automation (<code>/home/haris/kerja/songketmail</code>)</td>
+<td style="text-align: left;">Needs lead decision</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>linuxmalaysia/ASIMP</code></td>
+<td style="text-align: left;"><code>9</code> proactive PRs (<code>2026-08-06</code>..<code>2026-09-23</code>) + weekly Wed ~05:05 -0700 digest</td>
+<td style="text-align: left;"><code>sessions.json</code> and Gmail</td>
+<td style="text-align: left;">Antigravity scheduled automation or GitHub Actions</td>
+<td style="text-align: left;">Needs lead decision</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>linuxmalaysia/aws-3tier-deployment-for-php-infra</code></td>
+<td style="text-align: left;"><code>7</code> proactive PRs (<code>2026-08-05</code>..<code>2026-08-29</code>)</td>
+<td style="text-align: left;"><code>sessions.json</code></td>
+<td style="text-align: left;">GitHub Actions lint/check or retire</td>
+<td style="text-align: left;">Needs lead decision</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>linuxmalaysia/podman-elastic-stack-ai</code></td>
+<td style="text-align: left;"><code>4</code> proactive PRs (<code>2026-08-08</code>..<code>2026-08-09</code>)</td>
+<td style="text-align: left;"><code>sessions.json</code></td>
+<td style="text-align: left;">GitHub Actions shellcheck or retire</td>
+<td style="text-align: left;">Needs lead decision</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>linuxmalaysia/bda-ai-infra</code></td>
+<td style="text-align: left;">Weekly Sun ~08:19 -0700 proactive digest (<code>44</code> user sessions)</td>
+<td style="text-align: left;">Gmail (<code>jules-noreply</code>)</td>
+<td style="text-align: left;">GitHub Actions or Antigravity automation (<code>/home/haris/kerja/bda-ai-infra</code>)</td>
+<td style="text-align: left;">Needs lead decision</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>linuxmalaysia/For-Review-Omni-View-Business-Command-Centre</code></td>
+<td style="text-align: left;">Weekly Sat ~09:45 -0700 proactive digest (<code>18</code> user sessions)</td>
+<td style="text-align: left;">Gmail (<code>jules-noreply</code>)</td>
+<td style="text-align: left;">Antigravity automation or retire</td>
+<td style="text-align: left;">Needs lead decision</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>linuxmalaysia/proposal-deployment-base-on-blockchain</code></td>
+<td style="text-align: left;">Weekly Tue ~09:13 -0700 proactive digest (<code>7</code> user sessions)</td>
+<td style="text-align: left;">Gmail (<code>jules-noreply</code>)</td>
+<td style="text-align: left;">Antigravity automation or retire</td>
+<td style="text-align: left;">Needs lead decision</td>
+</tr>
+</tbody>
+</table>
+<h3 id="memory-distillation-proposals-awaiting-lead-approval">Memory Distillation Proposals (Awaiting Lead Approval)</h3>
+<p><code>$rpc ListMemories</code> returned <code>HTTP 404</code>. Four durable correction themes extracted from human <code>userActivity.feedbackGiven</code> entries across the 59 DSOM sessions are proposed for Palace closets:</p>
+<ul>
+<li><strong>Confidentiality boundary (<code>room_dsom_protocol</code>):</strong> Never publish client names, agency acronyms, or internal multi-project checklists in public DSOM repositories (session <code>10380701794041866748</code>, <code>2026-10-19</code>).</li>
+<li><strong>PR review triage discipline (<code>room_dsom_protocol</code>):</strong> Always <code>git pull</code>, check each review comment against current code, fix only still-valid items, and skip resolved comments with a short reason (sessions <code>16673742360864513659</code> and <code>11524296172110678004</code>, <code>2026-08-05</code>..<code>06</code>).</li>
+<li><strong>Relative doc links (<code>room_tooling</code>):</strong> Replace absolute GitHub URLs in <code>mkdocs.yml</code> and docs with relative paths to keep Render and MkDocs builds warning-free (sessions <code>953684032961260099</code> and <code>2765033707433388428</code>, <code>2026-08-06</code>..<code>14</code>).</li>
+<li><strong>Render Blueprint preference (<code>room_tooling</code>):</strong> Manage Render static sites declaratively through <code>render.yaml</code> Blueprint config (session <code>953684032961260099</code>, <code>2026-08-06</code>).</li>
+<li><strong>Per-repo farewell archives:</strong> Partial memories already live in merged November 2026 PRs (<code>ASIMP#92</code>, <code>all-my-notes-as-linux-sysadmin#41</code>, <code>CmsForNerd#172</code>).</li>
 </ul>
 <h2 id="open-brain-maintenance-items">Open Brain-Maintenance Items</h2>
 <table>
@@ -5102,6 +5261,13 @@
 </tbody>
 </table>
 <h2 id="session-log">Session Log</h2>
+<h3 id="2026-12-14-wsl2-reanimation-and-jules-turndown-export">2026-12-14 — WSL2 Reanimation and Jules Turndown Export</h3>
+<ul>
+<li>Booted in WSL2-only workspace, fast-forwarded <code>main</code> to <code>cc89c477</code>, and passed baseline OKF and pytest checks (236 passed).</li>
+<li>Installed <code>@google/jules</code> <code>v0.1.42</code> into <code>~/.local/bin/jules</code> and exported all <code>409/409</code> Jules sessions (<code>405</code> patches, <code>9.6 GB</code>, <code>88</code> CLI repos) to <code>/home/haris/jules-export</code> outside Git.</li>
+<li>Recorded <code>HTTP 404</code> on the four <code>$rpc</code> endpoints (<code>GetUserSettings</code>, <code>ListEnvironmentVariables</code>, <code>ListScheduledTasks</code>, <code>ListSources</code>).</li>
+<li>Reconstructed scheduled and proactive jobs from <code>sessions.json</code> (<code>taskOrigin</code>), Gmail notifications, and <code>.github/workflows/</code>, and proposed four durable memory distillations from the 59 DSOM sessions for lead approval.</li>
+</ul>
 <h3 id="2026-12-13-reanimation-and-handshake">2026-12-13 — Reanimation and Handshake</h3>
 <ul>
 <li>Pulled <code>main</code>, read every file in <code>.agents/brain/</code> (core ledgers, wings, hibernation notes, software spoke, 30 proposals).</li>
@@ -5116,7 +5282,7 @@
 <li><a href="../palace_registry/">palace_registry.md</a> — spatial index reconciled in this session.</li>
 </ul>
 <hr />
-<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-13</em>
+<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-14</em>
 <em>Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0</em></p>
 
 
