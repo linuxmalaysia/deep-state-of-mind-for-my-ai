@@ -43,7 +43,6 @@ spec_version: "0.2"
 * [🔄 NOSS Integration Guide](docs/governance/NOSS-INTEGRATION-GUIDE.md)
 * [🐍 Python UV Environment Guide](docs/governance/PYTHON-UV-ENVIRONMENT-GUIDE.md)
 * [🔍 Automation Audit Ledger](docs/governance/AUTOMATION-AUDIT-LIST.md)
-* [📈 DSOM Token Efficiency Report](docs/governance/DSOM-TOKEN-EFFICIENCY-REPORT.md)
 * [⚙️ Byte-Capped Execution Framework](docs/governance/BYTE-CAPPED-EXECUTION-FRAMEWORK.md)
 * [⚡ DSOM Ingestion Latency Architecture](docs/governance/DSOM-INGESTION-LATENCY-ARCHITECTURE.md)
 * [🎯 DSOM Token Performance Playbook](docs/governance/DSOM-TOKEN-PERFORMANCE-PLAYBOOK.md)

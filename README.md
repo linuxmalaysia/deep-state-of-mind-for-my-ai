@@ -226,7 +226,7 @@ Each Room has a `closet.md` — a distilled, high-density knowledge summary the 
 
 ### Open Knowledge Format (OKF) Integration
 
-The DSOM Spatial Memory Palace and Skill Library are standardised on Google Cloud's **Open Knowledge Format (OKF v0.1 & v0.2)**. By using YAML frontmatter metadata and progressive disclosure directory routers (`index.md`), DSOM achieves a **98%+ token compression ratio**, allowing AI agents to query knowledge in ~50 tokens per file instead of reading massive, unformatted code files. Read the full [`docs/OKF-ADOPTION-GUIDE.md`](docs/OKF-ADOPTION-GUIDE.md) to adopt OKF across your repository.
+The DSOM Spatial Memory Palace and Skill Library are standardised on Google Cloud's **Open Knowledge Format (OKF v0.1 & v0.2)**. By using YAML frontmatter metadata and progressive disclosure directory routers (`index.md`), DSOM lets AI agents query metadata before reading full files. Read the full [`docs/OKF-ADOPTION-GUIDE.md`](docs/OKF-ADOPTION-GUIDE.md) to adopt OKF across your repository.
 
 ### Palace Quick Start
 
@@ -556,7 +556,7 @@ Once Step 6 is complete, the AI knows:
 | [`docs/governance/AI-SKILL-ARCHITECTURE.md`](docs/governance/AI-SKILL-ARCHITECTURE.md) | ⚙️ AI Skill Architecture — Progressive Disclosure & Semantic Routing mechanics |
 | [`docs/governance/DSOM-ARCHITECTURE-ANALYSIS.md`](docs/governance/DSOM-ARCHITECTURE-ANALYSIS.md) | 🏗️ Architecture Analysis — Codebase and Structural breakdown of the framework |
 | [`docs/governance/ZERO-GLOBAL-MEMORY.md`](docs/governance/ZERO-GLOBAL-MEMORY.md) | 🧠 Zero-Global Memory — The Sovereign AI Memory Architecture & Cognitive Flow |
-| [`docs/governance/DSOM-TOKEN-PERFORMANCE-PLAYBOOK.md`](docs/governance/DSOM-TOKEN-PERFORMANCE-PLAYBOOK.md) | ⚡ Token Efficiency Playbook — Benchmarks proving 96.23% context reduction |
+| [`docs/governance/DSOM-TOKEN-PERFORMANCE-PLAYBOOK.md`](docs/governance/DSOM-TOKEN-PERFORMANCE-PLAYBOOK.md) | ⚡ Token Efficiency Playbook — Token efficiency playbook |
 | [`docs/governance/BYTE-CAPPED-EXECUTION-FRAMEWORK.md`](docs/governance/BYTE-CAPPED-EXECUTION-FRAMEWORK.md) | 🛡️ Byte-Capped Execution — Circuit breaker preventing context flooding |
 | [`docs/governance/AUTOMATION-AUDIT-LIST.md`](docs/governance/AUTOMATION-AUDIT-LIST.md) | 📋 Automation Audit Ledger — Comprehensive index of all execution scripts |
 | [`docs/governance/PYTHON-UV-ENVIRONMENT-GUIDE.md`](docs/governance/PYTHON-UV-ENVIRONMENT-GUIDE.md) | 🐍 Python UV Guide — Governance policy for isolated Python environments |

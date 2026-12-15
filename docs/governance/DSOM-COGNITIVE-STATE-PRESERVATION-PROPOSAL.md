@@ -129,7 +129,7 @@ sequenceDiagram
     Agent-->>Human: Verified result + [DSOM EPISODIC RECORD]
 ```
 
-By enforcing metadata discovery before full-text loading, token consumption drops by **98%+**, allowing complex repositories to be managed within compact context windows.
+By enforcing metadata discovery before full-text loading, complex repositories can be managed within compact context windows.
 
 ---
 

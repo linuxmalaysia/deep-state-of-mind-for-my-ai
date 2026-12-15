@@ -54,14 +54,14 @@ The **Deep State of Mind (DSOM)** protocol relies on OKF as its primary context 
 │  ┌───────────────┐          ┌───────────────┐          ┌───────────────┐│
 │  │ Progressive   │          │ Zero-Loss     │          │ Multi-Agent   ││
 │  │ Disclosure    │          │ Reanimation   │          │ MCP Server    ││
-│  │ (~98% Token   │          │ (Instant      │          │ (FastMCP /    ││
+│  │ (Token        │          │ (Instant      │          │ (FastMCP /    ││
 │  │ Compression)  │          │ Re-alignment) │          │ OpenWiki)     ││
 │  └───────────────┘          └───────────────┘          └───────────────┘│
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 1. Project Target: 98%+ Token & Cost Compression Ratio
-Loading raw source code, exhaustive database dumps, or thousands of lines of unformatted documentation into an LLM prompt consumes hundreds of thousands of context tokens, draining API budgets and degrading reasoning quality. In DSOM, OKF YAML frontmatter allows AI agents to scan lightweight metadata blocks (~50 tokens per file) to locate exact information before selectively reading deep content. As an engineering target, this compresses initial prompt overhead by over 98%.
+### 1. Project Target: Token & Cost Compression
+Loading raw source code, exhaustive database dumps, or thousands of lines of unformatted documentation into an LLM prompt consumes hundreds of thousands of context tokens, draining API budgets and degrading reasoning quality. In DSOM, OKF YAML frontmatter allows AI agents to scan lightweight metadata blocks (~50 tokens per file) to locate exact information before selectively reading deep content.
 
 ### 2. Progressive Disclosure via Directory Index Routers
 Instead of dumping an entire repository into active memory, OKF uses hierarchical `index.md` files at directory roots. An AI agent reads the root `index.md` first to build a topographical map of available domains, traversing deeper into specific concept files only when required for immediate execution.

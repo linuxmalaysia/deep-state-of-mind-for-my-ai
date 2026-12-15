@@ -584,7 +584,7 @@ class ReadmeOkfIntegrationTests(unittest.TestCase):
 
     def test_okf_integration_section_present(self):
         self.assertIn("### Open Knowledge Format (OKF) Integration", self.content)
-        self.assertIn("98%+ token compression ratio", self.content)
+        self.assertIn("lets AI agents query metadata before reading full files", self.content)
         self.assertIn("[`docs/OKF-ADOPTION-GUIDE.md`](docs/OKF-ADOPTION-GUIDE.md)", self.content)
 
     def test_okf_integration_section_precedes_quick_start_table(self):
@@ -704,7 +704,7 @@ class StartHereOkfEntryPointTests(unittest.TestCase):
             "specification that powers DSOM's spatial memory architecture",
             self.content,
         )
-        self.assertIn("98%+ token compression", self.content)
+        self.assertIn("enables progressive disclosure directory routing", self.content)
 
     def test_entry_point_17_is_before_entry_point_18(self):
         entry_16_idx = self.content.index("## 16. The Legal & Disclaimer Entry Point")
