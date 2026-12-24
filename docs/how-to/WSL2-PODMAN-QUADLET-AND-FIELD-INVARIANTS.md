@@ -6,18 +6,12 @@ timestamp: "2026-12-24T11:10:00Z"
 description: "Field-proven DSOM v11 patterns promoted from production downstream deployments: runnable OKF v0.2 Attested Computations, stdlib validator, WSL2 rootless Podman Quadlet invariants, and Antigravity/Council/WeasyPrint fixes."
 topics: ["wsl2", "podman", "quadlet", "okf-v02", "guardrails", "field-invariants"]
 resource: "/docs/how-to/WSL2-PODMAN-QUADLET-AND-FIELD-INVARIANTS.md"
-sources:
-  - id: dsom-upstream-advisory-20261224
-    title: "DSOM Upstream Technical Audit, Corrections & Field Promotion Advisory (2026-12-24)"
-    author: "Harisfazillah Jamel (LinuxMalaysia)"
-    resource: "/references/DSOM-Upstream-Audit-and-Remediation-Advisory-20261224.pdf"
-    url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/references/DSOM-Upstream-Audit-and-Remediation-Advisory-20261224.pdf"
-    type: audit_advisory
+sources: [{id: dsom-upstream-advisory-20261224, title: "DSOM Upstream Technical Audit, Corrections & Field Promotion Advisory (2026-12-24)", author: "Harisfazillah Jamel (LinuxMalaysia)", resource: "/references/DSOM-Upstream-Audit-and-Remediation-Advisory-20261224.pdf", url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/references/DSOM-Upstream-Audit-and-Remediation-Advisory-20261224.pdf", type: audit_advisory}]
+status: stable
+generated: {by: Google Antigravity, timestamp: "2026-12-24T11:10:00Z"}
+stale_after: "2027-12-24"
 spec_version: "0.2"
 concept_id: wsl2_podman_quadlet_field_invariants
-status: stable
-stale_after: "2027-12-24"
-generated: {by: "Google Antigravity", timestamp: "2026-12-24T11:10:00Z"}
 verified: true
 ---
 # WSL2 Podman Quadlet, Attested Computations & Field Invariants

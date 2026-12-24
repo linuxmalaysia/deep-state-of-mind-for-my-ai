@@ -6,25 +6,16 @@ timestamp: "2026-12-24T12:20:00Z"
 description: "Runnable DSOM reference implementation of an OKF v0.2 Attested Computation separating policy thresholds, sanctioned SQL execution, and zero-LLM Python receipt attestation."
 topics: ["okf-v02", "attested-computation", "budget", "reference", "guardrails"]
 resource: "/docs/reference/attested-computation-budget-cap-example.md"
-sources:
-  - id: okf-attested-computations
-    title: "Attested Computations in Open Knowledge Format (OKF v0.2)"
-    author: "Harisfazillah Jamel (LinuxMalaysia)"
-    resource: "/docs/explanation/attested-computations-okf.md"
-    url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/explanation/attested-computations-okf.md"
-    type: architecture_spec
+sources: [{id: okf-attested-computations, title: "Attested Computations in Open Knowledge Format (OKF v0.2)", author: "Harisfazillah Jamel (LinuxMalaysia)", resource: "/docs/explanation/attested-computations-okf.md", url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/explanation/attested-computations-okf.md", type: architecture_spec}]
+status: stable
+generated: {by: Google Antigravity, timestamp: "2026-12-24T12:20:00Z"}
+stale_after: "2027-12-24"
 spec_version: "0.2"
 concept_id: attested_computation_budget_cap_reference
-status: stable
-stale_after: "2027-12-24"
-generated: {by: "Google Antigravity", timestamp: "2026-12-24T12:20:00Z"}
 verified: true
-runtime: "postgres"
-executor:
-  resource: "tools/analytics/budget_executor_reference.py#get_monthly_budget_sql"
-  receipt: ["currency", "month_spend", "warning_limit", "hard_ceiling", "remaining", "utilisation_pct", "routing_mode"]
-attester:
-  resource: "tools/analytics/attest_budget_reference.py"
+runtime: postgres
+executor: {resource: "tools/analytics/budget_executor_reference.py#get_monthly_budget_sql", receipt: ["currency", "month_spend", "warning_limit", "hard_ceiling", "remaining", "utilisation_pct", "routing_mode"]}
+attester: {resource: "tools/analytics/attest_budget_reference.py"}
 ---
 # Reference Attested Computation: Monthly AI Budget Pacing Gate
 
