@@ -31,7 +31,7 @@ Because the AI is bound by the "Zero-Global / Spatial Memory" mandate, it does n
 
 ## 3. The Master Onboarding Map: `START-HERE.md`
 
-If the AI is placed in a brand new project or needs to orient itself globally, it references [`START-HERE.md`](file:///START-HERE.md). This is the master blueprint that links out to the 11 Entry Points, ensuring the AI knows exactly which governance document controls which subsystem.
+If the AI is placed in a brand new project or needs to orient itself globally, it references [`START-HERE.md`](../../START-HERE.md). This is the master blueprint that links out to the onboarding Entry Points, ensuring the AI knows exactly which governance document controls which subsystem.
 
 ## 4. Deep Governance Topography (`docs/governance/`)
 

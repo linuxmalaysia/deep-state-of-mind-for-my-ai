@@ -15,7 +15,7 @@ description: "OKF-compliant documentation for AI-COGNITIVE-TWIN-PROTOCOL.md."
 
 > **"Advisory over Execution. Logic over Operation. Partnership through Environmental Awareness."**
 
-> **USAGE:** This is a **generic template**. Replace all `[PLACEHOLDER]` values with your project-specific details when adopting DSOM for a new project. This file should live in your project's `docs/` directory.
+> **USAGE:** This file is the active protocol for `deep-state-of-mind-for-my-ai`. When bootstrapping a downstream repository, copy the clean blank template from [`templates/AI-COGNITIVE-TWIN-PROTOCOL.template.md`](../../templates/AI-COGNITIVE-TWIN-PROTOCOL.template.md).
 
 ---
 

@@ -15,11 +15,11 @@ generated: human-and-ai
 verified: verified
 status: authoritative
 stale_after: "2027-09-04T12:00:00Z"
-description: "The authoritative copy-paste prompt for initialising any AI agent (Jules, Antigravity, Claude, Cursor, Copilot, Gemini) into full DSOM Protocol compliance."
+description: "The authoritative copy-paste prompt for initialising any AI agent (Google Antigravity, Hermes, Claude Code, Cursor, Copilot, Gemini) into full DSOM Protocol compliance."
 ---
 # 🚀 Start AI Agents Master Setup Prompt & Execution Protocol
 
-> **Entry Point 23:** This document provides the universal, copy-pasteable **Start AI Agents Prompt** designed to bootstrap and align any AI agent (Google Jules, Google Antigravity, Anthropic Claude, Cursor, GitHub Copilot, OpenAI ChatGPT, Google Gemini) with the **Deep State of Mind (DSOM) Protocol** for first-time project setup.
+> **Entry Point 23:** This document provides the universal, copy-pasteable **Start AI Agents Prompt** designed to bootstrap and align any AI agent (Google Antigravity, Hermes, Anthropic Claude Code, Cursor, GitHub Copilot, OpenAI ChatGPT, Google Gemini) with the **Deep State of Mind (DSOM) Protocol** for first-time project setup.
 
 ---
 
@@ -57,7 +57,7 @@ Create the `.agents/brain/` spatial memory directory and populate the 4 foundati
 - **`active_context_manifest.md`:** Live tracking manifest listing all files currently in active engineering scope with valid OKF frontmatter.
 
 ### 3. UNIVERSAL GATEWAY MATRIX & DOWNSTREAM FOOTPRINT
-Deploy the Universal Gateway Matrix to compel foreign AI agents (Cursor, Claude Code, Copilot, Jules, Gemini) to strictly honor the DSOM brain:
+Deploy the Universal Gateway Matrix to compel foreign AI agents (Google Antigravity, Hermes, Claude Code, Cursor, Copilot, Gemini) to strictly honor the DSOM brain:
 - Create `.cursorrules` with DSOM governance and Concise Output Standard (DTS 0.1).
 - Create `CLAUDE.md` with DSOM commands, testing invariants, and DTS 0.1 standards.
 - Create `.github/copilot-instructions.md` with GitHub Copilot execution boundaries.

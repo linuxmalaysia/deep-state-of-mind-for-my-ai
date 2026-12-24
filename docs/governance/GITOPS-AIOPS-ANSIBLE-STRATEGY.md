@@ -226,7 +226,7 @@ Every DSOM project using Ansible MUST follow this structure:
 
 ```
 
-### 4.4 Ansible Prerequisites Checklist
+### 4.5 Ansible Prerequisites Checklist
 
 Before running any playbook, the AI MUST verify all of the following:
 
@@ -237,7 +237,7 @@ Before running any playbook, the AI MUST verify all of the following:
 - [ ] The correct Ansible version is installed (`ansible --version`)
 - [ ] Connectivity verified (`ansible all -m ping -i inventory/hosts.yml`)
 
-### 4.5 Core Ansible Commands Reference
+### 4.6 Core Ansible Commands Reference
 
 ```bash
 

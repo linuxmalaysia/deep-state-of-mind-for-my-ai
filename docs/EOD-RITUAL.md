@@ -63,7 +63,7 @@ Before running any tools, ask the AI to help prepare the brain artifacts:
 
 ---
 
-###  Step 1b — Hibernation Notes Export (Human Memory Backup)
+### 📝 Step 1b — Hibernation Notes Export (Human Memory Backup)
 
 Run this prompt in your AI session **before closing the chat**. It exports everything the AI knows — your full project context, instructions, progress, and environment — into a single code block you can save locally.
 
