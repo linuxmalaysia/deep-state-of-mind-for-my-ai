@@ -47,6 +47,8 @@ def validate_links(repo_root: Path) -> list[str]:
     """
     errors = []
     link_re = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
+    fenced_re = re.compile(r"```.*?```", re.DOTALL)
+    win_file_uri_re = re.compile(r"^file:///[a-zA-Z]:/")
 
     # Target directories and files representing our new Diátaxis documentation system
     target_paths = [
@@ -76,9 +78,15 @@ def validate_links(repo_root: Path) -> list[str]:
             errors.append(f"Could not read file {filepath}: {e}")
             continue
 
-        links = link_re.findall(content)
+        stripped = fenced_re.sub("", content)
+        links = link_re.findall(stripped)
         for text, url in links:
-            url_clean = url.split("#")[0].strip() # Strip anchors
+            url_clean = url.split("#")[0].strip()  # Strip anchors
+            if win_file_uri_re.match(url_clean):
+                errors.append(
+                    f"In {filepath.relative_to(repo_root)}: hardcoded Windows file URI '{url}' is forbidden."
+                )
+                continue
             if not url_clean or is_external_or_special(url):
                 continue
 
@@ -97,6 +105,21 @@ def validate_links(repo_root: Path) -> list[str]:
                 errors.append(
                     f"In {filepath.relative_to(repo_root)}: Broken link '{url}' (resolved to non-existent path: {resolved_path.relative_to(repo_root)})"
                 )
+
+    gov_dir = repo_root / "docs" / "governance"
+    if gov_dir.is_dir():
+        for md in sorted(gov_dir.glob("*.md")):
+            if md.is_symlink():
+                continue
+            try:
+                stripped = fenced_re.sub("", md.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            for _, url in link_re.findall(stripped):
+                if win_file_uri_re.match(url.strip()):
+                    errors.append(
+                        f"In {md.relative_to(repo_root)}: hardcoded Windows file URI '{url}' is forbidden."
+                    )
 
     return errors
 

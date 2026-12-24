@@ -172,10 +172,10 @@ The specification defines two strict environment variables that conformant clien
 
 ## 📚 Related Governance & References
 
-- [`docs/governance/DSOM-MCP-ARCHITECTURE.md`](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/docs/governance/DSOM-MCP-ARCHITECTURE.md) — FastMCP Server Reference.
-- [`docs/governance/AI-GUARDRAILS-MASTER-GUIDE.md`](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/docs/governance/AI-GUARDRAILS-MASTER-GUIDE.md) — Pre-Commit & Runtime Interception.
+- [`docs/governance/DSOM-MCP-ARCHITECTURE.md`](DSOM-MCP-ARCHITECTURE.md) — FastMCP Server Reference.
+- [`docs/governance/AI-GUARDRAILS-MASTER-GUIDE.md`](AI-GUARDRAILS-MASTER-GUIDE.md) — Pre-Commit & Runtime Interception.
 - [Agent Plugins 1.0.0 Specification](https://agent-plugins.org/specification) — Normative Standard.
 
 ---
-*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-08-22*  
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-24*  
 *Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*
