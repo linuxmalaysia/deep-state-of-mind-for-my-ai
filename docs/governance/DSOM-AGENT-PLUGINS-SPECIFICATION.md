@@ -177,5 +177,5 @@ The specification defines two strict environment variables that conformant clien
 - [Agent Plugins 1.0.0 Specification](https://agent-plugins.org/specification) — Normative Standard.
 
 ---
-*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-08-22*  
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-24*  
 *Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*

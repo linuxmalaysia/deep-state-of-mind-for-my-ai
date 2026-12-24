@@ -383,5 +383,5 @@ For human operators and AI agents seeking specialized details on specific guardr
 * [The Core AI Rulebook](file:///.agents/AGENTS.md) - Rules 2, 6, 10, 13, 16, 20, 24, 28, and 29.
 
 ---
-*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-08-22*  
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-24*  
 *Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*

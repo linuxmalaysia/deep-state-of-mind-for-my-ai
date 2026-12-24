@@ -2,9 +2,16 @@
 
 import pathlib
 import re
+import sys
+import tempfile
 import unittest
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+if str(REPO_ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "tools"))
+
+import check_docs_links  # noqa: E402
+
 FENCED_BLOCK_RE = re.compile(r"```.*?```", re.DOTALL)
 WIN_FILE_URI_RE = re.compile(r"file:///[a-zA-Z]:/")
 MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
@@ -30,8 +37,8 @@ class RuleFileSizeTests(unittest.TestCase):
         self.assertIn("<!-- dts:end -->", text)
 
 
-class GovernanceRelativeLinkTests(unittest.TestCase):
-    """Ensure zero hardcoded Windows file:///d:/ links in docs/governance/."""
+class DocsWindowsLinkGuardTests(unittest.TestCase):
+    """Ensure zero hardcoded Windows file:///d:/ links across all docs/."""
 
     FIXED_DOCS = [
         REPO_ROOT / "docs" / "governance" / "AI-GUARDRAILS-MASTER-GUIDE.md",
@@ -39,10 +46,12 @@ class GovernanceRelativeLinkTests(unittest.TestCase):
         REPO_ROOT / "docs" / "governance" / "DSOM-AGENT-PLUGINS-SPECIFICATION.md",
     ]
 
-    def test_zero_windows_file_uris_in_governance_docs(self):
-        gov_dir = REPO_ROOT / "docs" / "governance"
+    def test_zero_windows_file_uris_across_all_docs(self):
+        docs_dir = REPO_ROOT / "docs"
         hits = []
-        for md in sorted(gov_dir.glob("*.md")):
+        for md in sorted(docs_dir.rglob("*.md")):
+            if md.is_symlink() or any(part.startswith(".") for part in md.relative_to(docs_dir).parts):
+                continue
             stripped = FENCED_BLOCK_RE.sub("", md.read_text(encoding="utf-8"))
             for match in WIN_FILE_URI_RE.finditer(stripped):
                 hits.append(f"{md.relative_to(REPO_ROOT)}: {match.group(0)}")
@@ -62,6 +71,19 @@ class GovernanceRelativeLinkTests(unittest.TestCase):
                 if not resolved.exists():
                     missing.append(f"{md.relative_to(REPO_ROOT)} -> {target}")
         self.assertEqual(missing, [], f"Broken relative links: {missing}")
+
+    def test_check_docs_links_rejects_windows_file_uri(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            gov = root / "docs" / "governance"
+            gov.mkdir(parents=True)
+            (gov / "bad.md").write_text(
+                "See [Broken](file:///d:/Users/Example/doc.md).\n",
+                encoding="utf-8",
+            )
+            errors = check_docs_links.validate_links(root)
+            self.assertEqual(len(errors), 1)
+            self.assertIn("hardcoded Windows file URI", errors[0])
 
 
 if __name__ == "__main__":
