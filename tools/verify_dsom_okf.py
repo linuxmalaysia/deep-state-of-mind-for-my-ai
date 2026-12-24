@@ -38,6 +38,7 @@ SECRET_PATTERNS = [
 ]
 
 _LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+_WIN_FILE_URI_RE = re.compile(r"^file:///[a-zA-Z]:/")
 
 
 def is_excluded(rel: str) -> bool:
@@ -103,6 +104,9 @@ def check_markdown_links(root: Path) -> list[str]:
         body = _strip_fenced_code(md.read_text(encoding="utf-8"))
         for match in _LINK_RE.finditer(body):
             target = match.group(1).strip().split()[0]
+            if _WIN_FILE_URI_RE.match(target):
+                errors.append(f"{rel}: hardcoded Windows file URI '{target}'")
+                continue
             if not target or target.startswith(("#", "http://", "https://", "mailto:", "file://", "conversation://")):
                 continue
             target_path = target.split("#", 1)[0]

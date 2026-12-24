@@ -26,11 +26,11 @@ This guide promotes four battle-tested engineering patterns from production DSOM
 
 ## 1. Runnable OKF v0.2 Attested Computations (E-01)
 
-Pair every deterministic SQL or telemetry query with an OKF v0.2 Markdown contract and a zero-LLM Python attester run inside `pytest`:
+Pair every deterministic SQL or telemetry query with an OKF v0.2 Markdown contract and a zero-LLM Python attester run inside `pytest`. See the runnable reference implementation in [`docs/reference/attested-computation-budget-cap-example.md`](../reference/attested-computation-budget-cap-example.md):
 
-1. Store the canonical SQL query in `docs/reference/attested-<metric>.md`.
-2. Hash the SQL block in `tools/analytics/attest_<metric>.py` and assert exact parity against the application's query module.
-3. Validate live JSON receipt fields mechanically inside `pytest` without LLM involvement.
+1. Store the canonical SQL query in `docs/reference/attested-computation-budget-cap-example.md`.
+2. Hash the SQL block in [`tools/analytics/attest_budget_reference.py`](../../tools/analytics/attest_budget_reference.py) and assert exact parity against [`tools/analytics/budget_executor_reference.py`](../../tools/analytics/budget_executor_reference.py).
+3. Validate JSON receipt fields mechanically inside `pytest` (`tests/test_attested_budget_reference.py`) without LLM involvement.
 
 ## 2. Stdlib Downstream Validator & Active FastMCP Guardian (E-02)
 
@@ -40,7 +40,7 @@ Use [`tools/verify_dsom_okf.py`](../../tools/verify_dsom_okf.py) in downstream `
 uv run python tools/verify_dsom_okf.py --strict-v02
 ```
 
-It enforces BOM-free OKF v0.2 frontmatter (`topics:` after `description:`), relative Markdown link resolution, the Rule 19 `4,000`-token skill budget, the `24,000`-byte Antigravity rule cap, and Credential Guardian secret scanning. Pair it with an inline Active-State Credential Guardian inside FastMCP tool handlers.
+It enforces BOM-free OKF v0.2 frontmatter (`topics:` after `description:`), relative Markdown link resolution (rejecting Windows `file:///[a-zA-Z]:/` URIs), the Rule 19 `4,000`-token skill budget, the `24,000`-byte Antigravity rule cap, and Credential Guardian secret scanning. Pair it with [`tools/mcp/credential_guardian.py`](../../tools/mcp/credential_guardian.py) wired into [`tools/mcp/server.py`](../../tools/mcp/server.py) for Active-State FastMCP payload protection.
 
 ## 3. WSL2 + Rootless Podman Quadlet Invariants (E-03)
 

@@ -28,6 +28,7 @@ Reference material provides **highly structured, key factual information** detai
 - **[bench_brain.py](bench_brain.md):** Spatial context memory access throughput benchmark.
 - **[dsom_token_auditor.py](dsom_token_auditor.md):** Tiktoken-based token optimisation and audit calculator.
 - **[mkdocs_hooks.py](mkdocs_hooks.md):** Custom MkDocs page hooks for link rewriting and path normalization.
+- **[Reference Attested Computation: Monthly AI Budget Pacing Gate](attested-computation-budget-cap-example.md):** Runnable OKF v0.2 Attested Computation contract paired with `tools/analytics/attest_budget_reference.py`.
 
 ---
 *Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-08-14*

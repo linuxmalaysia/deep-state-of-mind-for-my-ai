@@ -46,6 +46,8 @@ If you or your AI agent do **not** want to `git clone` or `git pull` this reposi
 | **Council Persona (Harisfazillah Jamel)** | [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/reference/COUNCIL-PERSONA-HARISFAZILLAH-JAMEL/`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/reference/COUNCIL-PERSONA-HARISFAZILLAH-JAMEL/) | Sovereign Council persona spec & multi-agent integration guide |
 | **QMD Search How-To Guide** | [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/how-to/install-and-use-qmd-search/`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/how-to/install-and-use-qmd-search/) | On-device QMD hybrid search setup & sync |
 | **Panduan Enjin Carian QMD** | [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/how-to/panduan-pemasangan-dan-penggunaan-qmd/`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/how-to/panduan-pemasangan-dan-penggunaan-qmd/) | Panduan lengkap enjin carian QMD (BM) |
+| **WSL2 Podman & Field Invariants** | [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/how-to/WSL2-PODMAN-QUADLET-AND-FIELD-INVARIANTS/`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/how-to/WSL2-PODMAN-QUADLET-AND-FIELD-INVARIANTS/) | Promoted DSOM v11 field patterns, stdlib validator & Quadlet SOP |
+| **Attested Computation Reference** | [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/reference/attested-computation-budget-cap-example/`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/reference/attested-computation-budget-cap-example/) | Runnable OKF v0.2 Attested Computation contract & attester |
 
 ---
 

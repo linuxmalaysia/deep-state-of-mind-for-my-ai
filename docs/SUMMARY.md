@@ -34,6 +34,7 @@ spec_version: "0.2"
 * [Run FastMCP Server](how-to/run-fastmcp-server.md)
 * [Generate SEO Assets and Sitemaps](how-to/generate-sitemaps-seo.md)
 * [Operate OpenWiki Emulator](how-to/use-openwiki-emulator.md)
+* [WSL2 Podman Quadlet, Attested Computations & Field Invariants](how-to/WSL2-PODMAN-QUADLET-AND-FIELD-INVARIANTS.md)
 
 ## 📋 Reference Material
 
@@ -48,6 +49,7 @@ spec_version: "0.2"
 * [bench_brain.py Reference](reference/bench_brain.md)
 * [dsom_token_auditor.py Reference](reference/dsom_token_auditor.md)
 * [mkdocs_hooks.py Reference](reference/mkdocs_hooks.md)
+* [Reference Attested Computation: Monthly AI Budget Pacing Gate](reference/attested-computation-budget-cap-example.md)
 * [Agent Plugins 1.0.0 Specification](governance/DSOM-AGENT-PLUGINS-SPECIFICATION.md)
 * [Mintlify One-Way Sync Pipeline](governance/MINTLIFY-ONE-WAY-SYNC-PIPELINE.md)
 * [Mintlify User Manual Sync Guide](governance/MINTLIFY-USER-MANUAL-SYNC-GUIDE.md)

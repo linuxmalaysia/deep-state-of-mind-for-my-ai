@@ -95,6 +95,7 @@ Important non-obvious constraints: AI agents must never run commands directly on
 - [Generate SEO Assets and Sitemaps](docs/how-to/generate-sitemaps-seo.md): How-to for compiling SEO sitemaps and robots.
 - [Operate OpenWiki Emulator](docs/how-to/use-openwiki-emulator.md): How-to for initializing/searching the OpenWiki.
 - [Install and Use QMD On-Device Search](docs/how-to/install-and-use-qmd-search.md): Step-by-step guide for QMD installation, multi-project collections, incremental indexing, cron background sync, and MCP setup.
+- [WSL2 Podman Quadlet, Attested Computations & Field Invariants](docs/how-to/WSL2-PODMAN-QUADLET-AND-FIELD-INVARIANTS.md): Promoted DSOM v11 field patterns including runnable OKF v0.2 Attested Computations, stdlib validator, rootless Podman Quadlets, and Antigravity/WeasyPrint fixes.
 - [Panduan Lengkap Enjin Carian QMD](docs/how-to/panduan-pemasangan-dan-penggunaan-qmd.md): Panduan lengkap pemasangan, seni bina berbilang projek, pengindeksan bertahap, automasi cron, dan integrasi MCP untuk enjin carian QMD (Bahasa Melayu).
 - [Reference Material Overview](docs/reference/index.md): Structured key reference facts index.
 - [generate_sitemaps.py Reference](docs/reference/generate_sitemaps.md): Factual reference for sitemap generator.
@@ -105,6 +106,7 @@ Important non-obvious constraints: AI agents must never run commands directly on
 - [bench_brain.py Reference](docs/reference/bench_brain.md): Factual reference for spatial bench tool.
 - [dsom_token_auditor.py Reference](docs/reference/dsom_token_auditor.md): Factual reference for token auditor.
 - [mkdocs_hooks.py Reference](docs/reference/mkdocs_hooks.md): Factual reference for MkDocs hooks.
+- [Reference Attested Computation: Monthly AI Budget Pacing Gate](docs/reference/attested-computation-budget-cap-example.md): Runnable OKF v0.2 Attested Computation contract and zero-LLM Python attester reference.
 - [Explanation and Design Overview](docs/explanation/index.md): Context and architectural design decisions.
 - [OpenWiki & FastMCP Architecture](docs/explanation/openwiki-mcp-architecture.md): Structural details of the knowledge layer.
 - [Attested Computations in OKF v0.2](docs/explanation/attested-computations-okf.md): Explores Attested Computations in OKF v0.2, bridging definitions and runnable queries for verifiable AI knowledge.

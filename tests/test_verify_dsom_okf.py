@@ -68,12 +68,14 @@ class VerifyDsomOkfTests(unittest.TestCase):
             self.assertTrue(any("UTF-8 BOM" in e for e in errs))
             self.assertTrue(any("immediately follow" in e for e in errs))
 
-    def test_detects_rule_cap_and_secret_leak(self):
+    def test_detects_rule_cap_windows_link_and_secret_leak(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             (root / "AGENTS.md").write_text("x" * 25000, encoding="utf-8")
+            (root / "win.md").write_text("See [Win](file:///d:/Users/Test/doc.md).\n", encoding="utf-8")
             (root / "leak.txt").write_text("token = 'ghp_1234567890123456789012345'\n", encoding="utf-8")
             self.assertEqual(len(v.check_rule_byte_caps(root)), 1)
+            self.assertTrue(any("hardcoded Windows file URI" in e for e in v.check_markdown_links(root)))
             self.assertTrue(any("API/Git bearer token" in e for e in v.check_secrets(root)))
 
 
