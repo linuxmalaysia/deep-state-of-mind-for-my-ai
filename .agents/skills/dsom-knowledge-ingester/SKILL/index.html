@@ -5348,16 +5348,20 @@ You must populate the <strong>Five Trust &amp; Freshness Pillars</strong>:</p>
 <span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"how-to"</span>
 <span class="nt">concept_id</span><span class="p">:</span><span class="w"> </span><span class="s">"ingested_topic_name"</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Ingested</span><span class="nv"> </span><span class="s">Topic</span><span class="nv"> </span><span class="s">Technical</span><span class="nv"> </span><span class="s">Protocol"</span>
+<span class="nt">timestamp</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-12-24T12:25:00Z"</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Concise</span><span class="nv"> </span><span class="s">summary</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ingested</span><span class="nv"> </span><span class="s">technical</span><span class="nv"> </span><span class="s">protocol."</span>
+<span class="nt">topics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"dsom"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"how-to"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"ingested-topic"</span><span class="p p-Indicator">]</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="s">"stable"</span>
-<span class="nt">stale_after</span><span class="p">:</span><span class="w"> </span><span class="s">"2027-03-06"</span>
+<span class="nt">verified</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">stale_after</span><span class="p">:</span><span class="w"> </span><span class="s">"2027-06-24"</span>
 <span class="nt">sources</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">"source_context_1"</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Raw</span><span class="nv"> </span><span class="s">Context</span><span class="nv"> </span><span class="s">Title"</span>
 <span class="w">    </span><span class="nt">author</span><span class="p">:</span><span class="w"> </span><span class="s">"User</span><span class="nv"> </span><span class="s">Provided</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">External"</span>
 <span class="w">    </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="s">"https://example.com"</span>
 <span class="nt">generated</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">by</span><span class="p">:</span><span class="w"> </span><span class="s">"DSOM</span><span class="nv"> </span><span class="s">Ingestion</span><span class="nv"> </span><span class="s">Agent</span><span class="nv"> </span><span class="s">v1.0"</span>
-<span class="w">  </span><span class="nt">timestamp</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-09-06T18:52:00Z"</span>
+<span class="w">  </span><span class="nt">by</span><span class="p">:</span><span class="w"> </span><span class="s">"Google</span><span class="nv"> </span><span class="s">Antigravity"</span>
+<span class="w">  </span><span class="nt">timestamp</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-12-24T12:25:00Z"</span>
 <span class="nn">---</span>
 </code></pre></div>
 <hr />
@@ -5379,17 +5383,16 @@ You must populate the <strong>Five Trust &amp; Freshness Pillars</strong>:</p>
 <li>Programmatically invoke <code>npx --no-install markdownlint-cli --fix &lt;filename.md&gt;</code> to resolve auto-formattable style errors.</li>
 <li>Ensure that the document successfully passes all rules permitted by the local <code>.markdownlint.json</code> configuration file.</li>
 <li>Verify that the frontmatter block does not trigger errors by keeping the file starting cleanly with <code>---</code> on line 1.</li>
-<li>Execute <code>uv run python tools/apply_okf_frontmatter.py --require-okf-v02 &lt;directory&gt;</code> to normalise metadata and reject newly synthesised Markdown documents unless <code>okf_version</code>, <code>spec_version</code>, <code>concept_id</code>, <code>status</code>, <code>stale_after</code>, <code>sources</code>, and <code>generated</code> contain valid OKF v0.2 values.</li>
+<li>Execute <code>uv run python tools/apply_okf_frontmatter.py --require-okf-v02 &lt;directory&gt;</code> to normalise metadata and reject newly synthesised Markdown documents unless <code>okf_version</code>, <code>spec_version</code>, <code>concept_id</code>, <code>status</code>, <code>verified</code> (boolean), <code>stale_after</code>, <code>sources</code>, <code>generated</code>, and <code>topics:</code> (immediately after <code>description:</code>) contain valid OKF v0.2 values.</li>
 <li>Run <code>uv run .agents/skills/dsom-signature-injector/scripts/inject.py &lt;directory&gt;</code> to append standard GPL v3.0 ownership signatures.</li>
-<li>Execute <code>uv run python tools/apply_okf_frontmatter.py &lt;directory&gt;</code> to verify and inject OKF v0.2 frontmatter headers into all newly synthesised Markdown documents.</li>
-<li>Run <code>python .agents/skills/dsom-signature-injector/scripts/inject.py &lt;directory&gt;</code> to append standard GPL v3.0 ownership signatures.</li>
+<li>Check zero drift without modifying files via <code>uv run --with pyyaml python tools/apply_okf_frontmatter.py --check --require-okf-v02 &lt;directory&gt;</code>.</li>
 </ol>
 <!-- markdownlint-enable MD013 -->
 
 <hr />
 <h4 id="4-ledger-index-updates">4. Ledger &amp; Index Updates</h4>
 <ul>
-<li>Add the new file to <code>SUMMARY.md</code> and <code>mkdocs.yml</code> (Dual Documentation Sync).</li>
+<li>Register the new file across all Rule 14 navigation layers: <code>SUMMARY.md</code>, <code>docs/SUMMARY.md</code>, <code>mkdocs.yml</code>, <code>START-HERE.md</code>, its Diátaxis quadrant <code>index.md</code>, and <code>llms.txt</code>.</li>
 <li>Add the new file to <code>.agents/brain/palace_registry.md</code>.</li>
 <li>Update <code>CHANGELOG.md</code> and <code>HISTORY.md</code> to note the new knowledge ingestion.</li>
 </ul>
@@ -5402,10 +5405,8 @@ You must populate the <strong>Five Trust &amp; Freshness Pillars</strong>:</p>
 <li>The computed <code>stale_after</code> date and trust attributes.</li>
 </ul>
 <hr />
-<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-09-06</em>
-<em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-08-20</em>
-<em>Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai)</em>
-<em>GNU General Public License v3.0</em></p>
+<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-24</em>
+<em>Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0</em></p>
 
 
 

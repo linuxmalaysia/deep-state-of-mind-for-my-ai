@@ -24,6 +24,7 @@ https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/wing
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/wings/wing_dsom_core/hall_facts/room_crisp_strategy/closet/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/wings/wing_dsom_core/hall_facts/room_dsom_protocol/closet/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/brain/wings/wing_dsom_core/hall_facts/room_tooling/closet/
+https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/rules/pr-verification-and-omni-sync-gate/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/rules/windows-git-execution/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/skills/agent-plugin-packager/SKILL/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/.agents/skills/architecture-decision-records/SKILL/
@@ -249,6 +250,7 @@ https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/wings
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/wings/wing_dsom_core/hall_facts/room_crisp_strategy/closet/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/wings/wing_dsom_core/hall_facts/room_dsom_protocol/closet/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/brain/wings/wing_dsom_core/hall_facts/room_tooling/closet/
+https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/rules/pr-verification-and-omni-sync-gate/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/rules/windows-git-execution/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/skills/agent-plugin-packager/SKILL/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/skills/architecture-decision-records/SKILL/
