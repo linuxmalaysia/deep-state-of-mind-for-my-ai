@@ -80,7 +80,7 @@ The root manifest declares metadata and targeted schema version:
   "description": "Deep State of Mind (DSOM) Sovereign AI Agent Cognitive Architecture, Open Knowledge Format (OKF), and Model Context Protocol (MCP) toolset.",
   "author": {
     "name": "Harisfazillah Jamel (LinuxMalaysia)",
-    "email": "linuxmalaysia@gmail.com",
+    "email": "72349+linuxmalaysia@users.noreply.github.com",
     "url": "https://github.com/linuxmalaysia"
   },
   "homepage": "https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/",

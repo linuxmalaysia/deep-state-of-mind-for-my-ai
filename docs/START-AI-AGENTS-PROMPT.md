@@ -3,7 +3,7 @@ okf_version: 0.2
 type: onboarding
 title: "Start AI Agents Master Setup Prompt & Execution Protocol"
 timestamp: "2026-09-04T12:00:00Z"
-description: "The authoritative copy-paste prompt for initialising any AI agent (Jules, Antigravity, Claude, Cursor, Copilot, Gemini) into full DSOM Protocol compliance."
+description: "The authoritative copy-paste prompt for initialising any AI agent (Google Antigravity, Hermes, Claude Code, Cursor, Copilot, Gemini) into full DSOM Protocol compliance."
 topics: ["onboarding", "dsom", "ai-agents", "setup"]
 resource: "file:///docs/START-AI-AGENTS-PROMPT.md"
 sources: [{resource: 'https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/START-HERE/',
@@ -19,7 +19,7 @@ stale_after: "2027-09-04T12:00:00Z"
 ---
 # 🚀 Start AI Agents Master Setup Prompt & Execution Protocol
 
-> **Entry Point 23:** This document provides the universal, copy-pasteable **Start AI Agents Prompt** designed to bootstrap and align any AI agent (Google Jules, Google Antigravity, Anthropic Claude, Cursor, GitHub Copilot, OpenAI ChatGPT, Google Gemini) with the **Deep State of Mind (DSOM) Protocol** for first-time project setup.
+> **Entry Point 23:** This document provides the universal, copy-pasteable **Start AI Agents Prompt** designed to bootstrap and align any AI agent (Google Antigravity, Hermes, Anthropic Claude Code, Cursor, GitHub Copilot, OpenAI ChatGPT, Google Gemini) with the **Deep State of Mind (DSOM) Protocol** for first-time project setup.
 
 ---
 
@@ -57,7 +57,7 @@ Create the `.agents/brain/` spatial memory directory and populate the 4 foundati
 - **`active_context_manifest.md`:** Live tracking manifest listing all files currently in active engineering scope with valid OKF frontmatter.
 
 ### 3. UNIVERSAL GATEWAY MATRIX & DOWNSTREAM FOOTPRINT
-Deploy the Universal Gateway Matrix to compel foreign AI agents (Cursor, Claude Code, Copilot, Jules, Gemini) to strictly honor the DSOM brain:
+Deploy the Universal Gateway Matrix to compel foreign AI agents (Google Antigravity, Hermes, Claude Code, Cursor, Copilot, Gemini) to strictly honor the DSOM brain:
 - Create `.cursorrules` with DSOM governance and Concise Output Standard (DTS 0.1).
 - Create `CLAUDE.md` with DSOM commands, testing invariants, and DTS 0.1 standards.
 - Create `.github/copilot-instructions.md` with GitHub Copilot execution boundaries.
@@ -88,7 +88,7 @@ Upon completing setup, verify all files with read tools, confirm zero linter/tes
 When an AI agent receives the prompt above, it must execute and verify the following steps:
 
 1. **Verify File Creation & OKF Frontmatter:**
-   - Run `python tools/apply_okf_frontmatter.py` or inspect files using `read_file` to confirm line 1 column 1 `---` alignment without BOM.
+   - Run `uv run python tools/apply_okf_frontmatter.py` or inspect files using `read_file` to confirm line 1 column 1 `---` alignment without BOM.
 2. **Verify Dual Gateway Sync:**
    - Confirm `AGENTS.md` at root redirects to `.agents/AGENTS.md`.
    - Confirm `.agents/AGENTS.md` contains the full rulebook.

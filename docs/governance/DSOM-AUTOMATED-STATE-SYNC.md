@@ -11,6 +11,10 @@ spec_version: "0.2"
 ---
 # DSOM Automated State Sync
 
+> [!NOTE]
+> **Legacy Notice (DSOM v0.2):** `current_state.dsom` and `OPENAI_API_KEY` compaction are legacy v0.1 mechanisms superseded by Rule 32 Single-Writer ledgers (`state-*.md`) and provider-agnostic OKF v0.2 workflows.
+
+
 ## 1. Vectorized Memory Tiering
 
 Instead of pushing an entire project history into every prompt, DSOM categorises information into distinct operational layers:

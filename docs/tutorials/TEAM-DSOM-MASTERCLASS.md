@@ -94,7 +94,7 @@ In downstream projects, **your business code remains primary (>90% of repo volum
    - `walkthrough.md` — Session history & Mental Anchors.
    - `palace_registry.md` — Documentation room index.
 2. **Constitutional Engine (`.agents/AGENTS.md`)**:
-   - Contains the 29 Constitutional AI Laws and Linguistic Persona.
+   - Contains the Constitutional AI Rulebook and Linguistic Persona.
 3. **Universal Gateway Matrix (Root)**:
    - `AGENTS.md` (Root gateway for agents)
    - `.cursorrules` (Cursor IDE integration)

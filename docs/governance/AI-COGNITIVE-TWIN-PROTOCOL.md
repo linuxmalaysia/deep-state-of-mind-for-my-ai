@@ -15,7 +15,7 @@ spec_version: "0.2"
 
 > **"Advisory over Execution. Logic over Operation. Partnership through Environmental Awareness."**
 
-> **USAGE:** This is a **generic template**. Replace all `[PLACEHOLDER]` values with your project-specific details when adopting DSOM for a new project. This file should live in your project's `docs/` directory.
+> **USAGE:** This file is the active protocol for `deep-state-of-mind-for-my-ai`. When bootstrapping a downstream repository, copy the clean blank template from [`templates/AI-COGNITIVE-TWIN-PROTOCOL.template.md`](../../templates/AI-COGNITIVE-TWIN-PROTOCOL.template.md).
 
 ---
 
@@ -140,7 +140,7 @@ For every phase and significant task:
 The AI is in **Advisory Mode**. It generates, validates, and documents. The **Terminal Trigger** (final approval to execute any Ansible playbook or Git action) resides with the **Sovereign Architect**.
 
 **Current Mental Anchor:**
-> `[FILL IN: Describe the exact logical stopping point of the last session, e.g., "Phase 8 complete. Kafka broker role deployed. Logstash consumer role pending."]`
+> `Example anchor: "Phase 8 complete. Kafka broker role deployed. Logstash consumer role pending."`
 
 ---
 

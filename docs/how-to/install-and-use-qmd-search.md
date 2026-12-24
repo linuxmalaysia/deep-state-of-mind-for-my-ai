@@ -30,6 +30,9 @@ This guide details how to install, configure, and operate **QMD (Query Markup Do
 
 ## 1. Clean Installation Without Root Conflicts
 
+> [!NOTE]
+> **Rule 27 Optional Node.js Exception:** QMD (`@tobilu/qmd`) is an optional on-device hybrid search CLI that requires Node.js v22+. DSOM's core engine (`tools/openwiki_emulator.py`, `tools/mcp/server.py`, and OKF validators) remains strictly zero-Node, pure Python under `uv`.
+
 To prevent root permission issues during global NPM package installation, configure a user-scoped NPM directory (`~/.npm-global`).
 
 ```bash
