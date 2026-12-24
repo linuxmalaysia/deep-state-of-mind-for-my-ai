@@ -10,7 +10,7 @@ status: stable
 generated: {by: human-and-ai, timestamp: "2026-08-22T22:42:00Z"}
 stale_after: "2027-08-22"
 spec_version: "0.2"
-verified: verified
+verified: true
 description: "Master governance specification for automated Markdown-to-MDX compilation and deterministic one-way sync to Mintlify downstream repositories under 5 non-negotiable safety guards."
 ---
 # Mintlify One-Way Docs Sync & Safety Guards Specification

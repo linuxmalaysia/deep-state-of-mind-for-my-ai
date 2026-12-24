@@ -10,7 +10,7 @@ status: stable
 generated: {by: human-and-ai, timestamp: "2026-08-22T19:45:00Z"}
 stale_after: "2027-08-22"
 spec_version: "0.2"
-verified: verified
+verified: true
 description: "Master governance and architectural integration guide for adopting the open Agent Plugins 1.0.0 specification across DSOM."
 ---
 # 📦 Agent Plugins 1.0.0 Specification & DSOM Integration

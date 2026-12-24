@@ -564,6 +564,12 @@ def validate_okf_v02_metadata(metadata, rel_path):
         )
 
 
+    if 'verified' in metadata and not isinstance(metadata['verified'], bool):
+        raise ValueError(
+            f"OKF v0.2 validation failed for {rel_path}: verified must be a boolean (true or false)."
+        )
+
+
 def serialise_frontmatter(updated_frontmatter, rel_path, filename):
     """
     Serialises the frontmatter keeping the specific order of keys.
@@ -585,7 +591,7 @@ def serialise_frontmatter(updated_frontmatter, rel_path, filename):
             'timestamp',
         ]
     else:
-        ordered_keys = ['okf_version', 'type', 'title', 'timestamp', 'topics']
+        ordered_keys = ['okf_version', 'type', 'title', 'timestamp', 'description', 'topics']
 
     yaml_lines = []
     for k in ordered_keys:

@@ -10,7 +10,7 @@ sources: [{author: Google Cloud Data Analytics Engineering, id: google-okf-v02-s
 spec_version: "0.2"
 description: "The authoritative guide for human engineers and AI agents to understand, implement, and adopt the Open Knowledge Format (OKF v0.2) within the Deep State of Mind (DSOM) protocol."
 generated: {at: '2026-10-04T12:00:00Z', by: google-jules}
-verified: [{at: '2026-10-04T14:30:00Z', by: human/harisfazillah}]
+verified: true
 status: stable
 stale_after: "2027-10-04T00:00:00Z"
 ---

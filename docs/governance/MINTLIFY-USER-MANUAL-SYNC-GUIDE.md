@@ -10,7 +10,7 @@ status: stable
 generated: {by: human-and-ai, timestamp: "2026-08-23T07:02:00Z"}
 stale_after: "2027-08-23"
 spec_version: "0.2"
-verified: verified
+verified: true
 description: "Comprehensive blueprint and universal AI agent prompt for producing user, admin, and developer manuals with automated MDX compilation and guarded one-way Mintlify sync."
 ---
 # Mintlify User Manual Architecture & One-Way Sync Guide

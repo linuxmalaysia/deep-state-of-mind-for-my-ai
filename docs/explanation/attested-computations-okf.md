@@ -12,7 +12,7 @@ stale_after: "2027-03-06"
 spec_version: "0.2"
 concept_id: attested_computations_okf
 description: "Explores Attested Computations in OKF v0.2, bridging metrics definitions and runnable queries so AI agents and consumers can mechanically verify AI-generated insights."
-verified: {by: DSOM Protocol Guild, timestamp: "2026-09-06T12:00:00Z"}
+verified: true
 ---
 # 🔐 Attested Computations in Open Knowledge Format (OKF v0.2): Ensuring Verifiable AI Knowledge
 

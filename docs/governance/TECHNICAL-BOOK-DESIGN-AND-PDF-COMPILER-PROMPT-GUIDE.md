@@ -11,7 +11,7 @@ generated: {by: Antigravity Cognitive Digital Twin, timestamp: "2026-09-04T21:15
 stale_after: "2027-09-04"
 spec_version: "0.2"
 description: "Master operational prompt and technical blueprint for compiling multi-file Markdown documentation suites into publication-grade, print-optimized PDF, HTML, EPUB, and ODT handbooks using Pandoc, Headless Chromium, and the Terminal & Cloud design framework."
-verified: {by: "Harisfazillah Jamel (LinuxMalaysia)", timestamp: "2026-09-04T21:15:00Z"}
+verified: true
 ---
 # Technical Book Design & PDF Compilation Master Prompt Guide
 
