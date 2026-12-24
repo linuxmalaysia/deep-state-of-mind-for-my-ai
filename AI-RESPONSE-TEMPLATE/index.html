@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
   <meta name="google-site-verification" content="OKJ30rPxLeaG-OocY3C2xkXbYEVgwfMMoaOycjWQJJw" />
 
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -5039,42 +5039,42 @@ Every response that suggests a logic change must include an <span class="gs">**A
 
 Every response suggesting a logic or file change MUST use the following block format to maintain <span class="gs">**Operational Integrity**</span>:
 
-```bash
+<span class="sb">```bash</span>
 
-<span class="gh"># ==============================================================================</span>
+<span class="c1"># ==============================================================================</span>
 
-<span class="gh"># 📜 DSOM Atomic Ritual: [Action Name]</span>
-<span class="gh"># ==============================================================================</span>
+<span class="c1"># 📜 DSOM Atomic Ritual: [Action Name]</span>
+<span class="c1"># ==============================================================================</span>
 
-<span class="gh"># type([type]): [short description]</span>
-# 
+<span class="c1"># type([type]): [short description]</span>
+<span class="c1"># </span>
 
-<span class="gh"># Logic: [Explanation of the 'Why' behind this specific change/commit].</span>
-<span class="gh"># ==============================================================================</span>
+<span class="c1"># Logic: [Explanation of the 'Why' behind this specific change/commit].</span>
+<span class="c1"># ==============================================================================</span>
 
-<span class="gh"># 1. Stage Changes</span>
+<span class="c1"># 1. Stage Changes</span>
 
-git add [file_path]
+git<span class="w"> </span>add<span class="w"> </span><span class="o">[</span>file_path<span class="o">]</span>
 
-<span class="gh"># 2. Update HISTORY.md (The Ledger)</span>
+<span class="c1"># 2. Update HISTORY.md (The Ledger)</span>
 
-echo "- <span class="gs">**[YYYY-MM-DD]:**</span> [Brief Summary of Milestone]." &gt;&gt; HISTORY.md
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"- **[YYYY-MM-DD]:** [Brief Summary of Milestone]."</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>HISTORY.md
 
-<span class="gh"># 3. Update individual walkthrough (The Narrative)</span>
+<span class="c1"># 3. Update individual walkthrough (The Narrative)</span>
 
-echo "## [YYYY-MM-DD] | Strategic Anchor: [Topic]
-<span class="k">-</span><span class="w"> </span>[Detail 1]
-<span class="k">-</span><span class="w"> </span>[Detail 2]" &gt;&gt; .agents/brain/member/{user}/walkthrough.md
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"## [YYYY-MM-DD] | Strategic Anchor: [Topic]</span>
+<span class="s2">- [Detail 1]</span>
+<span class="s2">- [Detail 2]"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>.agents/brain/member/<span class="o">{</span>user<span class="o">}</span>/walkthrough.md
 
-<span class="gh"># 4. Update Palace Registry / Closets (Spatial Memory) (if applicable)</span>
+<span class="c1"># 4. Update Palace Registry / Closets (Spatial Memory) (if applicable)</span>
 
-<span class="gh"># Add steps here to update relevant workspace mapping</span>
+<span class="c1"># Add steps here to update relevant workspace mapping</span>
 
-<span class="gh"># 5. Finalise Sync</span>
+<span class="c1"># 5. Finalise Sync</span>
 
-git add HISTORY.md .agents/brain/member/{user}/walkthrough.md
-git commit -m "[type]([scope]): [message]"
-git push
+git<span class="w"> </span>add<span class="w"> </span>HISTORY.md<span class="w"> </span>.agents/brain/member/<span class="o">{</span>user<span class="o">}</span>/walkthrough.md
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"[type]([scope]): [message]"</span>
+git<span class="w"> </span>push
 </code></pre></div>
 <h3 id="v-the-final-handshake-operational-ritual">v) The Final Handshake (Operational Ritual)</h3>
 <ul>
