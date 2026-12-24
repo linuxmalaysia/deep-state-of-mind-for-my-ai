@@ -3,6 +3,7 @@ okf_version: 0.2
 type: governance_proposal
 title: "Council of High Intelligence: DSOM Adoption Proposal & Architectural Design"
 timestamp: "2026-11-01T00:08:30Z"
+description: "Architectural blueprint and governance proposal for adopting the 19-member Council of High Intelligence multi-perspective deliberation framework into the DSOM engine."
 topics: ["dsom", "governance", "council-of-intelligence", "deliberation", "multi-agent", "tri-phasic-mind", "attested-computations"]
 resource: "file:///docs/governance/COUNCIL-OF-HIGH-INTELLIGENCE-DSOM-ADOPTION-PROPOSAL.md"
 sources: [{author: 0xnyk, id: council_repo, resource: "https://github.com/0xnyk/council-of-high-intelligence", title: Council of High Intelligence, url: "https://github.com/0xnyk/council-of-high-intelligence"}, {author: Redlinesoft, id: attested_computations_post, resource: "https://blog.redlinesoft.net/posts/attested-computations-in-open-knowledge-format/", title: Attested Computations in Open Knowledge Format, url: "https://blog.redlinesoft.net/posts/attested-computations-in-open-knowledge-format/"}, {author: "Harisfazillah Jamel (LinuxMalaysia)", id: council_persona_harisfazillah, resource: "docs/reference/COUNCIL-PERSONA-HARISFAZILLAH-JAMEL.md", title: "Council Persona Specification & Multi-Agent Integration Guide: Harisfazillah Jamel", url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/reference/COUNCIL-PERSONA-HARISFAZILLAH-JAMEL.md"}]
@@ -10,7 +11,6 @@ status: stable
 generated: {by: "Google Jules & Antigravity", timestamp: "2026-11-01T00:08:30Z"}
 stale_after: "2027-11-01"
 spec_version: "0.2"
-description: "Architectural blueprint and governance proposal for adopting the 19-member Council of High Intelligence multi-perspective deliberation framework into the DSOM engine."
 ---
 # 🏛️ Council of High Intelligence: DSOM Adoption Proposal & Architectural Design
 

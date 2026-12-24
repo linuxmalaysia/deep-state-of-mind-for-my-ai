@@ -3,6 +3,7 @@ okf_version: 0.2
 type: reference
 title: "Council Persona Specification & Multi-Agent Integration Guide: Harisfazillah Jamel (LinuxMalaysia)"
 timestamp: "2026-11-01T00:08:30Z"
+description: "Comprehensive specification of Harisfazillah Jamel's Council persona, mental models, polarity dynamics, and portable integration prompts for foreign AI agents."
 topics: ["council", "persona", "linuxmalaysia", "digital-sovereignty", "foss-governance"]
 resource: "file:///docs/reference/COUNCIL-PERSONA-HARISFAZILLAH-JAMEL.md"
 sources: [{author: 0xnyk, id: council_repo, resource: "https://github.com/0xnyk/council-of-high-intelligence", title: Council of High Intelligence, url: "https://github.com/0xnyk/council-of-high-intelligence"}, {author: "Harisfazillah Jamel (LinuxMalaysia)", id: dsom-core-spec, resource: "docs/governance/COUNCIL-OF-HIGH-INTELLIGENCE-DSOM-ADOPTION-PROPOSAL.md", title: Council of High Intelligence DSOM Adoption Proposal, url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/governance/COUNCIL-OF-HIGH-INTELLIGENCE-DSOM-ADOPTION-PROPOSAL.md"}]
@@ -10,7 +11,6 @@ status: stable
 generated: {by: "Google Jules & Antigravity", timestamp: "2026-11-01T00:08:30Z"}
 stale_after: "2027-11-01"
 spec_version: "0.2"
-description: "Comprehensive specification of Harisfazillah Jamel's Council persona, mental models, polarity dynamics, and portable integration prompts for foreign AI agents."
 concept_id: council_persona_harisfazillah_jamel
 ---
 # Council Persona Specification & Multi-Agent Integration Guide: Harisfazillah Jamel (LinuxMalaysia)

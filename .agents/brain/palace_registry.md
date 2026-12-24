@@ -3,13 +3,13 @@ okf_version: 0.2
 type: architecture_concept
 title: "🏛️ Palace Registry: Sovereign Retrieval Map"
 timestamp: "2026-12-13T13:40:00Z"
+description: "Spatial index of the Sovereign Markdown Palace: wings, halls, rooms, Single-Writer brain ledgers, and the proposal review queue."
 topics: ["dsom", "brain", "concept"]
 resource: "/.agents/brain/palace_registry.md"
 sources: [{author: Harisfazillah Jamel (LinuxMalaysia), id: dsom-core-spec, resource: /docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md,
   title: Deep State of Mind (DSOM) Governance Architecture, type: architecture_spec, url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md"}, {author: Google Cloud Platform, id: google-okf-v02-spec, resource: 'https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md',
   title: Google Cloud Open Knowledge Format (OKF) v0.2 Specification, type: external_spec, url: "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md"}]
 spec_version: "0.2"
-description: "Spatial index of the Sovereign Markdown Palace: wings, halls, rooms, Single-Writer brain ledgers, and the proposal review queue."
 concept_id: palace_registry
 status: stable
 stale_after: "2027-06-13"

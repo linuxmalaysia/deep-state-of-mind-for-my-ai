@@ -3,14 +3,14 @@ okf_version: 0.2
 type: documentation
 title: "Open Knowledge Format (OKF) Adoption Guide: The Foundational Context Engine for DSOM"
 timestamp: "2026-08-20T23:00:00Z"
+description: "The authoritative guide for human engineers and AI agents to understand, implement, and adopt the Open Knowledge Format (OKF v0.2) within the Deep State of Mind (DSOM) protocol."
 topics: ["okf", "dsom", "documentation", "context-engineering", "progressive-disclosure", "llm-wiki"]
 resource: "file:///docs/OKF-ADOPTION-GUIDE.md"
 sources: [{author: Google Cloud Data Analytics Engineering, id: google-okf-v02-spec, resource: 'https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md',
   title: Google Cloud Open Knowledge Format (OKF) v0.2 Specification, type: external_spec}]
 spec_version: "0.2"
-description: "The authoritative guide for human engineers and AI agents to understand, implement, and adopt the Open Knowledge Format (OKF v0.2) within the Deep State of Mind (DSOM) protocol."
 generated: {at: '2026-10-04T12:00:00Z', by: google-jules}
-verified: [{at: '2026-10-04T14:30:00Z', by: human/harisfazillah}]
+verified: true
 status: stable
 stale_after: "2027-10-04T00:00:00Z"
 ---
@@ -254,22 +254,21 @@ type: governance_protocol
 concept_id: "zero_trust_agent_hardening"
 title: "Zero-Trust Agent Hardening Policy"
 timestamp: "2026-10-04T12:00:00Z"
-topics: ["security", "zero-trust", "agent-hardening", "dsom", "okf"]
 description: "Codifies strict zero-trust sandbox rules and least-privilege token access for autonomous AI subagents."
+topics: ["security", "zero-trust", "agent-hardening", "dsom", "okf"]
 resource: "file:///docs/governance/SAMPLE-POLICY.md"
 spec_version: "0.2"
 sources:
   - id: "nist-sp-800-207"
     title: "NIST Special Publication 800-207: Zero Trust Architecture"
     resource: "https://csrc.nist.gov/publications/detail/sp/800-207/final"
+    url: "https://csrc.nist.gov/publications/detail/sp/800-207/final"
 generated:
-  by: "google-jules"
-  at: "2026-10-04T12:00:00Z"
-verified:
-  - by: "human/harisfazillah"
-    at: "2026-10-04T14:30:00Z"
+  by: "google-antigravity"
+  timestamp: "2026-10-04T12:00:00Z"
+verified: true
 status: "stable"
-stale_after: "2027-10-04T00:00:00Z"
+stale_after: "2027-10-04"
 ---
 
 # 🛡️ Zero-Trust Agent Hardening Policy
@@ -285,6 +284,9 @@ Autonomous subagents must operate under isolated Git worktrees and have read-onl
 Verify that your repository maintains complete OKF compliance and zero broken links by running the full test suite and relative link validator:
 
 ```bash
+# Validate OKF v0.2 frontmatter parity without modifying files
+uv run --with pyyaml python tools/apply_okf_frontmatter.py --check docs/governance
+
 # Run full pytest suite including OKF compliance tests
 uv run --with pytest --with pyyaml --with mcp==1.2.1 --with fastmcp --with pydantic-settings python -m pytest
 

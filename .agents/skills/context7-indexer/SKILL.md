@@ -15,7 +15,7 @@ resource: "/.agents/skills/context7-indexer/SKILL.md"
 sources: [{resource: "https://context7.com", title: Context7 Documentation, url: "https://context7.com", id: source-1}, {id: source-2, title: "/tools/mcp/server.py", resource: "/tools/mcp/server.py", url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main//tools/mcp/server.py", type: repository_file, author: "Harisfazillah Jamel (LinuxMalaysia)"}, {id: source-3, title: "/references/llms-from-context7.txt", resource: "/references/llms-from-context7.txt", url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main//references/llms-from-context7.txt", type: repository_file, author: "Harisfazillah Jamel (LinuxMalaysia)"}, {id: source-4, title: "/docs/reference/CLI-QUICK-REFERENCE.md", resource: "/docs/reference/CLI-QUICK-REFERENCE.md", url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main//docs/reference/CLI-QUICK-REFERENCE.md", type: repository_file, author: "Harisfazillah Jamel (LinuxMalaysia)"}]
 generated: {by: human-and-ai, timestamp: "2026-08-23T07:45:00Z"}
 spec_version: "0.2"
-verified: verified
+verified: true
 ---
 # Context7 Semantic Indexer & Local Snippet Search
 

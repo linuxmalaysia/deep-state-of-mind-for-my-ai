@@ -3,6 +3,7 @@ okf_version: 0.2
 type: how-to
 title: "Panduan Lengkap Enjin Carian QMD (Quick Markdown Search)"
 timestamp: "2026-10-11T05:38:00Z"
+description: "Panduan lengkap pemasangan, seni bina berbilang projek, pengindeksan bertahap (incremental indexing), automasi cron, dan integrasi Model Context Protocol (MCP) untuk enjin carian QMD."
 topics: ["qmd", "search-engine", "embeddings", "vector-search", "bm25", "mcp", "wsl2"]
 resource: "file:///docs/how-to/panduan-pemasangan-dan-penggunaan-qmd.md"
 sources: [{author: "Harisfazillah Jamel (LinuxMalaysia)", id: dsom-core-spec, resource: "/docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md", title: "Deep State of Mind (DSOM) Governance Architecture", type: architecture_spec, url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md"}]
@@ -10,7 +11,6 @@ status: stable
 generated: {by: google-jules, timestamp: "2026-10-11T05:38:00Z"}
 stale_after: "2027-10-11"
 spec_version: "0.2"
-description: "Panduan lengkap pemasangan, seni bina berbilang projek, pengindeksan bertahap (incremental indexing), automasi cron, dan integrasi Model Context Protocol (MCP) untuk enjin carian QMD."
 verified: true
 concept_id: panduan_pemasangan_dan_penggunaan_qmd
 ---

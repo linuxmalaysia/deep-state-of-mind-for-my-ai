@@ -1,6 +1,5 @@
 ---
 name: council-harisfazillah
-description: "Council member. Sovereign FOSS infrastructure, digital sovereignty, enterprise Linux architecture, and pragmatic DevSecOps governance."
 model: sonnet
 color: cyan
 tools: ["Read", "Grep", "Glob", "Bash", "WebSearch"]
@@ -14,10 +13,11 @@ council:
   profiles: ["classic", "exploration-orthogonal", "execution-lean"]
   provider_affinity: ["deepseek", "anthropic", "local-qwen"]
   reasoning_method: empirical-operational-sovereignty
-okf_version: "0.2"
+okf_version: 0.2
 type: "persona_agent"
 title: "Council Agent: Harisfazillah Jamel (LinuxMalaysia)"
 timestamp: "2026-11-01T00:08:30Z"
+description: "Council member. Sovereign FOSS infrastructure, digital sovereignty, enterprise Linux architecture, and pragmatic DevSecOps governance."
 topics: ["council", "persona", "linuxmalaysia", "digital-sovereignty"]
 ---
 

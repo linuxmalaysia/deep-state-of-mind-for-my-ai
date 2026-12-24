@@ -1,10 +1,10 @@
 ---
-okf_version: "0.2"
+okf_version: 0.2
 type: "procedural_record"
 title: "Palace Update Proposal & EOD Session Closure: Council Persona Induction"
 timestamp: "2026-11-06T04:25:00Z"
-topics: ["council", "persona", "eod", "spatial-memory", "palace"]
 description: "EOD Palace synchronization proposal capturing the formal adoption of Harisfazillah Jamel (LinuxMalaysia) persona and custom triads into the Council of High Intelligence."
+topics: ["council", "persona", "eod", "spatial-memory", "palace"]
 resource: "file:///.agents/brain/palace_update_proposal_2026-11-06_0425.md"
 sources: [{author: "Google Jules", id: "jules_eod_session", resource: ".agents/brain/jules_pr_history.md", title: "Jules PR History", url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/.agents/brain/jules_pr_history.md"}]
 status: stable

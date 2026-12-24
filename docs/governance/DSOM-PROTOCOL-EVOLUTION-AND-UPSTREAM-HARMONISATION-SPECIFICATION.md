@@ -3,6 +3,7 @@ okf_version: 0.2
 type: explanation
 title: "Deep State of Mind (DSOM) Protocol Evolution & Upstream Harmonisation Specification"
 timestamp: "2026-10-19T07:52:00+08:00"
+description: "Authoritative technical specification synthesising DSOM Protocol v0.1 to v0.2 evolution, single-writer partitioned memory, FastMCP integrations, multi-tier genesis, and upstream synchronisation back to deep-state-of-mind-for-my-ai."
 topics: ["dsom", "protocol-evolution", "upstream-harmonisation", "multi-agent", "governance"]
 resource: "/docs/governance/DSOM-PROTOCOL-EVOLUTION-AND-UPSTREAM-HARMONISATION-SPECIFICATION.md"
 sources: [{author: "Harisfazillah Jamel (LinuxMalaysia)", id: dsom-core-spec, resource: "/docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md", title: "Deep State of Mind (DSOM) Governance Architecture", type: architecture_spec, url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md"}]
@@ -11,7 +12,6 @@ generated: {by: "Google Jules & Harisfazillah Jamel", timestamp: "2026-10-19T07:
 stale_after: "2027-10-19"
 spec_version: "0.2"
 concept_id: dsom_protocol_evolution_and_upstream_harmonisation_specification
-description: "Authoritative technical specification synthesising DSOM Protocol v0.1 to v0.2 evolution, single-writer partitioned memory, FastMCP integrations, multi-tier genesis, and upstream synchronisation back to deep-state-of-mind-for-my-ai."
 ---
 # Deep State of Mind (DSOM) Protocol Evolution & Upstream Harmonisation Specification
 

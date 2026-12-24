@@ -3,8 +3,8 @@ okf_version: 0.2
 type: ledger
 title: "🛸 Antigravity State Ledger (Single-Writer)"
 timestamp: "2026-12-14T01:48:00Z"
-topics: ["antigravity", "state", "single-writer", "ledger", "dsom"]
 description: "Single-Writer state ledger owned exclusively by Google Antigravity under Rule 32. Records the Jules-to-Antigravity handshake, current operational state, and open brain-maintenance items."
+topics: ["antigravity", "state", "single-writer", "ledger", "dsom"]
 resource: "/.agents/brain/state-antigravity.md"
 sources:
   - id: dsom-upstream-harmonisation-spec

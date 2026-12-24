@@ -3,8 +3,8 @@ okf_version: 0.2
 type: documentation
 title: "The Core AI Rulebook (DSOM)"
 timestamp: "2026-10-19T08:00:00Z"
-topics: ["dsom", "documentation"]
 description: "Core constitutional rulebook (32 laws), Cognitive Twin persona, CLI auth rules, and DTS 0.1 output standard for DSOM."
+topics: ["dsom", "documentation"]
 resource: "file:///.agents/AGENTS.md"
 sources:
   - id: dsom-core-spec

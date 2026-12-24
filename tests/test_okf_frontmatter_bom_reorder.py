@@ -340,9 +340,9 @@ class ReorderedFrontmatterFieldTests(unittest.TestCase):
                 if has_description:
                     description_index = raw.index("description:")
                     self.assertLess(
-                        topics_index,
                         description_index,
-                        f"Expected 'topics:' before 'description:' in {relative}",
+                        topics_index,
+                        f"Expected 'description:' before 'topics:' in {relative}",
                     )
                 if has_resource:
                     resource_index = raw.index("resource:")

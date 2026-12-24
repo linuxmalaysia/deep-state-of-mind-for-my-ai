@@ -3,6 +3,7 @@ okf_version: 0.2
 type: documentation
 title: "📜 Changelog: Deep State of Mind (DSOM) For My AI"
 timestamp: "2026-08-20T23:25:00Z"
+description: "OKF-compliant documentation for CHANGELOG.md."
 topics: ["dsom", "documentation", "changelog", "okf"]
 resource: "file:///CHANGELOG.md"
 sources: [{author: Harisfazillah Jamel (LinuxMalaysia), id: dsom-core-spec, resource: /docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md,
@@ -12,8 +13,7 @@ spec_version: "0.2"
 status: stable
 stale_after: "2027-10-26"
 generated: {by: "Google Jules", timestamp: "2026-10-26T12:00:00Z"}
-verified: [{by: "Google Jules", timestamp: "2026-10-26T12:00:00Z"}]
-description: "OKF-compliant documentation for CHANGELOG.md."
+verified: true
 ---
 # 📜 Changelog: Deep State of Mind (DSOM) For My AI
 

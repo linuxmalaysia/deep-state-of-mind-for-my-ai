@@ -3,6 +3,7 @@ okf_version: 0.2
 type: documentation
 title: "How-To: Deploy Sovereign Gitea via Rootless Podman & Quadlet"
 timestamp: "2026-08-20T23:00:00Z"
+description: "Step-by-step instructions for standalone deployment of Gitea over HTTPS using rootless Podman pods and Podman 5 systemd Quadlets with automated web installation bypass."
 topics: ["dsom", "how-to", "gitea", "podman", "quadlet", "gitops", "https"]
 resource: "file:///docs/how-to/install-gitea-podman-quadlet.md"
 sources: [{author: "Harisfazillah Jamel (LinuxMalaysia)", id: source-1, resource: "https://linuxmalaysia.github.io/podman-elastic-stack-ai/GITEA_GUIDE/", title: "https://linuxmalaysia.github.io/podman-elastic-stack-ai/GITEA_GUIDE/", type: repository_file, url: "https://linuxmalaysia.github.io/podman-elastic-stack-ai/GITEA_GUIDE/"}]
@@ -10,7 +11,6 @@ status: stable
 generated: {by: google-jules, timestamp: "2026-08-20T23:00:00Z"}
 stale_after: "2027-08-20"
 spec_version: "0.2"
-description: "Step-by-step instructions for standalone deployment of Gitea over HTTPS using rootless Podman pods and Podman 5 systemd Quadlets with automated web installation bypass."
 verified: true
 concept_id: install_gitea_podman_quadlet
 ---

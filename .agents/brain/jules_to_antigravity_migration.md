@@ -28,7 +28,7 @@ concept_id: jules_to_antigravity_migration
 status: stable
 stale_after: "2027-10-31"
 generated: {by: "Google Jules", timestamp: "2026-10-31T17:15:00Z"}
-verified: [{by: "Google Jules", timestamp: "2026-10-31T17:15:00Z"}]
+verified: true
 description: "Authoritative migration handover protocol and data export architecture transitioning operations from Google Jules to Google Antigravity under the DSOM framework."
 topics: ["jules", "antigravity", "migration", "dsom", "ledger"]
 ---

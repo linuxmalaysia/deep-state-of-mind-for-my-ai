@@ -3,6 +3,7 @@ okf_version: 0.2
 type: onboarding
 title: "Start AI Agents Master Setup Prompt & Execution Protocol"
 timestamp: "2026-09-04T12:00:00Z"
+description: "The authoritative copy-paste prompt for initialising any AI agent (Jules, Antigravity, Claude, Cursor, Copilot, Gemini) into full DSOM Protocol compliance."
 topics: ["onboarding", "dsom", "ai-agents", "setup"]
 resource: "file:///docs/START-AI-AGENTS-PROMPT.md"
 sources: [{resource: 'https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/START-HERE/',
@@ -12,10 +13,9 @@ sources: [{resource: 'https://linuxmalaysia.github.io/deep-state-of-mind-for-my-
   title: The Full Core AI Rulebook, url: 'https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/AGENTS/'}]
 spec_version: "0.2"
 generated: human-and-ai
-verified: verified
+verified: true
 status: authoritative
 stale_after: "2027-09-04T12:00:00Z"
-description: "The authoritative copy-paste prompt for initialising any AI agent (Jules, Antigravity, Claude, Cursor, Copilot, Gemini) into full DSOM Protocol compliance."
 ---
 # 🚀 Start AI Agents Master Setup Prompt & Execution Protocol
 
