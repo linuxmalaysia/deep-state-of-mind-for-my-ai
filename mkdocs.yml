@@ -185,6 +185,7 @@ nav:
           - Produce a Project Technical Handbook: how-to/HOWTO-PRODUCE-TECHNICAL-HANDBOOK-BLUEPRINT.md
           - Install and Use QMD On-Device Search: how-to/install-and-use-qmd-search.md
           - Panduan Pemasangan & Penggunaan QMD: how-to/panduan-pemasangan-dan-penggunaan-qmd.md
+          - WSL2 Podman Quadlet & Field Invariants: how-to/WSL2-PODMAN-QUADLET-AND-FIELD-INVARIANTS.md
       - Reference Material:
           - Overview: reference/index.md
           - Council Persona (Harisfazillah Jamel): reference/COUNCIL-PERSONA-HARISFAZILLAH-JAMEL.md
@@ -197,6 +198,7 @@ nav:
           - bench_brain.py: reference/bench_brain.md
           - dsom_token_auditor.py: reference/dsom_token_auditor.md
           - mkdocs_hooks.py: reference/mkdocs_hooks.md
+          - Attested Computation Budget Cap Reference: reference/attested-computation-budget-cap-example.md
       - Explanation:
           - Overview: explanation/index.md
           - OpenWiki & FastMCP Architecture: explanation/openwiki-mcp-architecture.md

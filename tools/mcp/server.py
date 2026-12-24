@@ -41,6 +41,11 @@ AGENTS_FILE = PROJECT_ROOT / ".agents" / "AGENTS.md"
 TOOLS_DIR = PROJECT_ROOT / "tools"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
+MCP_DIR = Path(__file__).resolve().parent
+if str(MCP_DIR) not in sys.path:
+    sys.path.insert(0, str(MCP_DIR))
+
+from credential_guardian import guard_mcp_payload
 
 try:
     from council_emulator import run_council as council_run_fn
@@ -397,6 +402,10 @@ def run_council(
     """
     if not HAS_COUNCIL:
         return "Error: council_emulator module not available."
+
+    violation = guard_mcp_payload({"topic": topic, "context": context})
+    if violation:
+        return f"Error: {violation}"
 
     if output_path:
         out_p = Path(output_path)

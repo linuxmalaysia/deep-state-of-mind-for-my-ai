@@ -29,6 +29,7 @@ How-To Guides provide **practical, problem-oriented directions** for completing 
 - **[Verify and Monitor Site with Google Search Console](google-search-console.md):** How to verify site ownership and monitor search performance with Google Search Console.
 - **[Install and Use QMD On-Device Search](install-and-use-qmd-search.md):** How to install QMD, manage multi-project collections, run incremental updates, set up hourly cron background sync, and configure MCP server integration.
 - **[Panduan Lengkap Enjin Carian QMD](panduan-pemasangan-dan-penggunaan-qmd.md):** Panduan lengkap pemasangan, seni bina berbilang projek, pengindeksan bertahap, automasi cron, dan integrasi MCP untuk enjin carian QMD (Bahasa Melayu).
+- **[WSL2 Podman Quadlet, Attested Computations & Field Invariants](WSL2-PODMAN-QUADLET-AND-FIELD-INVARIANTS.md):** Field-proven DSOM v11 patterns covering runnable OKF v0.2 Attested Computations, stdlib validator, rootless Podman Quadlet invariants, and Antigravity/Council/WeasyPrint fixes.
 
 ---
 *Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-08-20*
