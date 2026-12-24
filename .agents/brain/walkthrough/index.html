@@ -2604,6 +2604,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#mental-anchor-2026-12-24-upstream-remediation-prs-14-field-promotions-learn-hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mental Anchor — 2026-12-24 — Upstream Remediation (PRs 1–4), Field Promotions &amp; /learn Hardening
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mental Anchor — 2026-12-24 — Upstream Remediation (PRs 1–4), Field Promotions &amp; /learn Hardening">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upstream-remediation-mental-anchor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upstream Remediation Mental Anchor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -6869,6 +6897,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#mental-anchor-2026-12-24-upstream-remediation-prs-14-field-promotions-learn-hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mental Anchor — 2026-12-24 — Upstream Remediation (PRs 1–4), Field Promotions &amp; /learn Hardening
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mental Anchor — 2026-12-24 — Upstream Remediation (PRs 1–4), Field Promotions &amp; /learn Hardening">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upstream-remediation-mental-anchor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upstream Remediation Mental Anchor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -7277,8 +7333,23 @@
 <blockquote>
 <p><strong>Antigravity Handshake Complete: state-antigravity.md created, Palace registry reconciled with Rule 32 ledgers and the Council room, OKF v0.2 validation passing, and changes pushed to origin.</strong></p>
 </blockquote>
+<h2 id="mental-anchor-2026-12-24-upstream-remediation-prs-14-field-promotions-learn-hardening">Mental Anchor — 2026-12-24 — Upstream Remediation (PRs 1–4), Field Promotions &amp; /learn Hardening</h2>
+<ul>
+<li>Completed off-distro Jules export (<code>409/409</code> sessions, <code>405</code> patches, <code>9.6 GB</code>, <code>88</code> CLI repos) to <code>/home/haris/jules-export</code> and verified <code>rsync</code> backup to <code>/mnt/d/WSL_Backups/jules-export</code> (<code>1,635</code> files, <code>10,302,212,921</code> bytes, matching SHA-256 index files).</li>
+<li>Adopted <a href="../references/DSOM-Upstream-Audit-and-Remediation-Advisory-20261224.pdf">DSOM-Upstream-Audit-and-Remediation-Advisory-20261224.pdf</a> (<code>3132927a</code>) and executed all four remediation PRs cleanly into <code>main</code> (<code>fb136496</code>, <code>e544a787</code>, <code>f3c8f143</code>, <code>6ff1ab58</code>, <code>1ac0465f</code>), deleting all four merged feature branches locally and remotely:</li>
+<li>PR 1: Slimmed <code>AGENTS.md</code> (<code>3,625 B</code>) and <code>.agents/AGENTS.md</code> (<code>12,934 B</code>) under Antigravity's <code>24,000</code>-byte rule cap, replaced 12 hardcoded Windows <code>file:///d:/</code> links, and enforced Windows URI rejection across all <code>docs/</code> and <code>tools/check_docs_links.py</code>.</li>
+<li>PR 2: Added <code>--check</code> to <code>tools/apply_okf_frontmatter.py</code>, canonicalised all non-boolean <code>verified:</code> fields and string <code>okf_version</code> fields across the repo, aligned <code>topics:</code> immediately after <code>description:</code> across <code>194</code> OKF v0.2 files, and synced <code>docs/OKF-ADOPTION-GUIDE.md</code> with <code>references/OKF-ADOPTION-GUIDE.md</code>.</li>
+<li>PR 3: Reconciled stale rule and entry-point counts (<code>START-HERE.md</code>, <code>llms.txt</code>, <code>AI-INITIALIZATION-SEQUENCE.md</code>, <code>TEAM-DSOM-MASTERCLASS.md</code>, <code>AI-GUARDRAILS-MASTER-GUIDE.md</code>), fixed <code>4.3</code>–<code>4.6</code> heading numbering, stripped <code>U+FFFD</code> bytes from <code>docs/EOD-RITUAL.md</code>, replaced bare <code>python</code> and raw personal email, noted the Rule 27 QMD Node.js exception, and split <code>templates/AI-COGNITIVE-TWIN-PROTOCOL.template.md</code>.</li>
+<li>PR 4: Promoted runnable OKF v0.2 Attested Computation (<code>docs/reference/attested-computation-budget-cap-example.md</code>, <code>tools/analytics/budget_executor_reference.py</code>, <code>tools/analytics/attest_budget_reference.py</code>), stdlib <code>tools/verify_dsom_okf.py</code>, Active FastMCP Credential Guardian (<code>tools/mcp/credential_guardian.py</code> wired into <code>tools/mcp/server.py</code>), <code>docs/how-to/WSL2-PODMAN-QUADLET-AND-FIELD-INVARIANTS.md</code>, and complete Rule 14 omni-doc sync.</li>
+<li>Completed <code>/learn all</code> (<code>57c81505</code>): created <code>.agents/rules/pr-verification-and-omni-sync-gate.md</code>, updated <code>.agents/skills/dsom-knowledge-ingester/SKILL.md</code>, created global <code>~/.gemini/config/rules/RULE-114-WSL2-USERSPACE-NPM-AND-EXPORT-HYGIENE.md</code>, and updated global <code>~/.gemini/config/skills/dsom-downstream-hardening/SKILL.md</code>.</li>
+<li>Verified: <code>apply_okf_frontmatter.py --check --require-okf-v02</code> PASS on all 4 Diátaxis quadrants, <code>attest_budget_reference.py</code> PASS (<code>a6dba67f731f61cd</code>), <code>check_docs_links.py</code> PASS, <code>validate-okf.sh</code> PASS, Rule 19 <code>0</code> breached skills, and full <code>pytest</code> <code>982 passed</code> (<code>0</code> regressions).</li>
+</ul>
+<h3 id="upstream-remediation-mental-anchor">Upstream Remediation Mental Anchor</h3>
+<blockquote>
+<p><strong>EOD Hibernation Complete (2026-12-24): All 4 upstream remediation PRs merged to main, /learn rules and skills persisted, OKF v0.2 strict checks and 982 pytest tests green, and Jules 409-session archive backed up off-distro.</strong></p>
+</blockquote>
 <hr />
-<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-13</em>
+<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-24</em>
 <em>Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0</em></p>
 
 

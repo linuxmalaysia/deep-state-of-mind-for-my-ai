@@ -5088,6 +5088,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#2026-12-24-upstream-remediation-prs-14-field-promotions-learn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-12-24 — Upstream Remediation (PRs 1–4), Field Promotions &amp; /learn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#2026-12-14-wsl2-reanimation-and-jules-turndown-export" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5188,13 +5199,13 @@
 </table>
 <h2 id="operational-state-snapshot">Operational State Snapshot</h2>
 <ul>
-<li><strong>Branch / HEAD:</strong> <code>main</code> at <code>cc89c477</code> (<code>main...origin/main</code>, fast-forwarded past <code>7f556171</code> via weekly Context7 snapshot).</li>
+<li><strong>Branch / HEAD:</strong> <code>main</code> at <code>57c81505</code> (synced with <code>origin/main</code>, all 4 remediation PR branches merged and deleted).</li>
+<li><strong>Rule sizes:</strong> <code>AGENTS.md</code> <code>3,625 B</code> (<code>&lt; 4 KB</code>) and <code>.agents/AGENTS.md</code> <code>12,934 B</code> (<code>&lt; 16 KB</code>), strictly below Antigravity's <code>24,000</code>-byte truncation cap.</li>
 <li><strong>Remotes on this node:</strong> <code>origin</code> (GitHub) only. The <code>gitlab</code> and <code>all</code> multi-remote setup in Rule 7 is absent here.</li>
 <li><strong>Node:</strong> WSL2 Ubuntu 26.04.1 LTS (<code>6.6.87.2-microsoft-standard-WSL2</code>), user <code>haris</code>, repository at <code>/home/haris/kerja/deep-state-of-mind-for-my-ai</code>, <code>uv</code> 0.13.9, Node v22.22.1, npm 9.2.0.</li>
-<li><strong>Shell status:</strong> Native bash execution works in this WSL2-only workspace. The earlier Windows path error is resolved.</li>
-<li><strong>Last lead session anchor:</strong> 2026-12-13 (Antigravity reanimation and handshake completion). <code>task.md</code> has zero open items.</li>
-<li><strong>Jules lifecycle:</strong> Read-only since 2026-11-11. Full turndown falls on 2026-12-31 (17 days remaining as of 2026-12-14).</li>
-<li><strong>Review branches on <code>origin</code>:</strong> <code>chore/markdownlint-cli-0.50.1</code> (<code>d3f114c8</code>) awaits lead review. The live Dependabot branch is now <code>dependabot/npm_and_yarn/npm_and_yarn-2c771cde01</code> (<code>b94bb50b</code>), replacing deleted <code>npm_and_yarn-9d667ccc76</code>.</li>
+<li><strong>Last lead session anchor:</strong> 2026-12-24 (Upstream Remediation PRs 1–4, Field Promotions &amp; <code>/learn</code> Hardening). <code>task.md</code> has zero open items.</li>
+<li><strong>Jules lifecycle:</strong> Read-only since 2026-11-11. Full turndown falls on 2026-12-31 (7 days remaining as of 2026-12-24).</li>
+<li><strong>Review branches on <code>origin</code>:</strong> <code>chore/markdownlint-cli-0.50.1</code> (<code>d3f114c8</code>) awaits lead review alongside <code>dependabot/npm_and_yarn/npm_and_yarn-2c771cde01</code> (<code>b94bb50b</code>).</li>
 </ul>
 <h2 id="jules-turndown-safety-audit-2026-12-14">Jules Turndown Safety Audit (2026-12-14)</h2>
 <h3 id="export-and-backup-status">Export and Backup Status</h3>
@@ -5203,7 +5214,7 @@
 <li><strong>Exported assets (<code>export-report.json</code>):</strong> <code>409/409</code> sessions (<code>2026-05-25</code> to <code>2026-11-06</code>, 10 active repos), <code>405</code> unified diff patches, complete <code>activities.json</code> and <code>summary.md</code> files, and <code>88</code> connected repository names (<code>sources-cli.txt</code>). Zero session errors.</li>
 <li><strong>Root cause of earlier absence:</strong> Session <code>5171910826711093965</code> (<code>2026-10-31</code>) ran inside Jules web UI without a local machine, so <code>~/jules-export</code> never existed on disk before <code>2026-12-14</code>.</li>
 <li><strong><code>$rpc</code> gap (reported verbatim):</strong> All four <code>$rpc</code> endpoints in Google's <code>2026-10-29</code> script (<code>GetUserSettings</code>, <code>ListEnvironmentVariables</code>, <code>ListScheduledTasks</code>, <code>ListSources</code> — and therefore <code>ListMemories</code>) returned <code>HTTP 404</code> from <code>https://aida.googleapis.com/$rpc/language_labs.aida.swebot.proto.SweBotService</code>. Manual backup from the read-only Jules web UI is required before <code>2026-12-31</code> if env vars, settings, or UI memories are needed.</li>
-<li><strong>Off-distro backup:</strong> Pending lead approval to copy <code>/home/haris/jules-export</code> to <code>/mnt/d/WSL_Backups/jules-export</code> (<code>379 GB</code> free on <code>D:\</code>). Keep any future <code>env-variables.json</code> outside Git (Rule 24).</li>
+<li><strong>Off-distro backup:</strong> <code>DONE (2026-12-14)</code>. Mirrored via <code>rsync</code> to <code>/mnt/d/WSL_Backups/jules-export</code> (<code>1,635</code> files, <code>10,302,212,921</code> bytes, matching SHA-256 index checksums). Note: NTFS/DrvFs does not enforce Linux <code>0700</code> permissions; restrict Windows ACLs on shared hosts. Keep any future <code>env-variables.json</code> outside Git (Rule 24).</li>
 <li><strong>CLI installed:</strong> <code>@google/jules</code> <code>v0.1.42</code> at <code>/home/haris/.local/bin/jules</code>.</li>
 </ul>
 <h3 id="scheduled-and-proactive-job-migration-table">Scheduled and Proactive Job Migration Table</h3>
@@ -5319,9 +5330,9 @@
 <td style="text-align: left;">Generated file; fix the generator, not the output.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>checkpoint_summary.txt</code> dated 2026-09-15</td>
-<td style="text-align: left;">Lead</td>
-<td style="text-align: left;">Stale mental anchor.</td>
+<td style="text-align: left;"><code>checkpoint_summary.txt</code> refreshed 2026-12-24</td>
+<td style="text-align: left;">Antigravity</td>
+<td style="text-align: left;">Current EOD anchor saved.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Peer ledgers absent</td>
@@ -5331,6 +5342,13 @@
 </tbody>
 </table>
 <h2 id="session-log">Session Log</h2>
+<h3 id="2026-12-24-upstream-remediation-prs-14-field-promotions-learn">2026-12-24 — Upstream Remediation (PRs 1–4), Field Promotions &amp; /learn</h3>
+<ul>
+<li>Verified <code>rsync</code> off-distro backup of <code>/home/haris/jules-export</code> to <code>/mnt/d/WSL_Backups/jules-export</code> (<code>1,635</code> files, <code>10,302,212,921</code> bytes).</li>
+<li>Adopted <code>references/DSOM-Upstream-Audit-and-Remediation-Advisory-20261224.pdf</code> (<code>3132927a</code>) and merged all four upstream remediation PRs cleanly into <code>main</code> (<code>fb136496</code>, <code>e544a787</code>, <code>f3c8f143</code>, <code>6ff1ab58</code>, <code>1ac0465f</code>), deleting all four merged feature branches locally and on <code>origin</code>.</li>
+<li>Persisted <code>/learn all</code> outcomes (<code>57c81505</code>): created <code>.agents/rules/pr-verification-and-omni-sync-gate.md</code>, fixed <code>.agents/skills/dsom-knowledge-ingester/SKILL.md</code>, created global <code>~/.gemini/config/rules/RULE-114-WSL2-USERSPACE-NPM-AND-EXPORT-HYGIENE.md</code>, and updated global <code>~/.gemini/config/skills/dsom-downstream-hardening/SKILL.md</code>.</li>
+<li>Completed EOD Hibernation ritual (<code>walkthrough.md</code> <code>2026-12-24</code> anchor, <code>checkpoint_summary.txt</code>, <code>CHANGELOG.md</code>, <code>HISTORY.md</code>, and <code>hibernation-notes-2026-12-24.txt</code>).</li>
+</ul>
 <h3 id="2026-12-14-wsl2-reanimation-and-jules-turndown-export">2026-12-14 — WSL2 Reanimation and Jules Turndown Export</h3>
 <ul>
 <li>Booted in WSL2-only workspace, fast-forwarded <code>main</code> to <code>cc89c477</code>, and passed baseline OKF and pytest checks (236 passed).</li>
@@ -5352,7 +5370,7 @@
 <li><a href="../palace_registry/">palace_registry.md</a> — spatial index reconciled in this session.</li>
 </ul>
 <hr />
-<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-14</em>
+<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-24</em>
 <em>Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0</em></p>
 
 

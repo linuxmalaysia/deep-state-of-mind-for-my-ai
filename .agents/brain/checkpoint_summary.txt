@@ -1,11 +1,12 @@
-[MENTAL ANCHOR - 2026-09-15]
+[MENTAL ANCHOR - 2026-12-24]
 Project: Deep State of Mind (DSOM) For My AI Protocol
-Objective: Kebab-case Skill Name Enforcements & EOD Hibernation Ritual (PR #94)
+Objective: Upstream Technical Audit Remediation (PRs 1-4), Field Promotions & /learn Hardening
 
-Active Phase: Completed kebab-case name frontmatter attribute enforcement across all 45 skills, updated apply_okf_frontmatter.py tooling to derive skill names from parent directories under .agents/skills, added SkillNameFrontmatterTests unit tests, resolved PR #94 review comments, and completed EOD Hibernation.
-Walkthrough Anchor: 2026-09-15 Session Anchor appended in .agents/brain/walkthrough.md.
-Task Status: All PR tasks completed and verified with 100% test suite pass rate (894 passed, 1 skipped).
+Active Phase: All four upstream remediation PRs from references/DSOM-Upstream-Audit-and-Remediation-Advisory-20261224.pdf are merged and pushed on main (fb136496, e544a787, f3c8f143, 6ff1ab58, 1ac0465f), plus /learn rule and skill hardening (57c81505). AGENTS.md is 3,625 B and .agents/AGENTS.md is 12,934 B (both strictly under Antigravity's 24,000 B cap). All 4 Diátaxis quadrants pass apply_okf_frontmatter.py --check --require-okf-v02, check_docs_links.py passes with zero Windows URIs, and full pytest passes 982 tests with zero regressions.
+Walkthrough Anchor: 2026-12-24 Mental Anchor appended in .agents/brain/walkthrough.md.
+Jules Archive Status: All 409 sessions (405 patches, 9.6 GB) exported to /home/haris/jules-export and verified on /mnt/d/WSL_Backups/jules-export. Manual Jules UI check for env vars/settings/memories remains due before 2026-12-31 (7 days left).
 
 Next Steps for Next Agent:
-- PR #94 is fully validated and ready for merge into main/master branch.
-- All 894 unit tests are green.
+- Check GitHub Actions docs-ci.yml and gh-pages.yml builds on main.
+- Review and merge chore/markdownlint-cli-0.50.1 (or dependabot npm_and_yarn-2c771cde01).
+- Continue backlog items #2-#9 (two Windows-only proposals on D:, palace-sync.sh routing upgrade, 28 pending proposals, 8 closet d:/ links, current_state.dsom generator, 3 Jest failures).
