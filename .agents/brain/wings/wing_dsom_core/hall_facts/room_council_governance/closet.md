@@ -3,8 +3,8 @@ okf_version: 0.2
 type: governance_concept
 title: "Council Governance"
 timestamp: "2026-12-13T13:40:00Z"
-topics: ["council", "deliberation", "persona", "governance", "dsom"]
 description: "Distilled knowledge for the Council of High Intelligence: adoption, zero-binary emulator, FastMCP binding, and the Harisfazillah Jamel persona."
+topics: ["council", "deliberation", "persona", "governance", "dsom"]
 resource: "/.agents/brain/wings/wing_dsom_core/hall_facts/room_council_governance/closet.md"
 sources:
   - id: council-adoption-proposal

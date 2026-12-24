@@ -690,14 +690,20 @@ def main():
         action="store_true",
         help="Reject Markdown files without complete, valid OKF v0.2 trust metadata.",
     )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Check compliance without modifying files; exit non-zero if any file drifts.",
+    )
     args = parser.parse_args()
 
     root_dir = os.path.abspath(args.directory)
     modified_count = 0
     total_count = 0
+    drifted_files = []
 
     # Exclude list for directories we should not modify/add frontmatter to
-    exclude_dirs = {'.git', 'node_modules', '.pytest_cache', '.venv'}
+    exclude_dirs = {'.git', 'node_modules', '.pytest_cache', '.venv', 'site'}
 
     for dirpath, dirnames, filenames in os.walk(root_dir):
         # Prune excluded directories in place
@@ -724,13 +730,31 @@ def main():
 
             total_count += 1
             try:
-                if process_file(filepath, root_dir, require_okf_v02=args.require_okf_v02):
+                changed = process_file(
+                    filepath,
+                    root_dir,
+                    dry_run=args.check,
+                    require_okf_v02=args.require_okf_v02,
+                )
+                if changed:
                     rel = os.path.relpath(filepath, root_dir).replace('\\', '/')
-                    print(f"Standardised/Injected OKF: {rel}")
-                    modified_count += 1
+                    if args.check:
+                        drifted_files.append(rel)
+                    else:
+                        print(f"Standardised/Injected OKF: {rel}")
+                        modified_count += 1
             except Exception as e:
                 print(f"Error processing {filepath}: {e}", file=sys.stderr)
                 sys.exit(1)
+
+    if args.check:
+        if drifted_files:
+            print(f"OKF check failed: {len(drifted_files)} file(s) need normalisation:", file=sys.stderr)
+            for rel in drifted_files:
+                print(f"  - {rel}", file=sys.stderr)
+            sys.exit(1)
+        print(f"OKF check passed: {total_count} Markdown file(s) conform.")
+        return
 
     print(f"\nScan complete. Total markdown files checked: {total_count}")
     print(f"Total files modified to be OKF-compliant: {modified_count}")

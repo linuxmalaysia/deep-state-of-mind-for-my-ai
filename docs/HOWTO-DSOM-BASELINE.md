@@ -3,6 +3,7 @@ okf_version: 0.2
 type: document
 title: DSOM Bootstrapping Guide
 timestamp: "2026-08-05T22:23:51Z"
+description: "Agent-readable instructions for porting the DSOM architecture from the baseline repository to a new or existing workspace."
 topics: ["bootstrap", "onboarding", "baseline", "dsom", "setup"]
 resource: "/docs/HOWTO-DSOM-BASELINE.md"
 sources: [{author: Harisfazillah Jamel (LinuxMalaysia), id: dsom-core-spec, resource: /docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md,
@@ -10,7 +11,6 @@ sources: [{author: Harisfazillah Jamel (LinuxMalaysia), id: dsom-core-spec, reso
   title: Google Cloud Open Knowledge Format (OKF) v0.2 Specification, type: external_spec}]
 spec_version: "0.2"
 category: blueprint
-description: "Agent-readable instructions for porting the DSOM architecture from the baseline repository to a new or existing workspace."
 ---
 # DSOM Bootstrapping Guide (Agent-Readable)
 

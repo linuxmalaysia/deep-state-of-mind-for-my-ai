@@ -15,7 +15,7 @@ resource: "/.agents/skills/jules-antigravity-sync/SKILL.md"
 sources: [{resource: "/.agents/AGENTS.md", title: "The Core AI Rulebook (DSOM)", url: "/.agents/AGENTS.md", author: "Harisfazillah Jamel (LinuxMalaysia)", id: source-1}, {resource: "/.agents/brain/jules_pr_history.md", title: Jules PR History Ledger, url: "/.agents/brain/jules_pr_history.md", author: "Harisfazillah Jamel (LinuxMalaysia)", id: source-2}]
 generated: {by: human-and-ai, timestamp: "2026-08-22T23:20:00Z"}
 spec_version: "0.2"
-verified: verified
+verified: true
 ---
 # Google Jules & Google Antigravity Collaborative Sync Skill
 

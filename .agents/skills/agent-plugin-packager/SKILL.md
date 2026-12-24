@@ -15,7 +15,7 @@ resource: "/.agents/skills/agent-plugin-packager/SKILL.md"
 sources: [{resource: "https://agent-plugins.org/specification", title: "Agent Plugins Specification 1.0.0", url: "https://agent-plugins.org/specification", id: source-1}]
 generated: {by: human-and-ai, timestamp: "2026-08-22T19:45:00Z"}
 spec_version: "0.2"
-verified: verified
+verified: true
 ---
 # Agent Plugin Packager Skill
 

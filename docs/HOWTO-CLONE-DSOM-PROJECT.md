@@ -3,11 +3,11 @@ okf_version: 0.2
 type: documentation
 title: "HOWTO: Clone a DSOM Project"
 timestamp: "2026-08-21T21:00:00Z"
+description: "Master engineering blueprint for replicating the Deep State of Mind (DSOM) architecture, agent skills, and persona into a new project."
 topics: ["dsom", "documentation", "cloning", "scaffolding", "okf"]
 resource: "file:///docs/HOWTO-CLONE-DSOM-PROJECT.md"
 sources: ["START-HERE.md", "docs/OKF-ADOPTION-GUIDE.md", ".agents/AGENTS.md"]
 spec_version: "0.2"
-description: "Master engineering blueprint for replicating the Deep State of Mind (DSOM) architecture, agent skills, and persona into a new project."
 generated: google-antigravity
 verified: true
 status: approved

@@ -3,6 +3,7 @@ okf_version: 0.2
 type: architecture_concept
 title: "🛡️ Custom Validators in DSOM: Guardrails Architecture & Implementation Blueprint"
 timestamp: "2026-08-21T22:15:00Z"
+description: "Architectural blueprint and implementation guide detailing how to build custom deterministic and LLM-powered validators within the Deep State of Mind (DSOM) framework, inspired by Guardrails AI principles."
 topics: ["guardrails", "validation", "ast", "mcp", "dsom", "twilight-state", "okf"]
 resource: "file:///docs/governance/DSOM-CUSTOM-VALIDATORS-GUIDE.md"
 sources: [{id: source-1, author: Guardrails AI, title: "https://guardrailsai.com/guardrails/docs/how-to-guides/custom_validators", resource: "https://guardrailsai.com/guardrails/docs/how-to-guides/custom_validators", url: "https://guardrailsai.com/guardrails/docs/how-to-guides/custom_validators", type: external_spec}, {id: source-2, title: "docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md", resource: "docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md", url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md", type: repository_file, author: "Harisfazillah Jamel (LinuxMalaysia)"}, {id: source-3, title: ".agents/AGENTS.md", resource: ".agents/AGENTS.md", url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/.agents/AGENTS.md", type: repository_file, author: "Harisfazillah Jamel (LinuxMalaysia)"}]
@@ -10,7 +11,6 @@ status: stable
 generated: {by: google-antigravity, timestamp: "2026-08-21T22:15:00Z"}
 stale_after: "2027-08-21"
 spec_version: "0.2"
-description: "Architectural blueprint and implementation guide detailing how to build custom deterministic and LLM-powered validators within the Deep State of Mind (DSOM) framework, inspired by Guardrails AI principles."
 verified: true
 ---
 # 🛡️ Custom Validators in DSOM: Guardrails Architecture & Implementation Blueprint

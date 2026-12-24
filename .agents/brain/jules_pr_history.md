@@ -12,7 +12,7 @@ spec_version: "0.2"
 status: stable
 stale_after: "2027-10-26"
 generated: {by: "Google Jules", timestamp: "2026-10-26T12:00:00Z"}
-verified: [{by: "Google Jules", timestamp: "2026-10-26T12:00:00Z"}]
+verified: true
 ---
 # 🐙 Google Jules: Historic Pull Requests & Conversation Log
 

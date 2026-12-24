@@ -3,6 +3,7 @@ okf_version: 0.2
 type: documentation
 title: "📜 Universal Ledger: Deep State of Mind (DSOM)"
 timestamp: "2026-08-20T23:25:00Z"
+description: "OKF-compliant documentation for HISTORY.md."
 topics: ["dsom", "documentation", "history", "okf"]
 resource: "file:///HISTORY.md"
 sources: [{author: Harisfazillah Jamel (LinuxMalaysia), id: dsom-core-spec, resource: /docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md,
@@ -12,8 +13,7 @@ spec_version: "0.2"
 status: stable
 stale_after: "2027-10-26"
 generated: {by: "Google Jules", timestamp: "2026-10-26T12:00:00Z"}
-verified: [{by: "Google Jules", timestamp: "2026-10-26T12:00:00Z"}]
-description: "OKF-compliant documentation for HISTORY.md."
+verified: true
 ---
 # 📜 Universal Ledger: Deep State of Mind (DSOM)
 

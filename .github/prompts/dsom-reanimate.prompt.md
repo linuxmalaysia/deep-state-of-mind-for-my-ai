@@ -3,6 +3,7 @@ okf_version: 0.2
 type: documentation
 title: DSOM Reanimation Handshake
 timestamp: "2026-08-05T22:23:51Z"
+description: Syncs Copilot with the current DSOM project state
 topics: ["dsom", "documentation"]
 resource: "/.github/prompts/dsom-reanimate.prompt.md"
 sources: [{author: Harisfazillah Jamel (LinuxMalaysia), id: dsom-core-spec, resource: /docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md,
@@ -10,7 +11,6 @@ sources: [{author: Harisfazillah Jamel (LinuxMalaysia), id: dsom-core-spec, reso
   title: Google Cloud Open Knowledge Format (OKF) v0.2 Specification, type: external_spec}]
 spec_version: "0.2"
 name: DSOM Reanimate
-description: Syncs Copilot with the current DSOM project state
 ---
 # DSOM Reanimation Handshake
 
