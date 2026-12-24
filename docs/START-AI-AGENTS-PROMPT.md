@@ -88,7 +88,7 @@ Upon completing setup, verify all files with read tools, confirm zero linter/tes
 When an AI agent receives the prompt above, it must execute and verify the following steps:
 
 1. **Verify File Creation & OKF Frontmatter:**
-   - Run `python tools/apply_okf_frontmatter.py` or inspect files using `read_file` to confirm line 1 column 1 `---` alignment without BOM.
+   - Run `uv run python tools/apply_okf_frontmatter.py` or inspect files using `read_file` to confirm line 1 column 1 `---` alignment without BOM.
 2. **Verify Dual Gateway Sync:**
    - Confirm `AGENTS.md` at root redirects to `.agents/AGENTS.md`.
    - Confirm `.agents/AGENTS.md` contains the full rulebook.

@@ -140,7 +140,7 @@ For every phase and significant task:
 The AI is in **Advisory Mode**. It generates, validates, and documents. The **Terminal Trigger** (final approval to execute any Ansible playbook or Git action) resides with the **Sovereign Architect**.
 
 **Current Mental Anchor:**
-> `[FILL IN: Describe the exact logical stopping point of the last session, e.g., "Phase 8 complete. Kafka broker role deployed. Logstash consumer role pending."]`
+> `Example anchor: "Phase 8 complete. Kafka broker role deployed. Logstash consumer role pending."`
 
 ---
 

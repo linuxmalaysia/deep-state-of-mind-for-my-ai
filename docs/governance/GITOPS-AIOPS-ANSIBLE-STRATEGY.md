@@ -194,7 +194,7 @@ If your project is utilizing Ansible as the Executor, the following laws apply:
 4. **SSH Key Authentication**: All Ansible connections use SSH key-based auth. Password authentication is prohibited.
 5. **Pre-flight Prerequisite**: `tools/audit-pre-flight.sh` MUST be run and pass before any playbook is executed.
 
-### 4.3 Standard Directory Structure
+### 4.4 Standard Directory Structure
 
 Every DSOM project using Ansible MUST follow this structure:
 

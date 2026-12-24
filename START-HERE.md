@@ -30,7 +30,7 @@ If you or your AI agent do **not** want to `git clone` or `git pull` this reposi
 | **OKF Adoption Guide** | [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/OKF-ADOPTION-GUIDE/`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/OKF-ADOPTION-GUIDE/) | Foundational OKF v0.1/v0.2 context engine guide |
 | **Attested Computations** | [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/explanation/attested-computations-okf/`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/explanation/attested-computations-okf/) | OKF v0.2 Verifiable AI Knowledge & Attestation Guide |
 | **AI Root Gateway** | [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/AGENTS/`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/AGENTS/) | First-read summary for AI agents |
-| **Full AI Constitution** | [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/AGENTS/`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/AGENTS/) | 27 Core Constitutional AI Laws |
+| **Full AI Constitution** | [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/AGENTS/`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/AGENTS/) | Constitutional AI Rulebook |
 | **AI Sitemap (LLMs.txt)** | [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/llms.txt`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/llms.txt) | Plain-text AI crawler sitemap |
 | **Legal Notice & Disclaimer** | [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/LEGAL-NOTICE/`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/LEGAL-NOTICE/) | Legal notice & liability disclaimer |
 | **OpenWiki Integration Guide** | [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/governance/OPENWIKI-INTEGRATION-GUIDE/`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/governance/OPENWIKI-INTEGRATION-GUIDE/) | Python OpenWiki code & prompts |
@@ -73,7 +73,7 @@ Adopting the DSOM protocol into any new or existing project delivers four transf
 | **1. 98%+ Token & Cost Reduction** | **OKF YAML Frontmatter** + **Native OpenWiki (`./openwiki/`)** pre-distil codebase structures into lightweight metadata and 10 concept nodes. | AI agents search metadata in ~50 tokens instead of loading 500,000+ raw code tokens into context windows. |
 | **2. Zero Memory Loss Across Sessions** | **Spatial Memory (`.agents/brain/`)** records session walkthrough anchors (`task.md`, `walkthrough.md`, `palace_registry.md`). | AI digital twins (Gemini, Jules, Claude) reanimate instantly with exact past mental state across chat reboots. |
 | **3. Zero-Binary & Zero-Cost Portability** | Native Python scripts (**`uv run python tools/openwiki_emulator.py`**) replace heavy Node.js binaries and third-party APIs. | Bypasses `NODE_MODULE_VERSION` native compilation crashes, UAC elevation hangs, 135 MB bloat, and LLM API rate limits. |
-| **4. Multi-Agent Cognitive Alignment** | **27 Constitutional AI Laws (`AGENTS.md`)** + **FastMCP Knowledge Server (`tools/mcp/server.py`)**. | Google Jules, Antigravity, Cursor, and Claude Desktop share identical rules, security guardrails, and test contracts. |
+| **4. Multi-Agent Cognitive Alignment** | **Constitutional AI Rulebook (`AGENTS.md`)** + **FastMCP Knowledge Server (`tools/mcp/server.py`)**. | Google Antigravity, Cursor, and Claude Desktop share identical rules, security guardrails, and test contracts. |
 
 ---
 
@@ -94,7 +94,7 @@ Adopting the DSOM protocol into any new or existing project delivers four transf
 
 **Then Read the Full Rulebook:** [`.agents/AGENTS.md`](.agents/AGENTS.md) (Live URL: [`https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/AGENTS/`](https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/.agents/AGENTS/))
 
-**Why it matters:** The root `AGENTS.md` is the **Gateway File** for AI agents such as Google Jules, Cursor, and Copilot that scan the repository root. It summarises the DSOM protocol and immediately redirects agents to [`.agents/AGENTS.md`](.agents/AGENTS.md) — the **Sovereign Constitution** containing all 27 operational laws, the LinuxMalaysia persona, the Defensive GitOps rules, the OKF mandate, and the UK English writing standard. Keep both files synchronised at all times.
+**Why it matters:** The root `AGENTS.md` is the **Gateway File** for AI agents such as Google Antigravity, Cursor, and Copilot that scan the repository root. It summarises the DSOM protocol and immediately redirects agents to [`.agents/AGENTS.md`](.agents/AGENTS.md) — the **Sovereign Constitution** containing the operational laws, the LinuxMalaysia persona, the Defensive GitOps rules, the OKF mandate, and the UK English writing standard. Keep both files synchronised at all times.
 
 ---
 
@@ -125,7 +125,7 @@ Adopting the DSOM protocol into any new or existing project delivers four transf
 
 ## 6. The Subagent Swarm Entry Point (Multi-Agent Orchestration)
 
-### Entry Point 3: The Native MCP Server Integration
+### 6.1 The Native MCP Server Integration
 DSOM acts as its own Model Context Protocol (MCP) server (`tools/mcp/server.py`), allowing AI editors (Claude Desktop, Cursor, VSCode) to read the Sovereign Markdown Palace and OpenWiki knowledge graph locally without pasting context.
 
 To configure your AI client, point it to our `uv`-managed server script:
@@ -140,7 +140,7 @@ To configure your AI client, point it to our `uv`-managed server script:
 }
 ```
 
-### Entry Point 4: Subagent Orchestration Workflow
+### 6.2 Subagent Orchestration Workflow
 *If you are scaling complex engineering tasks using autonomous AI subagents.*
 
 **Read This First:** [`docs/governance/MULTI-AGENT-PROTOCOLS.md`](docs/governance/MULTI-AGENT-PROTOCOLS.md)
