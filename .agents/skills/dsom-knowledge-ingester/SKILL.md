@@ -8,12 +8,13 @@ license: "GPL-3.0-or-later"
 okf_version: 0.2
 type: agent_skill
 status: stable
-stale_after: "2027-03-06"
+stale_after: "2027-12-24"
 title: "📥 DSOM Knowledge Ingester Skill"
-timestamp: "2026-08-25T18:52:00Z"
+timestamp: "2026-12-24T12:25:00Z"
 resource: "/.agents/skills/dsom-knowledge-ingester/SKILL.md"
 sources: [{author: "Google Cloud Platform & DSOM Protocol Guild", id: okf_v02_spec, resource: "https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals", title: "Open Knowledge Format (OKF) v0.2 Specification", url: "https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals"}]
-generated: {by: "DSOM Knowledge Ingestion Agent v1.0", timestamp: "2026-08-25T18:52:00Z"}
+generated: {by: "Google Antigravity", timestamp: "2026-12-24T12:25:00Z"}
+verified: true
 spec_version: "0.2"
 concept_id: dsom_knowledge_ingester
 ---
@@ -63,16 +64,20 @@ spec_version: "0.2"
 type: "how-to"
 concept_id: "ingested_topic_name"
 title: "Ingested Topic Technical Protocol"
+timestamp: "2026-12-24T12:25:00Z"
+description: "Concise summary of the ingested technical protocol."
+topics: ["dsom", "how-to", "ingested-topic"]
 status: "stable"
-stale_after: "2027-03-06"
+verified: true
+stale_after: "2027-06-24"
 sources:
   - id: "source_context_1"
     title: "Raw Context Title"
     author: "User Provided / External"
     url: "https://example.com"
 generated:
-  by: "DSOM Ingestion Agent v1.0"
-  timestamp: "2026-09-06T18:52:00Z"
+  by: "Google Antigravity"
+  timestamp: "2026-12-24T12:25:00Z"
 ---
 ```
 
@@ -100,17 +105,16 @@ Before presenting the generated knowledge asset or finalising the file write, yo
 1. Programmatically invoke `npx --no-install markdownlint-cli --fix <filename.md>` to resolve auto-formattable style errors.
 2. Ensure that the document successfully passes all rules permitted by the local `.markdownlint.json` configuration file.
 3. Verify that the frontmatter block does not trigger errors by keeping the file starting cleanly with `---` on line 1.
-4. Execute `uv run python tools/apply_okf_frontmatter.py --require-okf-v02 <directory>` to normalise metadata and reject newly synthesised Markdown documents unless `okf_version`, `spec_version`, `concept_id`, `status`, `stale_after`, `sources`, and `generated` contain valid OKF v0.2 values.
+4. Execute `uv run python tools/apply_okf_frontmatter.py --require-okf-v02 <directory>` to normalise metadata and reject newly synthesised Markdown documents unless `okf_version`, `spec_version`, `concept_id`, `status`, `verified` (boolean), `stale_after`, `sources`, `generated`, and `topics:` (immediately after `description:`) contain valid OKF v0.2 values.
 5. Run `uv run .agents/skills/dsom-signature-injector/scripts/inject.py <directory>` to append standard GPL v3.0 ownership signatures.
-4. Execute `uv run python tools/apply_okf_frontmatter.py <directory>` to verify and inject OKF v0.2 frontmatter headers into all newly synthesised Markdown documents.
-5. Run `python .agents/skills/dsom-signature-injector/scripts/inject.py <directory>` to append standard GPL v3.0 ownership signatures.
+6. Check zero drift without modifying files via `uv run --with pyyaml python tools/apply_okf_frontmatter.py --check --require-okf-v02 <directory>`.
 <!-- markdownlint-enable MD013 -->
 
 ---
 
 #### 4. Ledger & Index Updates
 
-- Add the new file to `SUMMARY.md` and `mkdocs.yml` (Dual Documentation Sync).
+- Register the new file across all Rule 14 navigation layers: `SUMMARY.md`, `docs/SUMMARY.md`, `mkdocs.yml`, `START-HERE.md`, its Diátaxis quadrant `index.md`, and `llms.txt`.
 - Add the new file to `.agents/brain/palace_registry.md`.
 - Update `CHANGELOG.md` and `HISTORY.md` to note the new knowledge ingestion.
 
@@ -125,7 +129,5 @@ Once validation is clean, save the file to the designated path and output a summ
 - The computed `stale_after` date and trust attributes.
 
 ---
-*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-09-06*
-*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-08-20*
-*Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai)*
-*GNU General Public License v3.0*
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-24*
+*Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*

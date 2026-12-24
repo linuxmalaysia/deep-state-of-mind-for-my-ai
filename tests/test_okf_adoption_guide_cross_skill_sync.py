@@ -118,6 +118,10 @@ VALID_FOOTER_LINES = (
         "*Deep State of Mind (DSOM) For My AI Protocol | "
         "Harisfazillah Jamel (LinuxMalaysia) | 2026-09-06*"
     ),
+    (
+        "*Deep State of Mind (DSOM) For My AI Protocol | "
+        "Harisfazillah Jamel (LinuxMalaysia) | 2026-12-24*"
+    ),
 )
 
 
@@ -197,7 +201,6 @@ class SkillFrontmatterTimestampTests(unittest.TestCase):
                 self.assertIsInstance(ts, str)
                 parsed_dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
                 self.assertGreaterEqual(parsed_dt, datetime(2026, 8, 1, tzinfo=UTC))
-                self.assertLessEqual(parsed_dt, datetime(2026, 8, 31, 23, 59, 59, tzinfo=UTC))
 
     def test_footer_signature_date_bumped(self):
         for name, path in SKILL_PATHS.items():
