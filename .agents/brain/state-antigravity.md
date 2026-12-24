@@ -2,7 +2,7 @@
 okf_version: 0.2
 type: ledger
 title: "🛸 Antigravity State Ledger (Single-Writer)"
-timestamp: "2026-12-14T01:48:00Z"
+timestamp: "2026-12-24T12:48:00Z"
 description: "Single-Writer state ledger owned exclusively by Google Antigravity under Rule 32. Records the Jules-to-Antigravity handshake, current operational state, and open brain-maintenance items."
 topics: ["antigravity", "state", "single-writer", "ledger", "dsom"]
 resource: "/.agents/brain/state-antigravity.md"
@@ -22,8 +22,8 @@ sources:
 spec_version: "0.2"
 concept_id: state_antigravity
 status: stable
-stale_after: "2027-06-14"
-generated: {by: "Google Antigravity", timestamp: "2026-12-14T01:48:00Z"}
+stale_after: "2027-06-24"
+generated: {by: "Google Antigravity", timestamp: "2026-12-24T12:48:00Z"}
 verified: false
 ---
 # 🛸 Antigravity State Ledger (Single-Writer)
@@ -48,13 +48,13 @@ The ritual is defined in `jules_to_antigravity_migration.md`.
 
 ## Operational State Snapshot
 
-- **Branch / HEAD:** `main` at `cc89c477` (`main...origin/main`, fast-forwarded past `7f556171` via weekly Context7 snapshot).
+- **Branch / HEAD:** `main` at `57c81505` (synced with `origin/main`, all 4 remediation PR branches merged and deleted).
+- **Rule sizes:** `AGENTS.md` `3,625 B` (`< 4 KB`) and `.agents/AGENTS.md` `12,934 B` (`< 16 KB`), strictly below Antigravity's `24,000`-byte truncation cap.
 - **Remotes on this node:** `origin` (GitHub) only. The `gitlab` and `all` multi-remote setup in Rule 7 is absent here.
 - **Node:** WSL2 Ubuntu 26.04.1 LTS (`6.6.87.2-microsoft-standard-WSL2`), user `haris`, repository at `/home/haris/kerja/deep-state-of-mind-for-my-ai`, `uv` 0.13.9, Node v22.22.1, npm 9.2.0.
-- **Shell status:** Native bash execution works in this WSL2-only workspace. The earlier Windows path error is resolved.
-- **Last lead session anchor:** 2026-12-13 (Antigravity reanimation and handshake completion). `task.md` has zero open items.
-- **Jules lifecycle:** Read-only since 2026-11-11. Full turndown falls on 2026-12-31 (17 days remaining as of 2026-12-14).
-- **Review branches on `origin`:** `chore/markdownlint-cli-0.50.1` (`d3f114c8`) awaits lead review. The live Dependabot branch is now `dependabot/npm_and_yarn/npm_and_yarn-2c771cde01` (`b94bb50b`), replacing deleted `npm_and_yarn-9d667ccc76`.
+- **Last lead session anchor:** 2026-12-24 (Upstream Remediation PRs 1–4, Field Promotions & `/learn` Hardening). `task.md` has zero open items.
+- **Jules lifecycle:** Read-only since 2026-11-11. Full turndown falls on 2026-12-31 (7 days remaining as of 2026-12-24).
+- **Review branches on `origin`:** `chore/markdownlint-cli-0.50.1` (`d3f114c8`) awaits lead review alongside `dependabot/npm_and_yarn/npm_and_yarn-2c771cde01` (`b94bb50b`).
 
 ## Jules Turndown Safety Audit (2026-12-14)
 
@@ -64,7 +64,7 @@ The ritual is defined in `jules_to_antigravity_migration.md`.
 - **Exported assets (`export-report.json`):** `409/409` sessions (`2026-05-25` to `2026-11-06`, 10 active repos), `405` unified diff patches, complete `activities.json` and `summary.md` files, and `88` connected repository names (`sources-cli.txt`). Zero session errors.
 - **Root cause of earlier absence:** Session `5171910826711093965` (`2026-10-31`) ran inside Jules web UI without a local machine, so `~/jules-export` never existed on disk before `2026-12-14`.
 - **`$rpc` gap (reported verbatim):** All four `$rpc` endpoints in Google's `2026-10-29` script (`GetUserSettings`, `ListEnvironmentVariables`, `ListScheduledTasks`, `ListSources` — and therefore `ListMemories`) returned `HTTP 404` from `https://aida.googleapis.com/$rpc/language_labs.aida.swebot.proto.SweBotService`. Manual backup from the read-only Jules web UI is required before `2026-12-31` if env vars, settings, or UI memories are needed.
-- **Off-distro backup:** Pending lead approval to copy `/home/haris/jules-export` to `/mnt/d/WSL_Backups/jules-export` (`379 GB` free on `D:\`). Keep any future `env-variables.json` outside Git (Rule 24).
+- **Off-distro backup:** `DONE (2026-12-14)`. Mirrored via `rsync` to `/mnt/d/WSL_Backups/jules-export` (`1,635` files, `10,302,212,921` bytes, matching SHA-256 index checksums). Note: NTFS/DrvFs does not enforce Linux `0700` permissions; restrict Windows ACLs on shared hosts. Keep any future `env-variables.json` outside Git (Rule 24).
 - **CLI installed:** `@google/jules` `v0.1.42` at `/home/haris/.local/bin/jules`.
 
 ### Scheduled and Proactive Job Migration Table
@@ -100,10 +100,17 @@ Reconstructed from all 409 exported sessions (`taskOrigin`: `358` user, `50` pro
 | 28 of 30 `palace_update_proposal_*.md` still read `PENDING AI REVIEW` | Antigravity (on request) | Only `2026-08-02_0048` is marked reviewed. `palace-sync` v1.0 has not produced a proposal since 2026-08-21; its fixed regex routes most commits to `room_uncategorised`. |
 | Closets link to `file:///d:/Users/...` paths | Antigravity (on request) | Registry fixed on 2026-12-13; closets still carry Windows-only links. |
 | `current_state.dsom` holds about 50 blank lines and OKF v0.1 frontmatter | CI (`dsom-pr-sync.yml`) | Generated file; fix the generator, not the output. |
-| `checkpoint_summary.txt` dated 2026-09-15 | Lead | Stale mental anchor. |
+| `checkpoint_summary.txt` refreshed 2026-12-24 | Antigravity | Current EOD anchor saved. |
 | Peer ledgers absent | OpenHands / Lead | Create only if OpenHands rejoins this repository. |
 
 ## Session Log
+
+### 2026-12-24 — Upstream Remediation (PRs 1–4), Field Promotions & /learn
+
+- Verified `rsync` off-distro backup of `/home/haris/jules-export` to `/mnt/d/WSL_Backups/jules-export` (`1,635` files, `10,302,212,921` bytes).
+- Adopted `references/DSOM-Upstream-Audit-and-Remediation-Advisory-20261224.pdf` (`3132927a`) and merged all four upstream remediation PRs cleanly into `main` (`fb136496`, `e544a787`, `f3c8f143`, `6ff1ab58`, `1ac0465f`), deleting all four merged feature branches locally and on `origin`.
+- Persisted `/learn all` outcomes (`57c81505`): created `.agents/rules/pr-verification-and-omni-sync-gate.md`, fixed `.agents/skills/dsom-knowledge-ingester/SKILL.md`, created global `~/.gemini/config/rules/RULE-114-WSL2-USERSPACE-NPM-AND-EXPORT-HYGIENE.md`, and updated global `~/.gemini/config/skills/dsom-downstream-hardening/SKILL.md`.
+- Completed EOD Hibernation ritual (`walkthrough.md` `2026-12-24` anchor, `checkpoint_summary.txt`, `CHANGELOG.md`, `HISTORY.md`, and `hibernation-notes-2026-12-24.txt`).
 
 ### 2026-12-14 — WSL2 Reanimation and Jules Turndown Export
 
@@ -127,5 +134,5 @@ Reconstructed from all 409 exported sessions (`taskOrigin`: `358` user, `50` pro
 
 
 ---
-*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-14*
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-24*
 *Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*

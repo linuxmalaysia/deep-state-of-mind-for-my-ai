@@ -435,6 +435,21 @@ To ensure complete compliance with OpenViking and Warp skill specifications acro
 
 > **Antigravity Handshake Complete: state-antigravity.md created, Palace registry reconciled with Rule 32 ledgers and the Council room, OKF v0.2 validation passing, and changes pushed to origin.**
 
+## Mental Anchor — 2026-12-24 — Upstream Remediation (PRs 1–4), Field Promotions & /learn Hardening
+
+- Completed off-distro Jules export (`409/409` sessions, `405` patches, `9.6 GB`, `88` CLI repos) to `/home/haris/jules-export` and verified `rsync` backup to `/mnt/d/WSL_Backups/jules-export` (`1,635` files, `10,302,212,921` bytes, matching SHA-256 index files).
+- Adopted [DSOM-Upstream-Audit-and-Remediation-Advisory-20261224.pdf](../../references/DSOM-Upstream-Audit-and-Remediation-Advisory-20261224.pdf) (`3132927a`) and executed all four remediation PRs cleanly into `main` (`fb136496`, `e544a787`, `f3c8f143`, `6ff1ab58`, `1ac0465f`), deleting all four merged feature branches locally and remotely:
+  - PR 1: Slimmed `AGENTS.md` (`3,625 B`) and `.agents/AGENTS.md` (`12,934 B`) under Antigravity's `24,000`-byte rule cap, replaced 12 hardcoded Windows `file:///d:/` links, and enforced Windows URI rejection across all `docs/` and `tools/check_docs_links.py`.
+  - PR 2: Added `--check` to `tools/apply_okf_frontmatter.py`, canonicalised all non-boolean `verified:` fields and string `okf_version` fields across the repo, aligned `topics:` immediately after `description:` across `194` OKF v0.2 files, and synced `docs/OKF-ADOPTION-GUIDE.md` with `references/OKF-ADOPTION-GUIDE.md`.
+  - PR 3: Reconciled stale rule and entry-point counts (`START-HERE.md`, `llms.txt`, `AI-INITIALIZATION-SEQUENCE.md`, `TEAM-DSOM-MASTERCLASS.md`, `AI-GUARDRAILS-MASTER-GUIDE.md`), fixed `4.3`–`4.6` heading numbering, stripped `U+FFFD` bytes from `docs/EOD-RITUAL.md`, replaced bare `python` and raw personal email, noted the Rule 27 QMD Node.js exception, and split `templates/AI-COGNITIVE-TWIN-PROTOCOL.template.md`.
+  - PR 4: Promoted runnable OKF v0.2 Attested Computation (`docs/reference/attested-computation-budget-cap-example.md`, `tools/analytics/budget_executor_reference.py`, `tools/analytics/attest_budget_reference.py`), stdlib `tools/verify_dsom_okf.py`, Active FastMCP Credential Guardian (`tools/mcp/credential_guardian.py` wired into `tools/mcp/server.py`), `docs/how-to/WSL2-PODMAN-QUADLET-AND-FIELD-INVARIANTS.md`, and complete Rule 14 omni-doc sync.
+- Completed `/learn all` (`57c81505`): created `.agents/rules/pr-verification-and-omni-sync-gate.md`, updated `.agents/skills/dsom-knowledge-ingester/SKILL.md`, created global `~/.gemini/config/rules/RULE-114-WSL2-USERSPACE-NPM-AND-EXPORT-HYGIENE.md`, and updated global `~/.gemini/config/skills/dsom-downstream-hardening/SKILL.md`.
+- Verified: `apply_okf_frontmatter.py --check --require-okf-v02` PASS on all 4 Diátaxis quadrants, `attest_budget_reference.py` PASS (`a6dba67f731f61cd`), `check_docs_links.py` PASS, `validate-okf.sh` PASS, Rule 19 `0` breached skills, and full `pytest` `982 passed` (`0` regressions).
+
+### Upstream Remediation Mental Anchor
+
+> **EOD Hibernation Complete (2026-12-24): All 4 upstream remediation PRs merged to main, /learn rules and skills persisted, OKF v0.2 strict checks and 982 pytest tests green, and Jules 409-session archive backed up off-distro.**
+
 ---
-*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-13*
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-24*
 *Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*
