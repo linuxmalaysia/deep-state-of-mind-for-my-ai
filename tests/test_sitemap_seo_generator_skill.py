@@ -220,36 +220,20 @@ class SkillFileContentSectionsTests(unittest.TestCase):
 # AGENTS.md registration
 # ---------------------------------------------------------------------------
 class AgentsMdSkillRegistrationTests(unittest.TestCase):
-    """Verify AGENTS.md registers the new skill and updates the skill count."""
+    """Verify AGENTS.md stays a lean gateway pointing to .agents/skills/."""
 
     @classmethod
     def setUpClass(cls):
         cls.content = AGENTS_MD_PATH.read_text(encoding="utf-8")
 
-    def test_skill_row_present_in_knowledge_and_documentation_table(self):
-        self.assertIn(
-            "| `sitemap-seo-generator` | Generates and compiles standard "
-            "sitemaps and SEO assets across platforms (GitHub Pages, Read "
-            "the Docs, GitBook) to optimize search indexing. | No input "
-            "required. | Generated `sitemap.txt`, `sitemap.xml`, and "
-            "`robots.txt` files. |",
-            self.content,
-        )
+    def test_root_agents_references_skills_directory(self):
+        self.assertIn("`.agents/skills/`", self.content)
 
-    def test_skills_directory_count_updated_to_44(self):
-        self.assertIn(
-            "`.agents/skills/` | OKF-compliant executable skill SOPs (46 skills).",
-            self.content,
-        )
+    def test_sitemap_skill_file_exists_in_skills_directory(self):
+        self.assertTrue(SKILL_PATH.is_file())
 
     def test_stale_32_skill_count_is_not_present(self):
-        # Regression guard: the old count must not linger anywhere in the file.
         self.assertNotIn("OKF-compliant executable skill SOPs (32 skills)", self.content)
-
-    def test_new_skill_row_appears_after_palace_auditor(self):
-        palace_auditor_index = self.content.index("`palace-auditor`")
-        sitemap_skill_index = self.content.index("`sitemap-seo-generator`")
-        self.assertLess(palace_auditor_index, sitemap_skill_index)
 
 
 # ---------------------------------------------------------------------------
@@ -358,7 +342,7 @@ class SkillRegistrationConsistencyTests(unittest.TestCase):
         summary_content = SUMMARY_MD_PATH.read_text(encoding="utf-8")
         mkdocs_content = MKDOCS_PATH.read_text(encoding="utf-8")
 
-        self.assertIn("sitemap-seo-generator", agents_content)
+        self.assertIn("`.agents/skills/`", agents_content)
         self.assertIn(".agents/skills/sitemap-seo-generator/SKILL.md", summary_content)
         self.assertIn(".agents/skills/sitemap-seo-generator/SKILL.md", mkdocs_content)
         self.assertTrue(SKILL_PATH.is_file())

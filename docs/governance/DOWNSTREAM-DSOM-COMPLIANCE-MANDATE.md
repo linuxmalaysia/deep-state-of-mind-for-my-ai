@@ -232,10 +232,10 @@ downstream-client-repo/
 
 ## 7. Sources & Reference Anchors
 
-- [DSOM Cognitive State Preservation Proposal](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/docs/governance/DSOM-COGNITIVE-STATE-PRESERVATION-PROPOSAL.md)
-- [Master Guide to AI Guardrails](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/docs/governance/AI-GUARDRAILS-MASTER-GUIDE.md)
-- [The Core AI Rulebook](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/.agents/AGENTS.md)
-- [Master Onboarding Entry Points](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/START-HERE.md)
+- [DSOM Cognitive State Preservation Proposal](DSOM-COGNITIVE-STATE-PRESERVATION-PROPOSAL.md)
+- [Master Guide to AI Guardrails](AI-GUARDRAILS-MASTER-GUIDE.md)
+- [The Core AI Rulebook](../../.agents/AGENTS.md)
+- [Master Onboarding Entry Points](../../START-HERE.md)
 
 ---
 *Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-08-22*

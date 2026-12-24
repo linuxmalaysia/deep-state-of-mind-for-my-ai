@@ -367,12 +367,12 @@ For human operators and AI agents seeking specialized details on specific guardr
 
 | Document | Focus Area | Local File Link |
 | :--- | :--- | :--- |
-| **Custom Validators Guide** | Step-by-step implementation guide for building custom validator classes. | [`docs/governance/DSOM-CUSTOM-VALIDATORS-GUIDE.md`](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/docs/governance/DSOM-CUSTOM-VALIDATORS-GUIDE.md) |
-| **The Tri-Phasic Mind** | Deep architectural theory on Subsystem 4 (Metacognition & Guardrails). | [`docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md`](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md) |
-| **Byte-Capped Executions** | Programmatic terminal command size-limiting and token window defense. | [`docs/governance/BYTE-CAPPED-EXECUTION-FRAMEWORK.md`](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/docs/governance/BYTE-CAPPED-EXECUTION-FRAMEWORK.md) |
-| **Knowledge-First Discovery** | 5-step SOP preventing exploratory command hallucinations. | [`docs/governance/SOP-KNOWLEDGE-FIRST-DISCOVERY.md`](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/docs/governance/SOP-KNOWLEDGE-FIRST-DISCOVERY.md) |
-| **Python UV Environment Guide** | Rule 16 isolation mechanics preventing environment pollution. | [`docs/governance/PYTHON-UV-ENVIRONMENT-GUIDE.md`](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/docs/governance/PYTHON-UV-ENVIRONMENT-GUIDE.md) |
-| **Core AI Rulebook** | Master constitution containing all 29 binding sovereign operational rules. | [`.agents/AGENTS.md`](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/.agents/AGENTS.md) |
+| **Custom Validators Guide** | Step-by-step implementation guide for building custom validator classes. | [`docs/governance/DSOM-CUSTOM-VALIDATORS-GUIDE.md`](DSOM-CUSTOM-VALIDATORS-GUIDE.md) |
+| **The Tri-Phasic Mind** | Deep architectural theory on Subsystem 4 (Metacognition & Guardrails). | [`docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md`](DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md) |
+| **Byte-Capped Executions** | Programmatic terminal command size-limiting and token window defense. | [`docs/governance/BYTE-CAPPED-EXECUTION-FRAMEWORK.md`](BYTE-CAPPED-EXECUTION-FRAMEWORK.md) |
+| **Knowledge-First Discovery** | 5-step SOP preventing exploratory command hallucinations. | [`docs/governance/SOP-KNOWLEDGE-FIRST-DISCOVERY.md`](SOP-KNOWLEDGE-FIRST-DISCOVERY.md) |
+| **Python UV Environment Guide** | Rule 16 isolation mechanics preventing environment pollution. | [`docs/governance/PYTHON-UV-ENVIRONMENT-GUIDE.md`](PYTHON-UV-ENVIRONMENT-GUIDE.md) |
+| **Core AI Rulebook** | Master constitution containing the binding sovereign operational rules. | [`.agents/AGENTS.md`](../../.agents/AGENTS.md) |
 
 ---
 
