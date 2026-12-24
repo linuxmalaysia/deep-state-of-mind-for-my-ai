@@ -909,10 +909,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#43-standard-directory-structure" class="md-nav__link">
+  <a href="#44-standard-directory-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.3 Standard Directory Structure
+        4.4 Standard Directory Structure
       
     </span>
   </a>
@@ -920,10 +920,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#44-ansible-prerequisites-checklist" class="md-nav__link">
+  <a href="#45-ansible-prerequisites-checklist" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.4 Ansible Prerequisites Checklist
+        4.5 Ansible Prerequisites Checklist
       
     </span>
   </a>
@@ -931,10 +931,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#45-core-ansible-commands-reference" class="md-nav__link">
+  <a href="#46-core-ansible-commands-reference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.5 Core Ansible Commands Reference
+        4.6 Core Ansible Commands Reference
       
     </span>
   </a>
@@ -4524,6 +4524,41 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/WSL2-PODMAN-QUADLET-AND-FIELD-INVARIANTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL2 Podman Quadlet & Field Invariants
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4946,6 +4981,41 @@
     
   
     mkdocs_hooks.py
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/attested-computation-budget-cap-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attested Computation Budget Cap Reference
   
 
     
@@ -5418,10 +5488,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#43-standard-directory-structure" class="md-nav__link">
+  <a href="#44-standard-directory-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.3 Standard Directory Structure
+        4.4 Standard Directory Structure
       
     </span>
   </a>
@@ -5429,10 +5499,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#44-ansible-prerequisites-checklist" class="md-nav__link">
+  <a href="#45-ansible-prerequisites-checklist" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.4 Ansible Prerequisites Checklist
+        4.5 Ansible Prerequisites Checklist
       
     </span>
   </a>
@@ -5440,10 +5510,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#45-core-ansible-commands-reference" class="md-nav__link">
+  <a href="#46-core-ansible-commands-reference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.5 Core Ansible Commands Reference
+        4.6 Core Ansible Commands Reference
       
     </span>
   </a>
@@ -5703,7 +5773,7 @@ bash<span class="w"> </span>tools/eod-palace.sh<span class="w">  </span><span cl
 <li><strong>SSH Key Authentication</strong>: All Ansible connections use SSH key-based auth. Password authentication is prohibited.</li>
 <li><strong>Pre-flight Prerequisite</strong>: <code>tools/audit-pre-flight.sh</code> MUST be run and pass before any playbook is executed.</li>
 </ol>
-<h3 id="43-standard-directory-structure">4.3 Standard Directory Structure</h3>
+<h3 id="44-standard-directory-structure">4.4 Standard Directory Structure</h3>
 <p>Every DSOM project using Ansible MUST follow this structure:</p>
 <div class="highlight"><pre><span></span><code>[project-root]/
 ├── ansible.cfg                    # Ansible configuration
@@ -5729,7 +5799,7 @@ bash<span class="w"> </span>tools/eod-palace.sh<span class="w">  </span><span cl
 └── vault/
     └── .gitignore                 # Vault files NEVER committed to Git
 </code></pre></div>
-<h3 id="44-ansible-prerequisites-checklist">4.4 Ansible Prerequisites Checklist</h3>
+<h3 id="45-ansible-prerequisites-checklist">4.5 Ansible Prerequisites Checklist</h3>
 <p>Before running any playbook, the AI MUST verify all of the following:</p>
 <ul>
 <li>[ ] <code>inventory/hosts.yml</code> exists and is populated</li>
@@ -5739,7 +5809,7 @@ bash<span class="w"> </span>tools/eod-palace.sh<span class="w">  </span><span cl
 <li>[ ] The correct Ansible version is installed (<code>ansible --version</code>)</li>
 <li>[ ] Connectivity verified (<code>ansible all -m ping -i inventory/hosts.yml</code>)</li>
 </ul>
-<h3 id="45-core-ansible-commands-reference">4.5 Core Ansible Commands Reference</h3>
+<h3 id="46-core-ansible-commands-reference">4.6 Core Ansible Commands Reference</h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Verify connectivity to all nodes</span>
 
 ansible<span class="w"> </span>all<span class="w"> </span>-m<span class="w"> </span>ping<span class="w"> </span>-i<span class="w"> </span>inventory/hosts.yml
