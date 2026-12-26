@@ -10,7 +10,7 @@ description: "Master playbook for token-efficient DSOM operation. Covers tools, 
 
 ## Abstract
 
-With this playbook, any new or existing DSOM project inherits the complete token efficiency architecture proven in the `deep-state-of-mind-for-my-ai` baseline repository. The core finding: **DSOM's Progressive Disclosure, OKF frontmatter tagging, and Byte-Capped Executions reduce per-session context consumption by 96.23%** versus monolithic document loading strategies.
+With this playbook, any new or existing DSOM project inherits the complete token efficiency architecture proven in the `deep-state-of-mind-for-my-ai` baseline repository. DSOM's Progressive Disclosure, OKF frontmatter tagging, and Byte-Capped Executions are intended to reduce per-session context consumption.
 
 ---
 
@@ -163,8 +163,6 @@ uv run --with tiktoken tools/dsom_token_auditor.py
 
 ```
 
-Document the initial token footprint in your project's `docs/governance/DSOM-TOKEN-EFFICIENCY-REPORT.md`.
-
 ### Step 4, Verify all skills have `topics:` tags
 
 ```powershell
@@ -200,7 +198,6 @@ Identify any `.agents/brain/` files exceeding 4,000 tokens and add them to the `
 
 | Document | Description |
 |---|---|
-| [DSOM-TOKEN-EFFICIENCY-REPORT.md](DSOM-TOKEN-EFFICIENCY-REPORT) | Empirical proof: 96.23% token reduction via DSOM protocol. |
 | [BYTE-CAPPED-EXECUTION-FRAMEWORK.md](BYTE-CAPPED-EXECUTION-FRAMEWORK.md) | Enforcement model for Rule 10 Byte-Capped Executions. |
 | [DSOM-INGESTION-LATENCY-ARCHITECTURE.md](DSOM-INGESTION-LATENCY-ARCHITECTURE) | L2 analysis: local OKF reads vs. remote RAG/vector latency with empirical benchmarks. |
 | [PYTHON-UV-ENVIRONMENT-GUIDE.md](PYTHON-UV-ENVIRONMENT-GUIDE.md) | Mandated `uv` execution environment (Rule 16). |

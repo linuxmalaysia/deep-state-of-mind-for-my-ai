@@ -61,7 +61,6 @@ CORRECTED_GOVERNANCE_ENTRIES = [
     ("NOSS Integration Guide", "governance/NOSS-INTEGRATION-GUIDE.md"),
     ("Python UV Environment Guide", "governance/PYTHON-UV-ENVIRONMENT-GUIDE.md"),
     ("Automation Audit Ledger", "governance/AUTOMATION-AUDIT-LIST.md"),
-    ("Token Efficiency Report", "governance/DSOM-TOKEN-EFFICIENCY-REPORT.md"),
     (
         "Byte-Capped Execution Framework",
         "governance/BYTE-CAPPED-EXECUTION-FRAMEWORK.md",
