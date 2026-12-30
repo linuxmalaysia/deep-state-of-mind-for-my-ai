@@ -26,12 +26,26 @@
 - ~/.gemini/config/skills/sovereign-mcp-and-agent-guardrails/SKILL.md (DSOM Rule 33 Codemode-ready FastMCP design laws)
 - ~/.gemini/config/skills/dsom-downstream-hardening/SKILL.md (OKF-safe .markdownlint.json MD025/MD051 pattern + promoted upstream reference assets)
 
+## All Project Conversations Audit (3257e9d6-782c-479e-ae9a-fa8d1b22b727 — 10 Unarchived Threads)
+
+- ddb4effc-b8b8-444d-8349-70eb5a89fe05 (2026-12-31, active) — Sealed today (7b55d26a).
+- 1273acae-f26e-46ea-8240-6d7adaf45725 (2026-12-14, idle) — Fully inherited into ddb4effc; Jules archive & backlog done.
+- 5c45dc98-3bc7-44d4-86d8-08040ef3b262 (2026-11-24, idle) — EOD sealed 2026-08-23 + pull-only Nov 20/24; 1 minor hardening carry-over noted (openwiki-update.yml persist-credentials: false).
+- f5373cad-b1cc-41f0-83a4-0093c5bd86ef (2026-08-09, idle) — Complete (OpenWiki Python emulator + tests + /learn on main).
+- 825b0974-84c9-4332-b605-53b7f852b3bd (2026-08-05, idle) — Complete (pushed + /learn on main).
+- db1ee1f5-f69b-4d03-a4ff-f9a0ebab6de1 (2026-07-19, idle) — Complete (palace proposals reconciled today in be09117d).
+- 40e11069-b4be-4102-b2ae-b95d413f50c3 (2026-04-09, idle) — Complete (0 open items).
+- 36e3065e-9bc1-4daf-91c8-4e360f93d158 (2026-04-08, idle) — Complete/superseded (tools/reanimate.sh TTY guard already on main).
+- 06edbcb5-a97e-4612-8c70-28b6c57d9235 (2026-04-08, idle) — Complete/superseded (palace-sync v2.0 & closets updated today).
+- 06ac1182-3c07-4b15-bc85-577ec86a86d9 (2026-04-09, idle) — Unfinished draft carried over: STPA Reliability Doctrine (Section 15 draft for docs/governance/AI-MASTER-PROTOCOL.md, not yet merged).
+
 ## Pending Tasks (Next SOD)
 
 - Check GitHub Actions docs-ci.yml, gh-pages.yml, dsom-pr-sync.yml, and openwiki-update.yml green on main.
 - Cascade DSOM v11.0 / v0.2 baseline to sibling repositories (Harmonisation Phase 6) via tools/dsom-onboard.sh --local-source <path>.
 - Triage remaining 5 GitHub Dependabot moderate/low advisories on main.
 - Decide on replacement scheduled automations for retired Jules proactive repo digests (see state-antigravity.md table).
+- Decide on 2 historical conversation carry-overs: (1) adopt or drop the 2026-04-09 STPA Doctrine draft (06ac1182) for AI-MASTER-PROTOCOL.md, and (2) add persist-credentials: false to .github/workflows/openwiki-update.yml (5c45dc98).
 
 ## Documents to Re-read at SOD
 
