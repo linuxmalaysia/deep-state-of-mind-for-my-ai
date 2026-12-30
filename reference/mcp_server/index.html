@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A metacognitive governance framework for AI.">
+        <meta name="description" content="Reference documentation for the consolidated DSOM FastMCP server (tools/mcp/server.py), including Rule 33 Codemode structured JSON tools.">
       
       
         <meta name="author" content="Harisfazillah Jamel (LinuxMalaysia)">
@@ -1414,6 +1414,41 @@
     
   
     Upstream Harmonisation Specification
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codemode & Structured MCP Standard
   
 
     
@@ -5231,16 +5266,23 @@
 - <strong>dsom://brain/state:</strong> Output of condensed system state <code>current_state.dsom</code>.
 - <strong>dsom://brain/task:</strong> Real-time session checklists inside <code>.agents/brain/task.md</code>.
 - <strong>dsom://brain/walkthrough:</strong> Episodic session walkthrough records.
-- <strong>dsom://governance/agents:</strong> Complete 27 Sovereign AI constitutional rules.
+- <strong>dsom://governance/agents:</strong> Complete 33 Sovereign AI constitutional rules.
 - <strong>dsom://openwiki/skeleton:</strong> Subsystem structural hierarchy ranking file.
 - <strong>dsom://openwiki/quickstart:</strong> Interactive routing table and system entry-points.</p>
 <h2 id="tools-registered">Tools registered</h2>
-<p>AI clients can execute these tools dynamically:
-- <strong>search_palace(query):</strong> Text search across <code>docs/</code> Markdown files.
-- <strong>search_brain(query, limit):</strong> Direct text search over <code>.agents/brain/</code> persistent long-term AI memory files (<code>.md</code>, <code>.dsom</code>, <code>.txt</code>).
-- <strong>qmd_search(query, collection, mode, limit):</strong> On-device hybrid vector/lexical search with QMD across project collections (<code>&lt;proj&gt;-brain</code>, <code>&lt;proj&gt;-docs</code>, <code>&lt;proj&gt;-agents</code>).
-- <strong>search_openwiki(query):</strong> Sub-millisecond OKF metadata search.
-- <strong>fetch_context7_stream(tokens):</strong> Retrieves URL pointers to external pre-indexed token streams.</p>
+<p>AI clients can execute these tools dynamically:</p>
+<ul>
+<li><strong>discover_tools(query):</strong> Progressive fixed-schema JSON tool catalogue for Codemode harnesses (Rule 33).</li>
+<li><strong>query_palace_structured(query, scope, limit):</strong> Schema-consistent JSON search over <code>docs</code>, <code>brain</code>, and <code>openwiki</code> returning an invariant envelope across all batch sizes (<code>0..50</code> items).</li>
+<li><strong>search_palace(query):</strong> Text search across <code>docs/</code> Markdown files.</li>
+<li><strong>search_brain(query, limit):</strong> Direct text search over <code>.agents/brain/</code> persistent long-term AI memory files (<code>.md</code>, <code>.dsom</code>, <code>.txt</code>).</li>
+<li><strong>qmd_search(query, collection, mode, limit):</strong> On-device hybrid vector/lexical search with QMD across project collections (<code>&lt;proj&gt;-brain</code>, <code>&lt;proj&gt;-docs</code>, <code>&lt;proj&gt;-agents</code>).</li>
+<li><strong>search_openwiki(query):</strong> Sub-millisecond OKF metadata search.</li>
+<li><strong>search_code_snippets(query, limit):</strong> Actionable code snippet lookup over <code>references/llms-from-context7.txt</code>.</li>
+<li><strong>fetch_context7_stream(tokens, return_offline_sample):</strong> Retrieves URL pointers to external pre-indexed token streams or local offline preview.</li>
+<li><strong>write_palace_document(relative_path, markdown_content):</strong> Guarded Markdown write protected by <code>credential_guardian.py</code> and OKF guardrails.</li>
+<li><strong>run_council(topic, context, output_path, mode, triad):</strong> Deterministic multi-persona Council of High Intelligence deliberation.</li>
+</ul>
 <h2 id="dependencies">Dependencies</h2>
 <ul>
 <li><strong>mcp[cli]:</strong> Model Context Protocol Python library.</li>
@@ -5248,7 +5290,7 @@
 <li><strong>pyyaml:</strong> YAML loader configuration parser.</li>
 </ul>
 <hr />
-<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-08-14</em>
+<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31</em>
 <em>Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0</em></p>
 
 

@@ -133,6 +133,7 @@ https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/governance/DOWNSTR
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/governance/DSOM-AGENT-PLUGINS-SPECIFICATION/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/governance/DSOM-ARCHITECTURE-ANALYSIS/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/governance/DSOM-AUTOMATED-STATE-SYNC/
+https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/governance/DSOM-COGNITIVE-STATE-PRESERVATION-PROPOSAL/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/governance/DSOM-CUSTOM-VALIDATORS-GUIDE/
 https://deep-state-of-mind-for-my-ai.readthedocs.io/en/latest/governance/DSOM-EFFICIENCY-PROTOCOLS/
@@ -359,6 +360,7 @@ https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/governance/DOWNSTRE
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/governance/DSOM-AGENT-PLUGINS-SPECIFICATION/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/governance/DSOM-ARCHITECTURE-ANALYSIS/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/governance/DSOM-AUTOMATED-STATE-SYNC/
+https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/governance/DSOM-COGNITIVE-STATE-PRESERVATION-PROPOSAL/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/governance/DSOM-CUSTOM-VALIDATORS-GUIDE/
 https://linuxmalaysia.github.io/deep-state-of-mind-for-my-ai/governance/DSOM-EFFICIENCY-PROTOCOLS/
@@ -514,6 +516,7 @@ https://malaysia-open-source-community.gitbook.io/deep-state-of-mind-dsom-protoc
 https://malaysia-open-source-community.gitbook.io/deep-state-of-mind-dsom-protocol-for-my-ai/docs/governance/downstream-dsom-compliance-mandate
 https://malaysia-open-source-community.gitbook.io/deep-state-of-mind-dsom-protocol-for-my-ai/docs/governance/dsom-agent-plugins-specification
 https://malaysia-open-source-community.gitbook.io/deep-state-of-mind-dsom-protocol-for-my-ai/docs/governance/dsom-automated-state-sync
+https://malaysia-open-source-community.gitbook.io/deep-state-of-mind-dsom-protocol-for-my-ai/docs/governance/dsom-codemode-and-mcp-design-standard
 https://malaysia-open-source-community.gitbook.io/deep-state-of-mind-dsom-protocol-for-my-ai/docs/governance/dsom-cognitive-state-preservation-proposal
 https://malaysia-open-source-community.gitbook.io/deep-state-of-mind-dsom-protocol-for-my-ai/docs/governance/dsom-custom-validators-guide
 https://malaysia-open-source-community.gitbook.io/deep-state-of-mind-dsom-protocol-for-my-ai/docs/governance/dsom-efficiency-protocols
