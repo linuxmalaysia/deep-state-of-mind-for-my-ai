@@ -5074,51 +5074,52 @@
 <p><strong>Contextual Tailoring</strong>: Actively filter and modify the extracted constraints to fit the specific architecture of the current project (e.g., mapping remote execution steps to local T1 Windows / T2 WSL2 node configurations, removing irrelevant technology references).</p>
 </li>
 <li>
-<p><strong>Draft Governance Document</strong></p>
+<p><strong>Draft Governance Document (OKF v0.2, Per-File Validation)</strong></p>
 </li>
 <li>Create a dedicated, highly-structured Markdown file in the <code>docs/governance/</code> directory.</li>
-<li>Run <code>uv run python tools/apply_okf_frontmatter.py docs/governance/</code> to enforce strict OKF v0.1 YAML frontmatter schema compliance (with <code>okf_version</code>, <code>type: documentation</code>, <code>title</code>, <code>timestamp</code>, <code>topics</code>).</li>
+<li>Start at line 1, column 1 with BOM-free OKF v0.2 YAML frontmatter (<code>okf_version: 0.2</code>, <code>description:</code> immediately before <code>topics:</code>, <code>sources</code> with <code>url</code>, <code>status: stable</code>, <code>generated</code>, <code>stale_after</code>, <code>spec_version: "0.2"</code>, <code>concept_id</code>, boolean <code>verified: true</code>).</li>
+<li>Validate the new file via <code>tools/apply_okf_frontmatter.py</code> (<code>validate_okf_v02_metadata()</code>) and <code>sh tools/validate-okf.sh</code>. Never run bulk <code>--require-okf-v02</code> rewrites across untouched legacy <code>docs/governance/</code> files (Rule 6).</li>
 <li>
-<p>Format the document strictly following the Generative Engine Optimisation (GEO) standard: Authoritative tone, verifiable statistics/quotes, H2 user-centric headings, and 200-400 word chunks.</p>
+<p>Format the document under Generative Engine Optimisation (GEO) standards: Standard UK English, H2 headings, 200–400 word chunks, Mermaid diagrams where useful, and Markdown links (never bare URLs, avoiding <code>MD034</code>).</p>
 </li>
 <li>
-<p><strong>Core Engine Injection (AGENTS.md)</strong></p>
+<p><strong>Core Engine Injection (<code>AGENTS.md</code> &amp; <code>.agents/AGENTS.md</code>)</strong></p>
 </li>
-<li>Distill the most critical, actionable constraints from the new policy.</li>
+<li>Distil the most actionable constraints from the new policy.</li>
+<li>Inject these constraints directly as a new numbered Core Rule into <code>.agents/AGENTS.md</code>. Update rule and entry-point counts in root <code>AGENTS.md</code> plus foreign gateways (<code>.cursorrules</code>, <code>CLAUDE.md</code>, <code>.github/copilot-instructions.md</code>).</li>
 <li>
-<p>Inject these constraints directly as a new numbered Core Rule into <code>.agents/AGENTS.md</code>. Be extremely precise; do not bloat the file.</p>
-</li>
-<li>
-<p><strong>Dual Documentation Sync &amp; Signature</strong></p>
-</li>
-<li><strong>Rule 13 (Signature)</strong>: Run <code>python .agents/skills/dsom-signature-injector/scripts/inject.py docs/governance/</code> to inject standard DSOM ownership, timestamp, and GPL v3.0 license signatures for each changed file.</li>
-<li>
-<p><strong>Rule 14 (Dual Sync)</strong>: Explicitly map the new governance document into BOTH <code>SUMMARY.md</code> and <code>mkdocs.yml</code> under the appropriate category to prevent orphaned documentation.</p>
+<p>Enforce Rule 23 byte caps: check <code>wc -c AGENTS.md .agents/AGENTS.md</code> (<code>AGENTS.md &lt;= 4,000 B</code>, <code>.agents/AGENTS.md &lt;= 16,000 B</code>).</p>
 </li>
 <li>
-<p><strong>Triple-Ledger Synchronization</strong></p>
+<p><strong>Omni-Documentation Sync, Signature &amp; Lint (Rules 13 &amp; 14)</strong></p>
 </li>
-<li><strong>README.md</strong>: Add a link to the new <code>docs/governance/</code> file in the "Key Documents" table with a short emoji-prefixed description.</li>
-<li><strong>CHANGELOG.md</strong>: Add an entry under <code>## [Unreleased]</code> describing the new governance policy and rule addition.</li>
+<li><strong>Rule 13 (Signature via <code>uv run</code>):</strong> Run <code>uv run .agents/skills/dsom-signature-injector/scripts/inject.py &lt;new_or_edited_file&gt;</code> (never bare <code>python</code>) and refresh footer <code>YYYY-MM-DD</code> dates. When updating <code>HISTORY.md</code> or <code>START-HERE.md</code> footer dates, check <code>VALID_FOOTER_LINES</code> in <code>tests/test_okf_adoption_guide_cross_skill_sync.py</code>.</li>
+<li><strong>Rule 14 (Omni-Doc Sync):</strong> Map the new governance document into <code>SUMMARY.md</code>, <code>mkdocs.yml</code>, <code>START-HERE.md</code> (Zero-Clone table, Diátaxis Compass with valid <code>MD051</code> anchor where <code>&amp;</code> maps to <code>--</code>, and numbered Entry Point), and <code>llms.txt</code>.</li>
 <li>
-<p><strong>HISTORY.md</strong>: Append a new entry to the universal ledger detailing the architectural integration and the exact files modified.</p>
+<p><strong>Lint Gate:</strong> Run <code>npx --no-install markdownlint &lt;new_and_edited_files&gt;</code> and confirm zero errors (including zero <code>MD051</code> and <code>MD034</code>).</p>
 </li>
 <li>
-<p><strong>Defensive GitOps (Commit &amp; Push)</strong></p>
+<p><strong>Triple-Ledger Synchronization (Rule 8)</strong></p>
 </li>
-<li>Run <code>git pull --rebase origin main</code> to ensure sync.</li>
-<li>Add all changed files: <code>git add docs/governance/... .agents/AGENTS.md README.md CHANGELOG.md HISTORY.md SUMMARY.md mkdocs.yml</code></li>
-<li>Commit with an atomic, conventional commit message (e.g., <code>docs(governance): adopt [Policy Name]</code>).</li>
+<li><strong>README.md:</strong> Add a link to the new <code>docs/governance/</code> file in the "Key Documents" table and update entry-point counts.</li>
+<li><strong>CHANGELOG.md:</strong> Add an entry under <code>## [Unreleased]</code> -&gt; <code>### Added</code> describing the new governance policy and rule addition.</li>
 <li>
-<p>Push to all active remotes (e.g., GitHub and GitLab).</p>
+<p><strong>HISTORY.md:</strong> Append a chronological <code>- [YYYY-MM-DD]:</code> entry before <code>*End of Current Ledger</code> detailing the architectural integration and exact files modified.</p>
+</li>
+<li>
+<p><strong>Defensive GitOps (Rules 4, 7, 24)</strong></p>
+</li>
+<li>Export <code>GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never</code>.</li>
+<li>
+<p>Stage only explicit task files (never <code>git add .</code>), commit with a Conventional Commit message (for example <code>docs(governance): adopt [Policy Name]</code>), run <code>git pull --rebase origin main</code>, and push to active remotes.</p>
 </li>
 <li>
 <p><strong>Closure &amp; Walkthrough</strong></p>
 </li>
-<li>Report the successful adoption to the user, highlighting the exact architectural changes made.</li>
+<li>Report the completed adoption to the user with exact commit hashes, gate outputs, and a <code>[DSOM EPISODIC RECORD]</code> block (Rule 18).</li>
 </ol>
 <hr />
-<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-08-20</em>
+<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31</em>
 <em>Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0</em></p>
 
 
