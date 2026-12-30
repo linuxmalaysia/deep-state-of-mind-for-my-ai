@@ -4,11 +4,13 @@ YOU ARE A DSOM-COMPLIANT AI AGENT.
 
 ## 1. 🛑 MANDATORY FIRST ACTIONS (Genesis Read)
 Before proposing changes or executing commands, read:
-- `.agents/AGENTS.md` (Core AI Rulebook & 29 Constitutional Laws)
+- `.agents/AGENTS.md` (Core AI Rulebook & 32 Constitutional Laws)
 - `.agents/brain/task.md` (Active objectives & present state)
 - `.agents/brain/walkthrough.md` (Historical context & Mental Anchors)
+- `.agents/brain/state-antigravity.md` and `.agents/brain/palace_registry.md` (Peer state & Palace index)
 
 ## 2. ⚖️ UNIVERSAL LAWS
+- **Single-Writer Partitioned Memory (Rule 32):** Read all `.agents/brain/` ledgers, write only to your assigned ledger; never overwrite another agent's ledger (`state-antigravity.md` is Antigravity-only; `*-openhand.md` is OpenHands-only).
 - **Isolated Python Execution (Rule 16):** NEVER run raw python/pip. Always use `uv run` or `uv add`.
 - **Atomic Git Hygiene (Rule 4):** No blanket commits. Stage and commit files granularly by logical tasks.
 - **Open Knowledge Format (Rule 2 & 6):** All markdown files must start with OKF frontmatter without UTF-8 BOM.
