@@ -6,10 +6,13 @@ timestamp: "2026-06-19T14:00:00Z"
 description: Distilled knowledge for Project Ledger
 topics: ["dsom", "documentation"]
 resource: "/.agents/brain/wings/wing_dsom_core/hall_events/room_ledger/closet.md"
-sources: [{author: Harisfazillah Jamel (LinuxMalaysia), id: dsom-core-spec, resource: /docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md,
-  title: Deep State of Mind (DSOM) Governance Architecture, type: architecture_spec}, {author: Google Cloud Platform, id: google-okf-v02-spec, resource: 'https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md',
-  title: Google Cloud Open Knowledge Format (OKF) v0.2 Specification, type: external_spec}]
+sources: [{id: dsom-core-spec, title: "Deep State of Mind (DSOM) Governance Architecture", author: "Harisfazillah Jamel (LinuxMalaysia)", resource: "/docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md", url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md", type: architecture_spec}, {id: google-okf-v02-spec, title: "Google Cloud Open Knowledge Format (OKF) v0.2 Specification", author: Google Cloud Platform, resource: "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md", url: "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md", type: external_spec}]
+status: stable
+generated: {by: Google Antigravity, timestamp: "2026-12-31T00:00:00Z"}
+stale_after: "2027-12-31"
 spec_version: "0.2"
+concept_id: room_ledger
+verified: true
 ---
 # 🚪 Closet: Room Ledger (The Universal Record)
 
@@ -52,10 +55,15 @@ This closet tracks the **Universal Ledger** — the `CHANGELOG.md` and `HISTORY.
 
 ---
 ## 🔗 Retrieval Reference
-- [CHANGELOG.md](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/CHANGELOG.md)
-- [HISTORY.md](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/HISTORY.md)
+- [CHANGELOG.md](../../../../../../CHANGELOG.md)
+- [HISTORY.md](../../../../../../HISTORY.md)
 
 ---
 *Last Refined: 2026-04-08 | Backfill: Full History | Hall: hall_events | Wing: wing_dsom_core*
 
 - [2026-08-02] GitHub Pages Alignment: CHANGELOG.md and HISTORY.md updated. Cross-ref: palace_update_proposal_2026-08-02_0048.md (b5f42ae).
+- [2026-12-31] Replaced Windows-only file links with verified relative paths, upgraded frontmatter to full OKF v0.2, and added sovereign signature.
+
+---
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31*
+*Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*

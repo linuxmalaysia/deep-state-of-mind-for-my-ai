@@ -1,29 +1,17 @@
 ---
 okf_version: 0.2
 type: governance_concept
-title: "Council Governance"
+title: Council Governance
 timestamp: "2026-12-13T13:40:00Z"
 description: "Distilled knowledge for the Council of High Intelligence: adoption, zero-binary emulator, FastMCP binding, and the Harisfazillah Jamel persona."
 topics: ["council", "deliberation", "persona", "governance", "dsom"]
 resource: "/.agents/brain/wings/wing_dsom_core/hall_facts/room_council_governance/closet.md"
-sources:
-  - id: council-adoption-proposal
-    title: "Council of High Intelligence DSOM Adoption Proposal"
-    author: "Harisfazillah Jamel (LinuxMalaysia)"
-    resource: "/docs/governance/COUNCIL-OF-HIGH-INTELLIGENCE-DSOM-ADOPTION-PROPOSAL.md"
-    url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/governance/COUNCIL-OF-HIGH-INTELLIGENCE-DSOM-ADOPTION-PROPOSAL.md"
-    type: architecture_spec
-  - id: council-persona-harisfazillah
-    title: "Council Persona Specification: Harisfazillah Jamel"
-    author: "Harisfazillah Jamel (LinuxMalaysia)"
-    resource: "/docs/reference/COUNCIL-PERSONA-HARISFAZILLAH-JAMEL.md"
-    url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/reference/COUNCIL-PERSONA-HARISFAZILLAH-JAMEL.md"
-    type: reference
+sources: [{id: council-adoption-proposal, title: Council of High Intelligence DSOM Adoption Proposal, author: "Harisfazillah Jamel (LinuxMalaysia)", resource: "/docs/governance/COUNCIL-OF-HIGH-INTELLIGENCE-DSOM-ADOPTION-PROPOSAL.md", url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/governance/COUNCIL-OF-HIGH-INTELLIGENCE-DSOM-ADOPTION-PROPOSAL.md", type: architecture_spec}, {id: council-persona-harisfazillah, title: "Council Persona Specification: Harisfazillah Jamel", author: "Harisfazillah Jamel (LinuxMalaysia)", resource: "/docs/reference/COUNCIL-PERSONA-HARISFAZILLAH-JAMEL.md", url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/reference/COUNCIL-PERSONA-HARISFAZILLAH-JAMEL.md", type: reference}]
+status: stable
+generated: {by: Google Antigravity, timestamp: "2026-12-13T13:40:00Z"}
+stale_after: "2027-06-13"
 spec_version: "0.2"
 concept_id: room_council_governance
-status: stable
-stale_after: "2027-06-13"
-generated: {by: "Google Antigravity", timestamp: "2026-12-13T13:40:00Z"}
 verified: false
 ---
 # 🚪 Closet: Room Council Governance (The Deliberation Chamber)

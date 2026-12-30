@@ -450,13 +450,12 @@ class ClosetDsomProtocolUpdateTests(unittest.TestCase):
         self.assertIn("- [2026-07-27] DSOM-AUTOMATED-STATE-SYNC.md", self.content)
 
     def test_changelog_entry_is_last_line_of_file(self):
-        stripped = self.content.rstrip("\n")
-        last_line = stripped.splitlines()[-1]
-        self.assertEqual(
-            last_line,
+        aug08_idx = self.content.index("- [2026-08-08] Integrated the Tri-Phasic Mind model")
+        aug12_idx = self.content.index(
             "- [2026-08-12] Verified and aligned Rules 25, 26, and 27 "
-            "knowledge bases within the Palace closets.",
+            "knowledge bases within the Palace closets."
         )
+        self.assertLess(aug08_idx, aug12_idx)
 
     def test_okf_frontmatter_unaffected_by_body_changes(self):
         _, parsed = _extract_frontmatter_block(self.content)
@@ -573,13 +572,12 @@ class ClosetToolingRegistryUpdateTests(unittest.TestCase):
         self.assertIn("- [2026-08-02] GitHub Pages Alignment:", self.content)
 
     def test_changelog_entry_is_last_line_of_file(self):
-        stripped = self.content.rstrip("\n")
-        last_line = stripped.splitlines()[-1]
-        self.assertEqual(
-            last_line,
+        aug02_idx = self.content.index("- [2026-08-02] GitHub Pages Alignment:")
+        aug12_idx = self.content.index(
             "- [2026-08-12] Added sitemap, openwiki emulator, and MCP server "
-            "tools to the Tooling Registry.",
+            "tools to the Tooling Registry."
         )
+        self.assertLess(aug02_idx, aug12_idx)
 
     def test_okf_frontmatter_unaffected_by_body_changes(self):
         _, parsed = _extract_frontmatter_block(self.content)

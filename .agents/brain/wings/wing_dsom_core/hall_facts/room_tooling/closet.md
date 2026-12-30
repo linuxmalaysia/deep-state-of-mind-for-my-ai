@@ -6,10 +6,13 @@ timestamp: "2026-06-19T14:00:00Z"
 description: Distilled knowledge for Tooling Registry
 topics: ["dsom", "documentation"]
 resource: "/.agents/brain/wings/wing_dsom_core/hall_facts/room_tooling/closet.md"
-sources: [{author: Harisfazillah Jamel (LinuxMalaysia), id: dsom-core-spec, resource: /docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md,
-  title: Deep State of Mind (DSOM) Governance Architecture, type: architecture_spec}, {author: Google Cloud Platform, id: google-okf-v02-spec, resource: 'https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md',
-  title: Google Cloud Open Knowledge Format (OKF) v0.2 Specification, type: external_spec}]
+sources: [{id: dsom-core-spec, title: "Deep State of Mind (DSOM) Governance Architecture", author: "Harisfazillah Jamel (LinuxMalaysia)", resource: "/docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md", url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md", type: architecture_spec}, {id: google-okf-v02-spec, title: "Google Cloud Open Knowledge Format (OKF) v0.2 Specification", author: Google Cloud Platform, resource: "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md", url: "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md", type: external_spec}]
+status: stable
+generated: {by: Google Antigravity, timestamp: "2026-12-31T00:00:00Z"}
+stale_after: "2027-12-31"
 spec_version: "0.2"
+concept_id: room_tooling
+verified: true
 ---
 # 🚪 Closet: Room Tooling (The Workshop)
 
@@ -79,10 +82,18 @@ The following high-fidelity guides are stored in `docs/tools/`:
 
 ---
 
+## 🧭 Distilled Jules Turndown Lessons (2026-12-31)
+
+- **Relative Documentation Links:** Replace absolute GitHub URLs in `mkdocs.yml` and docs with relative paths to keep MkDocs and Render builds warning-free (Jules sessions `953684032961260099` and `2765033707433388428`, `2026-08-06`–`14`).
+- **Render Blueprint Preference:** Manage Render static sites declaratively through `render.yaml` Blueprint config (Jules session `953684032961260099`, `2026-08-06`).
+- **Toolchain Milestones (Aug–Dec 2026):** Added `tools/guardrails-ai-dsom/`, `tools/build_mintlify_mdx.py`, `scripts/sync_docs.py`, `tools/fetch_context7_snapshot.py`, `tools/council_emulator.py`, `tools/verify_dsom_okf.py`, `tools/mcp/credential_guardian.py`, `tools/analytics/budget_executor_reference.py`, `tools/analytics/attest_budget_reference.py`, and upgraded `palace-sync` to v2.0.
+
+---
+
 ## 🔗 Retrieval Reference
 
-- **Tooling History in Drawer:** [CHANGELOG.md](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/CHANGELOG.md)
-- **Tool Encyclopedia:** [docs/tools/](file:///d:/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/docs/tools/)
+- **Tooling History in Drawer:** [CHANGELOG.md](../../../../../../CHANGELOG.md)
+- **Tool Encyclopedia:** [docs/tools/](../../../../../../docs/tools/)
 - **Backfill Proposal:** `.agents/brain/palace_update_proposal_2026-04-08_1214.md`
 
 ---
@@ -90,3 +101,8 @@ The following high-fidelity guides are stored in `docs/tools/`:
 
 - [2026-08-02] GitHub Pages Alignment: Tool scripts updated (hibernation.sh and others). Cross-ref: palace_update_proposal_2026-08-02_0048.md (b5f42ae).
 - [2026-08-12] Added sitemap, openwiki emulator, and MCP server tools to the Tooling Registry.
+- [2026-12-31] Distilled Jules turndown lessons (relative doc links and Render Blueprint preference), summarised Aug–Dec 2026 tooling milestones, replaced Windows-only links with verified relative paths, and upgraded frontmatter to full OKF v0.2.
+
+---
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31*
+*Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*
