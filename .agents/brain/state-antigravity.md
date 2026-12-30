@@ -85,7 +85,7 @@ Reconstructed from all 409 exported sessions (`taskOrigin`: `358` user, `50` pro
 
 ### Memory Distillation Status (Completed 2026-12-31)
 
-`$rpc ListMemories` returned `HTTP 404`. All four durable correction themes extracted from human `userActivity.feedbackGiven` entries across the 59 DSOM sessions were distilled into the Palace closets on `2026-12-31` (`a00d4775`):
+`$rpc ListMemories` returned `HTTP 404`. All four durable correction themes extracted from human `userActivity.feedbackGiven` entries across the 59 DSOM sessions were distilled into the Palace closets on `2026-12-31` (`e10a7ffe`):
 
 - **Confidentiality boundary (`room_dsom_protocol` — DISTILLED):** Never publish client names, agency acronyms, or internal multi-project checklists in public DSOM repositories (session `10380701794041866748`, `2026-10-19`).
 - **PR review triage discipline (`room_dsom_protocol` — DISTILLED):** Always `git pull`, check each review comment against current code, fix only still-valid items, and skip resolved comments with a short reason (sessions `16673742360864513659` and `11524296172110678004`, `2026-08-05`..`06`).
@@ -97,12 +97,12 @@ Reconstructed from all 409 exported sessions (`taskOrigin`: `358` user, `50` pro
 
 | Item | Owner | Status (2026-12-31) |
 |:---|:---|:---|
-| 28 legacy `palace_update_proposal_*.md` (`PENDING AI REVIEW`) | Antigravity | **DONE (`2be06181`)** — Reconciled and archived in `palace_registry.md`; raw files preserved for audit & pinned tests. |
-| 2 Windows-only proposals (`2026-08-22_2315`, `2026-08-23_0755`) on `D:` | Antigravity | **DONE (`2be06181`)** — Inspected read-only; `44/44` commits already in `main`; import skipped, milestones distilled into closets and rationale logged in `palace_registry.md`. |
-| `palace-sync.sh` / `palace-sync.ps1` v1.0 misrouting | Antigravity | **DONE (`2be06181`)** — Upgraded to v2.0 with OKF v0.2 frontmatter, `room_council_governance`, `room_sovereign_fabric_v9_8`, and `3.4%` uncategorised on 7-day commits (`< 20%`). |
-| Closets carrying `file:///d:/Users/...` links and partial OKF | Antigravity | **DONE (`a00d4775`)** — Zero `file:///d:` hits; all relative links resolved; all 9 closets pass `apply_okf_frontmatter.py --check --require-okf-v02`. |
-| `current_state.dsom` blank-line bloat & OKF v0.1 | CI (`action_update_dsom.py`) | **GENERATOR FIXED (`10c82bc7`)** — Eliminated blank-line compounding, upgraded output to OKF v0.2 (`72/72` tests pass). Output file regenerates automatically on next PR merge. |
-| Jest `docs/javascripts/__tests__/extra.test.js` (`3` failures) | Antigravity | **DONE (`d574c30a`)** — Fixed existing heading ID overwrite in `extra.js` and aligned jsdom layout/symbol expectations (`19/19` pass). |
+| 28 legacy `palace_update_proposal_*.md` (`PENDING AI REVIEW`) | Antigravity | **DONE (`be09117d`)** — Reconciled and archived in `palace_registry.md`; raw files preserved for audit & pinned tests. |
+| 2 Windows-only proposals (`2026-08-22_2315`, `2026-08-23_0755`) on `D:` | Antigravity | **DONE (`be09117d`)** — Inspected read-only; `44/44` commits already in `main`; import skipped, milestones distilled into closets and rationale logged in `palace_registry.md`. |
+| `palace-sync.sh` / `palace-sync.ps1` v1.0 misrouting | Antigravity | **DONE (`be09117d`)** — Upgraded to v2.0 with OKF v0.2 frontmatter, `room_council_governance`, `room_sovereign_fabric_v9_8`, and `3.4%` uncategorised on 7-day commits (`< 20%`). |
+| Closets carrying `file:///d:/Users/...` links and partial OKF | Antigravity | **DONE (`e10a7ffe`)** — Zero `file:///d:` hits; all relative links resolved; all 9 closets pass `apply_okf_frontmatter.py --check --require-okf-v02`. |
+| `current_state.dsom` blank-line bloat & OKF v0.1 | CI (`action_update_dsom.py`) | **GENERATOR FIXED (`0b6c536b`)** — Eliminated blank-line compounding, upgraded output to OKF v0.2 (`72/72` tests pass). Output file regenerates automatically on next PR merge. |
+| Jest `docs/javascripts/__tests__/extra.test.js` (`3` failures) | Antigravity | **DONE (`5e5b5c0f`)** — Fixed existing heading ID overwrite in `extra.js` and aligned jsdom layout/symbol expectations (`19/19` pass). |
 | `checkpoint_summary.txt` refreshed 2026-12-24 | Antigravity | Active EOD anchor; refreshes at next EOD ritual. |
 | Peer ledgers (`*-openhand.md`) | OpenHands / Lead | Absent by design; create only if OpenHands rejoins this repository. |
 
@@ -140,11 +140,11 @@ Awaiting lead approval before editing `.markdownlint.json`, adding `.markdownlin
 
 ### 2026-12-31 — SOD Backlog Sprint (`proceed all`)
 
-- Merged `chore/markdownlint-cli-0.50.1` into `main` (`npm ci` at `markdownlint-cli@0.50.1`; `npm audit --package-lock-only` reports `27` advisories) and prepared branch cleanup for merged branch plus superseded `dependabot/npm_and_yarn/npm_and_yarn-2c771cde01`.
-- Distilled all 4 Jules turndown lessons into `room_dsom_protocol/closet.md` and `room_tooling/closet.md`, replaced all 12 `file:///d:` links across 7 closets with verified relative paths, and upgraded all 9 closets to full OKF v0.2 (`a00d4775`).
-- Inspected the 2 Windows-only proposals (`2026-08-22_2315`, `2026-08-23_0755`) read-only (`44/44` commits already in `main`), skipped redundant import, upgraded `tools/palace-sync.sh` and `tools/palace-sync.ps1` (UTF-8 BOM preserved) to v2.0 OKF v0.2 routing (`3.4%` uncategorised on 7-day commits), and reconciled the 28 legacy proposals in `palace_registry.md` (`2be06181`).
-- Fixed `.github/scripts/action_update_dsom.py` blank-line accumulation and upgraded its output to OKF v0.2 with regression tests (`72/72` passing, `10c82bc7`).
-- Fixed existing heading ID preservation in `docs/javascripts/extra.js` and aligned jsdom layout/symbol tests in `docs/javascripts/__tests__/extra.test.js` (`19/19` Jest passing, `d574c30a`).
+- Merged `chore/markdownlint-cli-0.50.1` into `main` (`7f36a418`, `npm ci` at `markdownlint-cli@0.50.1`; `npm audit --package-lock-only` reports `27` advisories) and deleted the merged branch plus superseded `dependabot/npm_and_yarn/npm_and_yarn-2c771cde01` on `origin`.
+- Distilled all 4 Jules turndown lessons into `room_dsom_protocol/closet.md` and `room_tooling/closet.md`, replaced all 12 `file:///d:` links across 7 closets with verified relative paths, and upgraded all 9 closets to full OKF v0.2 (`e10a7ffe`).
+- Inspected the 2 Windows-only proposals (`2026-08-22_2315`, `2026-08-23_0755`) read-only (`44/44` commits already in `main`), skipped redundant import, upgraded `tools/palace-sync.sh` and `tools/palace-sync.ps1` (UTF-8 BOM preserved) to v2.0 OKF v0.2 routing (`3.4%` uncategorised on 7-day commits), and reconciled the 28 legacy proposals in `palace_registry.md` (`be09117d`).
+- Fixed `.github/scripts/action_update_dsom.py` blank-line accumulation and upgraded its output to OKF v0.2 with regression tests (`72/72` passing, `0b6c536b`).
+- Fixed existing heading ID preservation in `docs/javascripts/extra.js` and aligned jsdom layout/symbol tests in `docs/javascripts/__tests__/extra.test.js` (`19/19` Jest passing, `5e5b5c0f`).
 - Completed the 6-phase Upstream Harmonisation audit, authored the Markdownlint config/rule strategy proposal (proposal only), and updated `.agents/brain/task.md` under lead authorisation.
 
 ### 2026-12-24 — Upstream Remediation (PRs 1–4), Field Promotions & /learn
