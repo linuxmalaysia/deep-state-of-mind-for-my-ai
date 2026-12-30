@@ -2,8 +2,8 @@
 okf_version: 0.2
 type: ledger
 title: "🛸 Antigravity State Ledger (Single-Writer)"
-timestamp: "2026-12-24T12:48:00Z"
-description: "Single-Writer state ledger owned exclusively by Google Antigravity under Rule 32. Records the Jules-to-Antigravity handshake, current operational state, and open brain-maintenance items."
+timestamp: "2026-12-31T00:00:00Z"
+description: "Single-Writer state ledger owned exclusively by Google Antigravity under Rule 32. Records the Jules-to-Antigravity handshake, current operational state, audits, and brain-maintenance history."
 topics: ["antigravity", "state", "single-writer", "ledger", "dsom"]
 resource: "/.agents/brain/state-antigravity.md"
 sources:
@@ -22,8 +22,8 @@ sources:
 spec_version: "0.2"
 concept_id: state_antigravity
 status: stable
-stale_after: "2027-06-24"
-generated: {by: "Google Antigravity", timestamp: "2026-12-24T12:48:00Z"}
+stale_after: "2027-12-31"
+generated: {by: "Google Antigravity", timestamp: "2026-12-31T00:00:00Z"}
 verified: false
 ---
 # 🛸 Antigravity State Ledger (Single-Writer)
@@ -48,13 +48,13 @@ The ritual is defined in `jules_to_antigravity_migration.md`.
 
 ## Operational State Snapshot
 
-- **Branch / HEAD:** `main` at `57c81505` (synced with `origin/main`, all 4 remediation PR branches merged and deleted).
+- **Branch / HEAD:** `main` (2026-12-31 SOD sprint: merged `chore/markdownlint-cli-0.50.1`, distilled Jules lessons, upgraded `palace-sync` v2.0, fixed `action_update_dsom.py`, fixed Jest `extra.js` suite `19/19`).
 - **Rule sizes:** `AGENTS.md` `3,625 B` (`< 4 KB`) and `.agents/AGENTS.md` `12,934 B` (`< 16 KB`), strictly below Antigravity's `24,000`-byte truncation cap.
 - **Remotes on this node:** `origin` (GitHub) only. The `gitlab` and `all` multi-remote setup in Rule 7 is absent here.
 - **Node:** WSL2 Ubuntu 26.04.1 LTS (`6.6.87.2-microsoft-standard-WSL2`), user `haris`, repository at `/home/haris/kerja/deep-state-of-mind-for-my-ai`, `uv` 0.13.9, Node v22.22.1, npm 9.2.0.
-- **Last lead session anchor:** 2026-12-24 (Upstream Remediation PRs 1–4, Field Promotions & `/learn` Hardening). `task.md` has zero open items.
-- **Jules lifecycle:** Read-only since 2026-11-11. Full turndown falls on 2026-12-31 (7 days remaining as of 2026-12-24).
-- **Review branches on `origin`:** `chore/markdownlint-cli-0.50.1` (`d3f114c8`) awaits lead review alongside `dependabot/npm_and_yarn/npm_and_yarn-2c771cde01` (`b94bb50b`).
+- **Last lead session anchor:** 2026-12-31 (SOD Backlog Sprint `proceed all`; previous EOD anchor `2026-12-24`). `task.md` updated on `2026-12-31` under lead authorisation.
+- **Jules lifecycle:** Final shutdown day is 2026-12-31. All `409/409` sessions (`9.6 GB`, `405` patches) are archived locally and mirrored to `/mnt/d/WSL_Backups/jules-export`.
+- **Branch hygiene:** `chore/markdownlint-cli-0.50.1` merged into `main` (`npm ci` at `markdownlint-cli@0.50.1`; `npm audit --package-lock-only` reports `27` advisories: `4 low, 19 moderate, 4 high`); merged branch and superseded `dependabot/npm_and_yarn/npm_and_yarn-2c771cde01` scheduled for deletion on push.
 
 ## Jules Turndown Safety Audit (2026-12-14)
 
@@ -83,27 +83,69 @@ Reconstructed from all 409 exported sessions (`taskOrigin`: `358` user, `50` pro
 | `linuxmalaysia/For-Review-Omni-View-Business-Command-Centre` | Weekly Sat ~09:45 -0700 proactive digest (`18` user sessions) | Gmail (`jules-noreply`) | Antigravity automation or retire | Needs lead decision |
 | `linuxmalaysia/proposal-deployment-base-on-blockchain` | Weekly Tue ~09:13 -0700 proactive digest (`7` user sessions) | Gmail (`jules-noreply`) | Antigravity automation or retire | Needs lead decision |
 
-### Memory Distillation Proposals (Awaiting Lead Approval)
+### Memory Distillation Status (Completed 2026-12-31)
 
-`$rpc ListMemories` returned `HTTP 404`. Four durable correction themes extracted from human `userActivity.feedbackGiven` entries across the 59 DSOM sessions are proposed for Palace closets:
+`$rpc ListMemories` returned `HTTP 404`. All four durable correction themes extracted from human `userActivity.feedbackGiven` entries across the 59 DSOM sessions were distilled into the Palace closets on `2026-12-31` (`a00d4775`):
 
-- **Confidentiality boundary (`room_dsom_protocol`):** Never publish client names, agency acronyms, or internal multi-project checklists in public DSOM repositories (session `10380701794041866748`, `2026-10-19`).
-- **PR review triage discipline (`room_dsom_protocol`):** Always `git pull`, check each review comment against current code, fix only still-valid items, and skip resolved comments with a short reason (sessions `16673742360864513659` and `11524296172110678004`, `2026-08-05`..`06`).
-- **Relative doc links (`room_tooling`):** Replace absolute GitHub URLs in `mkdocs.yml` and docs with relative paths to keep Render and MkDocs builds warning-free (sessions `953684032961260099` and `2765033707433388428`, `2026-08-06`..`14`).
-- **Render Blueprint preference (`room_tooling`):** Manage Render static sites declaratively through `render.yaml` Blueprint config (session `953684032961260099`, `2026-08-06`).
+- **Confidentiality boundary (`room_dsom_protocol` — DISTILLED):** Never publish client names, agency acronyms, or internal multi-project checklists in public DSOM repositories (session `10380701794041866748`, `2026-10-19`).
+- **PR review triage discipline (`room_dsom_protocol` — DISTILLED):** Always `git pull`, check each review comment against current code, fix only still-valid items, and skip resolved comments with a short reason (sessions `16673742360864513659` and `11524296172110678004`, `2026-08-05`..`06`).
+- **Relative doc links (`room_tooling` — DISTILLED):** Replace absolute GitHub URLs in `mkdocs.yml` and docs with relative paths to keep Render and MkDocs builds warning-free (sessions `953684032961260099` and `2765033707433388428`, `2026-08-06`..`14`).
+- **Render Blueprint preference (`room_tooling` — DISTILLED):** Manage Render static sites declaratively through `render.yaml` Blueprint config (session `953684032961260099`, `2026-08-06`).
 - **Per-repo farewell archives:** Partial memories already live in merged November 2026 PRs (`ASIMP#92`, `all-my-notes-as-linux-sysadmin#41`, `CmsForNerd#172`).
 
-## Open Brain-Maintenance Items
+## Brain-Maintenance Status
 
-| Item | Owner | Note |
+| Item | Owner | Status (2026-12-31) |
 |:---|:---|:---|
-| 28 of 30 `palace_update_proposal_*.md` still read `PENDING AI REVIEW` | Antigravity (on request) | Only `2026-08-02_0048` is marked reviewed. `palace-sync` v1.0 has not produced a proposal since 2026-08-21; its fixed regex routes most commits to `room_uncategorised`. |
-| Closets link to `file:///d:/Users/...` paths | Antigravity (on request) | Registry fixed on 2026-12-13; closets still carry Windows-only links. |
-| `current_state.dsom` holds about 50 blank lines and OKF v0.1 frontmatter | CI (`dsom-pr-sync.yml`) | Generated file; fix the generator, not the output. |
-| `checkpoint_summary.txt` refreshed 2026-12-24 | Antigravity | Current EOD anchor saved. |
-| Peer ledgers absent | OpenHands / Lead | Create only if OpenHands rejoins this repository. |
+| 28 legacy `palace_update_proposal_*.md` (`PENDING AI REVIEW`) | Antigravity | **DONE (`2be06181`)** — Reconciled and archived in `palace_registry.md`; raw files preserved for audit & pinned tests. |
+| 2 Windows-only proposals (`2026-08-22_2315`, `2026-08-23_0755`) on `D:` | Antigravity | **DONE (`2be06181`)** — Inspected read-only; `44/44` commits already in `main`; import skipped, milestones distilled into closets and rationale logged in `palace_registry.md`. |
+| `palace-sync.sh` / `palace-sync.ps1` v1.0 misrouting | Antigravity | **DONE (`2be06181`)** — Upgraded to v2.0 with OKF v0.2 frontmatter, `room_council_governance`, `room_sovereign_fabric_v9_8`, and `3.4%` uncategorised on 7-day commits (`< 20%`). |
+| Closets carrying `file:///d:/Users/...` links and partial OKF | Antigravity | **DONE (`a00d4775`)** — Zero `file:///d:` hits; all relative links resolved; all 9 closets pass `apply_okf_frontmatter.py --check --require-okf-v02`. |
+| `current_state.dsom` blank-line bloat & OKF v0.1 | CI (`action_update_dsom.py`) | **GENERATOR FIXED (`10c82bc7`)** — Eliminated blank-line compounding, upgraded output to OKF v0.2 (`72/72` tests pass). Output file regenerates automatically on next PR merge. |
+| Jest `docs/javascripts/__tests__/extra.test.js` (`3` failures) | Antigravity | **DONE (`d574c30a`)** — Fixed existing heading ID overwrite in `extra.js` and aligned jsdom layout/symbol expectations (`19/19` pass). |
+| `checkpoint_summary.txt` refreshed 2026-12-24 | Antigravity | Active EOD anchor; refreshes at next EOD ritual. |
+| Peer ledgers (`*-openhand.md`) | OpenHands / Lead | Absent by design; create only if OpenHands rejoins this repository. |
+
+## 6-Phase Upstream Harmonisation Audit (2026-12-31)
+
+Audited against `docs/governance/DSOM-PROTOCOL-EVOLUTION-AND-UPSTREAM-HARMONISATION-SPECIFICATION.md` (Section 3):
+
+| Phase | Target Deliverable in Spec | Live Status | Evidence & Gap |
+|:---|:---|:---|:---|
+| **Phase 1: Core Rulebook & Gateways** | Dual `AGENTS.md` + Universal Gateway Matrix (`.cursorrules`, `CLAUDE.md`, `.github/copilot-instructions.md`) with Single-Writer invariant | **Mostly Done** | Dual `AGENTS.md` (`3,625 B`) and `.agents/AGENTS.md` (`12,934 B`) implement Rules 1–32 + DTS 0.1. All 3 foreign gateways point to `.agents/brain/task.md` & `walkthrough.md`, **gap:** none yet mention Rule 32 Single-Writer (`state-antigravity.md`, Read-All / Write-Mine). |
+| **Phase 2: Spatial Brain Refactoring** | `.agents/brain/` layout, `state-antigravity.md`, `state-openhand.md`, legacy `STATE.md` archived, OKF v0.2 ledgers | **Done (OpenHands deferred)** | `.agents/brain/` active; no monolithic `STATE.md` remains; `state-antigravity.md`, `task.md`, `walkthrough.md`, `palace_registry.md`, `active_context_manifest.md`, and all 9 closets conform to OKF v0.2. `*-openhand.md` intentionally absent until OpenHands joins (Rule 32). |
+| **Phase 3: FastMCP Tooling Ingestion** | `tools/mcp/gitlab_server.py`, `inferens_council.py`, `qmd_server.py`, `requirements.txt`, `README.md`, `.agents/mcp_config.json.example` | **Partial** | `tools/mcp/` currently holds consolidated `server.py` (`search_brain`, `qmd_search`, `run_council`, `search_code_snippets`) and `credential_guardian.py`, plus root `mcp.json`. **Gap:** the 3 standalone field servers, `tools/mcp/requirements.txt`, `tools/mcp/README.md`, and `.agents/mcp_config.json.example` do not exist here. Decision needed: adopt consolidated `server.py` + `uv` as canonical (update spec) or port the 3 split servers. |
+| **Phase 4: Onboarding Automation** | Upgrade `tools/dsom-onboard.sh` & `playbooks/dsom/onboard-dsom.yml` with OKF v0.2 templates, Multi-Tier Genesis, dual Antigravity registration, DrvFs zero-network clone | **Partial** | Both files exist (`2026-07-31` and `2026-07-12`), **gap:** neither injects OKF v0.2 templates, Multi-Tier Genesis, dual Antigravity UUID registration, DrvFs cloning, or Rule 28 Downstream Asymmetry. `onboard-dsom.yml` still omits `.agents/`, `AGENTS.md`, `START-HERE.md`, and `llms.txt`. |
+| **Phase 5: Publication-Grade PDF Compilation** | Ingest `tools/pdf/compile_doc.py` and `tools/pdf/white-theme.css` (Pandoc + WeasyPrint) | **Not Started in `tools/pdf/`** | `tools/pdf/` does not exist. Repo currently uses legacy `tools/build_sovereign_book.sh` (LuaLaTeX) and skill `.agents/skills/dsom-technical-book-compiler/SKILL.md` (Pandoc/Terminal & Cloud). Global skill `dsom-pdf-report-compiler` holds the WeasyPrint pattern outside this repo. |
+| **Phase 6: Sibling Fleet Re-sync** | Cascade DSOM v11.0 / v0.2 baseline to 18 sibling repositories | **External / Pending** | Executed per downstream repo outside this repository; partially governed via global `dsom-downstream-hardening` skill and `references/DSOM-Upstream-Audit-and-Remediation-Advisory-20261224.pdf`. |
+
+## Markdownlint Config & Rule Strategy Proposal (2026-12-31 — Proposal Only)
+
+Measured with `markdownlint-cli@0.50.1` against current `.markdownlint.json` (zero Markdown files mass-edited):
+
+- **Baseline counts:** `3,021` findings repo-wide (`--ignore node_modules`); `2,916` findings across authored repo docs (`--ignore node_modules --ignore docs-source --ignore openwiki`).
+- **Top authored rules:** `MD013` (`1,666` — 57%), `MD022` (`240`), `MD032` (`220`), `MD025` (`209`), `MD031` (`110`), `MD030` (`86`), `MD040` (`85`), `MD009` (`64`), `MD004` (`56`), `MD026` (`41`), `MD024` (`41`), `MD034` (`35`), `MD012` (`21`), `MD051` (`14`).
+
+| Step | Proposed Action | Findings Eliminated | Rationale |
+|:---|:---|:---|:---|
+| 1. Fix `.markdownlint.json` `MD025` | Change `"MD025": { "front_matter_title": "^title:" }` to `"MD025": { "front_matter_title": "" }` | `-209` (`-222` full) | Current regex falsely treats YAML `title:` as a duplicate H1 on every OKF doc that also has `# Heading`. |
+| 2. Disable `MD013` in `.markdownlint.json` | Change `"MD013"` object (`line_length: 120`) to `"MD013": false` | `-1,666` (`-1,725` full) | Long prose lines with URLs, relative links, and DTS tables trigger noisy wraps and break semantic diff readability. |
+| 3. Add `.markdownlintignore` | Exclude `node_modules/`, `docs-source/`, `openwiki/`, `.agents/brain/palace_update_proposal_*.md`, `.agents/brain/walkthrough.md`, `CHANGELOG.md`, `HISTORY.md` | `~-250` generated/archival | Keeps linting focused on maintained docs and avoids touching pinned historical fixtures. |
+| 4. Fix real `MD051` broken anchors | Inspect and repair the `14` `MD051` invalid fragment links in a dedicated PR | `-14` | `MD051` flags real broken in-page anchors; high signal-to-noise value. |
+| 5. Gate PR diffs only for remaining rules | Run `markdownlint` in CI on PR-changed `.md` files only (`MD022`, `MD032`, `MD031`, `MD040`, `MD009`, `MD004`, `MD034`, `MD012`) | Zero mass churn | Prevents new spacing/fence/bare-URL regressions without creating a noisy 100-file historical reformatting PR. |
+
+Awaiting lead approval before editing `.markdownlint.json`, adding `.markdownlintignore`, or touching any Markdown files for lint cleanup.
 
 ## Session Log
+
+### 2026-12-31 — SOD Backlog Sprint (`proceed all`)
+
+- Merged `chore/markdownlint-cli-0.50.1` into `main` (`npm ci` at `markdownlint-cli@0.50.1`; `npm audit --package-lock-only` reports `27` advisories) and prepared branch cleanup for merged branch plus superseded `dependabot/npm_and_yarn/npm_and_yarn-2c771cde01`.
+- Distilled all 4 Jules turndown lessons into `room_dsom_protocol/closet.md` and `room_tooling/closet.md`, replaced all 12 `file:///d:` links across 7 closets with verified relative paths, and upgraded all 9 closets to full OKF v0.2 (`a00d4775`).
+- Inspected the 2 Windows-only proposals (`2026-08-22_2315`, `2026-08-23_0755`) read-only (`44/44` commits already in `main`), skipped redundant import, upgraded `tools/palace-sync.sh` and `tools/palace-sync.ps1` (UTF-8 BOM preserved) to v2.0 OKF v0.2 routing (`3.4%` uncategorised on 7-day commits), and reconciled the 28 legacy proposals in `palace_registry.md` (`2be06181`).
+- Fixed `.github/scripts/action_update_dsom.py` blank-line accumulation and upgraded its output to OKF v0.2 with regression tests (`72/72` passing, `10c82bc7`).
+- Fixed existing heading ID preservation in `docs/javascripts/extra.js` and aligned jsdom layout/symbol tests in `docs/javascripts/__tests__/extra.test.js` (`19/19` Jest passing, `d574c30a`).
+- Completed the 6-phase Upstream Harmonisation audit, authored the Markdownlint config/rule strategy proposal (proposal only), and updated `.agents/brain/task.md` under lead authorisation.
 
 ### 2026-12-24 — Upstream Remediation (PRs 1–4), Field Promotions & /learn
 
@@ -134,5 +176,5 @@ Reconstructed from all 409 exported sessions (`taskOrigin`: `358` user, `50` pro
 
 
 ---
-*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-24*
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31*
 *Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*
