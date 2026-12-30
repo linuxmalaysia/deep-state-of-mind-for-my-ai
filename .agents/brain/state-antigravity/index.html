@@ -5267,13 +5267,13 @@
 </table>
 <h2 id="operational-state-snapshot">Operational State Snapshot</h2>
 <ul>
-<li><strong>Branch / HEAD:</strong> <code>main</code> (2026-12-31 SOD sprint: merged <code>chore/markdownlint-cli-0.50.1</code>, distilled Jules lessons, upgraded <code>palace-sync</code> v2.0, fixed <code>action_update_dsom.py</code>, fixed Jest <code>extra.js</code> suite <code>19/19</code>).</li>
-<li><strong>Rule sizes:</strong> <code>AGENTS.md</code> <code>3,625 B</code> (<code>&lt; 4 KB</code>) and <code>.agents/AGENTS.md</code> <code>12,934 B</code> (<code>&lt; 16 KB</code>), strictly below Antigravity's <code>24,000</code>-byte truncation cap.</li>
+<li><strong>Branch / HEAD:</strong> <code>main</code> (2026-12-31 EOD hibernation complete: backlog sprint, Markdownlint OKF alignment, Harmonisation Phases 1–5, Codemode Rule 33 / Entry Point 26, and <code>/learn all</code> through <code>f555be8e</code>).</li>
+<li><strong>Rule sizes:</strong> <code>AGENTS.md</code> <code>3,625 B</code> (<code>&lt; 4 KB</code>) and <code>.agents/AGENTS.md</code> <code>13,329 B</code> (<code>&lt; 16 KB</code>), strictly below Antigravity's <code>24,000</code>-byte truncation cap (<code>33</code> constitutional rules, <code>26</code> entry points).</li>
 <li><strong>Remotes on this node:</strong> <code>origin</code> (GitHub) only. The <code>gitlab</code> and <code>all</code> multi-remote setup in Rule 7 is absent here.</li>
 <li><strong>Node:</strong> WSL2 Ubuntu 26.04.1 LTS (<code>6.6.87.2-microsoft-standard-WSL2</code>), user <code>haris</code>, repository at <code>/home/haris/kerja/deep-state-of-mind-for-my-ai</code>, <code>uv</code> 0.13.9, Node v22.22.1, npm 9.2.0.</li>
-<li><strong>Last lead session anchor:</strong> 2026-12-31 (SOD Backlog Sprint <code>proceed all</code>; previous EOD anchor <code>2026-12-24</code>). <code>task.md</code> updated on <code>2026-12-31</code> under lead authorisation.</li>
-<li><strong>Jules lifecycle:</strong> Final shutdown day is 2026-12-31. All <code>409/409</code> sessions (<code>9.6 GB</code>, <code>405</code> patches) are archived locally and mirrored to <code>/mnt/d/WSL_Backups/jules-export</code>.</li>
-<li><strong>Branch hygiene:</strong> <code>chore/markdownlint-cli-0.50.1</code> merged into <code>main</code> (<code>npm ci</code> at <code>markdownlint-cli@0.50.1</code>; <code>npm audit --package-lock-only</code> reports <code>27</code> advisories: <code>4 low, 19 moderate, 4 high</code>); merged branch and superseded <code>dependabot/npm_and_yarn/npm_and_yarn-2c771cde01</code> scheduled for deletion on push.</li>
+<li><strong>Last lead session anchor:</strong> 2026-12-31 (EOD Hibernation across all project conversations: <code>ddb4effc</code> inheriting <code>1273acae</code>; zero other active project threads).</li>
+<li><strong>Jules lifecycle:</strong> Final shutdown day is 2026-12-31. All <code>409/409</code> sessions (<code>9.6 GB</code>, <code>405</code> patches) are archived locally and mirrored to <code>/mnt/d/WSL_Backups/jules-export</code>, and all 4 durable DSOM lessons are distilled into Palace closets.</li>
+<li><strong>Branch hygiene:</strong> <code>chore/markdownlint-cli-0.50.1</code> merged (<code>7f36a418</code>) and deleted alongside superseded <code>dependabot/npm_and_yarn/npm_and_yarn-2c771cde01</code>. GitHub Dependabot reports <code>5</code> moderate/low advisories on <code>main</code>.</li>
 </ul>
 <h2 id="jules-turndown-safety-audit-2026-12-14">Jules Turndown Safety Audit (2026-12-14)</h2>
 <h3 id="export-and-backup-status">Export and Backup Status</h3>
@@ -5413,9 +5413,9 @@
 <td style="text-align: left;"><strong>DONE (<code>5e5b5c0f</code>)</strong> — Fixed existing heading ID overwrite in <code>extra.js</code> and aligned jsdom layout/symbol expectations (<code>19/19</code> pass).</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>checkpoint_summary.txt</code> refreshed 2026-12-24</td>
+<td style="text-align: left;"><code>checkpoint_summary.txt</code> refreshed 2026-12-31</td>
 <td style="text-align: left;">Antigravity</td>
-<td style="text-align: left;">Active EOD anchor; refreshes at next EOD ritual.</td>
+<td style="text-align: left;"><strong>DONE (EOD)</strong> — Current <code>2026-12-31</code> Mental Anchor saved alongside <code>walkthrough.md</code> anchor and <code>hibernation-notes-2026-12-31.txt</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Peer ledgers (<code>*-openhand.md</code>)</td>
@@ -5493,7 +5493,9 @@
 <li>Fixed <code>.github/scripts/action_update_dsom.py</code> blank-line accumulation and upgraded its output to OKF v0.2 with regression tests (<code>72/72</code> passing, <code>0b6c536b</code>).</li>
 <li>Fixed existing heading ID preservation in <code>docs/javascripts/extra.js</code> and aligned jsdom layout/symbol tests in <code>docs/javascripts/__tests__/extra.test.js</code> (<code>19/19</code> Jest passing, <code>5e5b5c0f</code>).</li>
 <li>Completed the 6-phase Upstream Harmonisation audit, executed approved markdownlint config cleanup + <code>.markdownlintignore</code> + <code>14</code> <code>MD051</code> anchor fixes (<code>c08f856c</code>, findings <code>-66%</code> from <code>3,021</code> to <code>1,027</code>), completed Harmonisation Phase 1 foreign gateways &amp; <code>CLAUDE.md</code> repair (<code>e6ea62de</code>), Phase 3 consolidated FastMCP config/reference (<code>ead61b0a</code>), Phase 4 lean v0.2 zero-network onboarding (<code>f08d7fb9</code>), documented Phase 5 zero-C-dependency deferral in the Harmonisation spec (<code>5b2aaa3f</code>), and updated <code>.agents/brain/task.md</code>.</li>
-<li>Adopted Armin Ronacher's <em>What is Codemode</em> (<code>https://lucumr.pocoo.org/2026/10/6/codemode/</code>): authored <code>docs/governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md</code>, codified Rule 33 in <code>AGENTS.md</code> / <code>.agents/AGENTS.md</code> and Entry Point 26 across omni-docs (<code>START-HERE.md</code>, <code>SUMMARY.md</code>, <code>mkdocs.yml</code>, <code>llms.txt</code>, <code>README.md</code>, <code>CHANGELOG.md</code>, <code>HISTORY.md</code>), and implemented <code>discover_tools</code> plus <code>query_palace_structured</code> in <code>tools/mcp/server.py</code> (<code>007b1dc0</code>, <code>19/19</code> MCP tests passing).</li>
+<li>Adopted Armin Ronacher's <em>What is Codemode</em> (<code>https://lucumr.pocoo.org/2026/10/6/codemode/</code>): authored <code>docs/governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md</code>, codified Rule 33 in <code>AGENTS.md</code> / <code>.agents/AGENTS.md</code> and Entry Point 26 across omni-docs (<code>START-HERE.md</code>, <code>SUMMARY.md</code>, <code>mkdocs.yml</code>, <code>llms.txt</code>, <code>README.md</code>, <code>CHANGELOG.md</code>, <code>HISTORY.md</code>), and implemented <code>discover_tools</code> plus <code>query_palace_structured</code> in <code>tools/mcp/server.py</code> (<code>007b1dc0</code>, <code>842addd4</code>, <code>19/19</code> MCP tests passing).</li>
+<li>Completed <code>/learn all</code> (<code>f555be8e</code>): updated <code>.agents/skills/dsom-policy-adopter/SKILL.md</code>, <code>.agents/rules/pr-verification-and-omni-sync-gate.md</code>, and global on-demand skills <code>sovereign-mcp-and-agent-guardrails</code> and <code>dsom-downstream-hardening</code>.</li>
+<li>Completed EOD Hibernation ritual for all project conversations (<code>walkthrough.md</code> <code>2026-12-31</code> anchor, <code>checkpoint_summary.txt</code>, <code>hibernation-notes-2026-12-31.txt</code>, <code>.palace-sync-marker</code> synced).</li>
 </ul>
 <h3 id="2026-12-24-upstream-remediation-prs-14-field-promotions-learn">2026-12-24 — Upstream Remediation (PRs 1–4), Field Promotions &amp; /learn</h3>
 <ul>
