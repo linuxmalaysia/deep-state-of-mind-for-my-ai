@@ -273,11 +273,18 @@ class NormaliseMetadataTests(unittest.TestCase):
 
     def test_defaults_are_applied_when_frontmatter_is_empty(self):
         updated = self.mod.normalise_metadata({}, "state.dsom", "state.dsom")
-        self.assertEqual(updated["okf_version"], 0.1)
+        self.assertEqual(updated["okf_version"], 0.2)
+        self.assertEqual(updated["spec_version"], "0.2")
         self.assertEqual(updated["type"], "dsom_state")
         self.assertEqual(updated["title"], "DSOM Current State")
         self.assertEqual(updated["topics"], ["state", "memory", "compaction"])
+        self.assertEqual(updated["concept_id"], "dsom_current_state")
+        self.assertEqual(updated["status"], "stable")
+        self.assertIs(updated["verified"], True)
+        self.assertIsInstance(updated["sources"], list)
+        self.assertIsInstance(updated["generated"], dict)
         self.assertRegex(updated["timestamp"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+        self.assertRegex(updated["stale_after"], r"^\d{4}-\d{2}-\d{2}$")
 
     def test_existing_title_type_and_topics_are_preserved(self):
         existing = {
@@ -308,11 +315,14 @@ class NormaliseMetadataTests(unittest.TestCase):
         self.assertEqual(updated["custom_field"], 42)
 
     def test_core_fields_come_before_extra_fields_in_key_order(self):
-        existing = {"description": "Some description"}
+        existing = {"description": "Some description", "custom_field": 42}
         updated = self.mod.normalise_metadata(existing, "state.dsom", "state.dsom")
         keys = list(updated.keys())
-        self.assertEqual(keys[:5], ["okf_version", "type", "title", "timestamp", "topics"])
-        self.assertIn("description", keys[5:])
+        self.assertEqual(
+            keys[:6],
+            ["okf_version", "type", "title", "timestamp", "description", "topics"],
+        )
+        self.assertIn("custom_field", keys[6:])
 
 
 @unittest.skipUnless(HAS_DEPS, "PyYAML and requests are required to import action_update_dsom.py")
@@ -348,16 +358,18 @@ class SerialiseFrontmatterTests(unittest.TestCase):
 
     def test_extra_keys_appended_after_core_keys(self):
         updated = {
-            "okf_version": 0.1,
+            "okf_version": 0.2,
             "type": "dsom_state",
             "title": "DSOM Current State",
             "timestamp": "2026-08-11T13:48:53Z",
-            "topics": ["state"],
             "description": "A description with: a colon",
+            "topics": ["state"],
+            "custom_extra": "value",
         }
         block = self.mod.serialise_frontmatter(updated, "current_state.dsom")
         self.assertIn('description: "A description with: a colon"', block)
-        self.assertLess(block.index("topics:"), block.index("description:"))
+        self.assertLess(block.index("description:"), block.index("topics:"))
+        self.assertLess(block.index("topics:"), block.index("custom_extra:"))
 
     def test_title_needing_quotes_is_double_quoted_and_plain_title_is_not(self):
         plain = self.mod.serialise_frontmatter(
@@ -544,6 +556,28 @@ class LocalCompactionTests(unittest.TestCase):
         result = self.mod.local_compaction(diff, rest)
         self.assertIn("## Active State\n- Some state.", result)
         self.assertIn("- Old entry.", result)
+
+    def test_repeated_compaction_produces_zero_consecutive_blank_lines(self):
+        bloated = (
+            "# DSOM Current State\n\n"
+            "## Active State\n- Active item.\n\n"
+            "## Condensed History"
+            + ("\n" * 40)
+            + "- [Auto-Sync] Modified files: old.py (+1, -0).\n"
+            + ("\n" * 15)
+            + "- Manual historical milestone.\n\n\n\n"
+            "## Archival Pointers\n- See walkthrough.md\n"
+        )
+        body = bloated
+        for i in range(8):
+            diff = f"diff --git a/f{i}.py b/f{i}.py\n+++ b/f{i}.py\n+line {i}\n"
+            body = self.mod.local_compaction(diff, body)
+            self.assertNotIn("\n\n\n", body)
+
+        auto_lines = [l for l in body.splitlines() if l.strip().startswith("- [Auto-Sync]")]
+        self.assertEqual(len(auto_lines), 5)
+        self.assertIn("- Manual historical milestone.", body)
+        self.assertIn("## Archival Pointers\n- See walkthrough.md", body)
 
 
 @unittest.skipUnless(HAS_DEPS, "PyYAML and requests are required to import action_update_dsom.py")
@@ -915,11 +949,23 @@ class MainIntegrationTests(unittest.TestCase):
         parts = result.split("---")
         self.assertEqual(len(parts), 3)
         parsed = yaml.safe_load(parts[1])
-        self.assertEqual(parsed["okf_version"], 0.1)
+        self.assertEqual(parsed["okf_version"], 0.2)
+        self.assertEqual(parsed["spec_version"], "0.2")
         self.assertEqual(parsed["type"], "dsom_state")
         self.assertEqual(parsed["title"], "Original Title")
         self.assertEqual(parsed["topics"], ["state", "memory"])
         self.assertIsInstance(parsed["timestamp"], str)
+        self.assertIs(parsed["verified"], True)
+        self.assertLess(parts[1].index("description:"), parts[1].index("topics:"))
+        self.assertNotIn("\n\n\n", result)
+
+        # Confirm OKF v0.2 metadata validator accepts the output cleanly.
+        okf_spec = importlib.util.spec_from_file_location(
+            "apply_okf_frontmatter", REPO_ROOT / "tools" / "apply_okf_frontmatter.py"
+        )
+        okf_mod = importlib.util.module_from_spec(okf_spec)
+        okf_spec.loader.exec_module(okf_mod)
+        okf_mod.validate_okf_v02_metadata(parsed, "current_state.dsom")
 
 
 if __name__ == "__main__":

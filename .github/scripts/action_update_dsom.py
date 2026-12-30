@@ -3,13 +3,14 @@
 # Protocol    : Deep State of Mind (DSOM) For My AI
 # Workflow    : Semantic Compaction (DSOM State Sync)
 # Author      : Harisfazillah Jamel (LinuxMalaysia)
-# Timestamp   : 2026-08-11
+# Timestamp   : 2026-12-31
 # License     : GNU General Public License v3.0
 # Standard    : UK English | DBP-standard Bahasa Melayu Malaysia (Piawai)
 # Description : Uses Gemini (Antigravity/Jules) to read a PR diff, perform
-#               Semantic Compaction, and update the current_state.dsom file.
-#               If no APIs are available, falls back to a robust Python-based
-#               local Semantic Compaction engine.
+#               Semantic Compaction, and update the current_state.dsom file
+#               with OKF v0.2 metadata and clean whitespace.
+#               If no APIs are available, falls back to a local Python
+#               Semantic Compaction engine.
 # ==============================================================================
 
 import os
@@ -55,6 +56,13 @@ def needs_double_quotes(s):
     return False
 
 def serialise_val(val, key):
+    if isinstance(val, bool):
+        return "true" if val else "false"
+
+    if isinstance(val, dict):
+        pairs = [f"{k}: {serialise_val(v, k)}" for k, v in val.items()]
+        return "{" + ", ".join(pairs) + "}"
+
     if isinstance(val, list):
         formatted_elements = []
         for item in val:
@@ -117,22 +125,71 @@ def parse_frontmatter(content, rel_path):
 
     return existing_frontmatter, rest_of_content
 
+DEFAULT_SOURCES = [
+    {
+        "author": "Harisfazillah Jamel (LinuxMalaysia)",
+        "id": "dsom-core-spec",
+        "resource": "/docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md",
+        "title": "Deep State of Mind (DSOM) Governance Architecture",
+        "type": "architecture_spec",
+        "url": "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md",
+    }
+]
+
+
 def normalise_metadata(existing_frontmatter, rel_path, filename):
-    okf_version = existing_frontmatter.get('okf_version', 0.1)
+    now_utc = datetime.datetime.now(timezone.utc)
+    timestamp = now_utc.strftime('%Y-%m-%dT%H:%M:%SZ')
+    stale_after = (now_utc + datetime.timedelta(days=365)).strftime('%Y-%m-%d')
+
     okf_type = existing_frontmatter.get('type', 'dsom_state')
     title = existing_frontmatter.get('title', "DSOM Current State")
-    timestamp = datetime.datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    description = existing_frontmatter.get(
+        'description',
+        "Condensed, high-level operational state for DSOM semantic compaction.",
+    )
     topics = existing_frontmatter.get('topics', ['state', 'memory', 'compaction'])
+    resource = existing_frontmatter.get('resource', '/.agents/brain/current_state.dsom')
+
+    existing_sources = existing_frontmatter.get('sources')
+    if (
+        isinstance(existing_sources, list)
+        and existing_sources
+        and all(isinstance(item, dict) for item in existing_sources)
+    ):
+        sources = existing_sources
+    else:
+        sources = DEFAULT_SOURCES
+
+    status = existing_frontmatter.get('status', 'stable')
+    concept_id = existing_frontmatter.get('concept_id', 'dsom_current_state')
+
+    existing_verified = existing_frontmatter.get('verified', True)
+    if isinstance(existing_verified, bool):
+        verified = existing_verified
+    elif isinstance(existing_verified, str):
+        verified = existing_verified.strip().lower() == 'true'
+    else:
+        verified = bool(existing_verified)
 
     updated_frontmatter = {
-        'okf_version': okf_version,
+        'okf_version': 0.2,
         'type': okf_type,
         'title': title,
         'timestamp': timestamp,
-        'topics': topics
+        'description': description,
+        'topics': topics,
+        'resource': resource,
+        'sources': sources,
+        'status': status,
+        'generated': {'by': 'action_update_dsom.py', 'timestamp': timestamp},
+        'stale_after': stale_after,
+        'spec_version': '0.2',
+        'concept_id': concept_id,
+        'verified': verified,
     }
 
-    # Preserve other fields
+    # Preserve other custom fields
     for k, v in existing_frontmatter.items():
         if k not in updated_frontmatter:
             updated_frontmatter[k] = v
@@ -140,7 +197,22 @@ def normalise_metadata(existing_frontmatter, rel_path, filename):
     return updated_frontmatter
 
 def serialise_frontmatter(updated_frontmatter, filename):
-    ordered_keys = ['okf_version', 'type', 'title', 'timestamp', 'topics']
+    ordered_keys = [
+        'okf_version',
+        'type',
+        'title',
+        'timestamp',
+        'description',
+        'topics',
+        'resource',
+        'sources',
+        'status',
+        'generated',
+        'stale_after',
+        'spec_version',
+        'concept_id',
+        'verified',
+    ]
     yaml_lines = []
     for k in ordered_keys:
         if k in updated_frontmatter:
@@ -224,67 +296,48 @@ def local_compaction(diff_content, rest_of_content):
             summary_parts.append(f"{f} (+{stats['added']}, -{stats['deleted']})")
         summary_text = f"Modified files: {', '.join(summary_parts)}."
 
-    # Insert into ## Condensed History or ## Active State
+    # Insert into ## Condensed History with clean whitespace (zero consecutive blank lines)
     target_heading = "## Condensed History"
+    new_bullet = f"- [Auto-Sync] {summary_text}"
     if target_heading in rest_of_content:
-        parts = rest_of_content.split(target_heading, 1)
-        lines = parts[1].splitlines()
+        prefix, after_heading = rest_of_content.split(target_heading, 1)
+        lines = after_heading.splitlines()
 
-        insert_idx = 0
-        found_bullet = False
-        for idx, l in enumerate(lines):
-            stripped = l.strip()
-            if stripped.startswith("##"):
-                insert_idx = idx
-                break
-            if stripped.startswith("-"):
-                insert_idx = idx
-                found_bullet = True
-                break
-            if stripped == "":
-                if not found_bullet:
-                    insert_idx = idx + 1
-
-        new_bullet = f"- [Auto-Sync] {summary_text}"
-        lines.insert(insert_idx, new_bullet)
-
-        # Determine the index of the next heading in the updated list
         next_heading_idx = len(lines)
-        for idx in range(insert_idx + 1, len(lines)):
-            if lines[idx].strip().startswith("##"):
+        for idx, l in enumerate(lines):
+            if l.strip().startswith("##"):
                 next_heading_idx = idx
                 break
 
-        # Re-compact old entries under the same heading to prevent unbounded growth
-        # Keep maximum 5 auto-sync bullets under Condensed History
-        bullets = []
-        non_bullets = []
-        for idx, l in enumerate(lines[:next_heading_idx]):
-            if l.strip().startswith("- [Auto-Sync]"):
-                bullets.append(l)
+        section_raw = lines[:next_heading_idx]
+        tail_lines = lines[next_heading_idx:]
+
+        auto_bullets = [new_bullet]
+        other_lines = []
+        for l in section_raw:
+            stripped = l.strip()
+            if not stripped:
+                continue
+            if stripped.startswith("- [Auto-Sync]"):
+                auto_bullets.append(l)
             else:
-                non_bullets.append(l)
+                other_lines.append(l)
 
-        if len(bullets) > 5:
-            bullets = bullets[:5]
+        auto_bullets = auto_bullets[:5]
+        section_lines = auto_bullets + other_lines
 
-        new_section_lines = []
-        bullet_idx = 0
-        for l in non_bullets:
-            new_section_lines.append(l)
-            if l.strip().startswith("##") or l == "":
-                while bullet_idx < len(bullets):
-                    new_section_lines.append(bullets[bullet_idx])
-                    bullet_idx += 1
-
-        while bullet_idx < len(bullets):
-            new_section_lines.append(bullets[bullet_idx])
-            bullet_idx += 1
-
-        rest_of_content = parts[0] + target_heading + "\n" + "\n".join(new_section_lines + lines[next_heading_idx:])
+        prefix_clean = prefix.rstrip()
+        head_block = f"{prefix_clean}\n\n{target_heading}" if prefix_clean else target_heading
+        section_body = "\n".join(section_lines)
+        if tail_lines:
+            tail_block = "\n".join(tail_lines).lstrip("\n")
+            rest_of_content = f"{head_block}\n{section_body}\n\n{tail_block}\n"
+        else:
+            rest_of_content = f"{head_block}\n{section_body}\n"
     else:
-        rest_of_content = rest_of_content.rstrip() + f"\n\n{target_heading}\n- [Auto-Sync] {summary_text}\n"
+        rest_of_content = rest_of_content.rstrip() + f"\n\n{target_heading}\n{new_bullet}\n"
 
+    rest_of_content = re.sub(r'\n{3,}', '\n\n', rest_of_content)
     return rest_of_content
 
 def main():
@@ -384,9 +437,9 @@ def main():
     # Normalise metadata and update timestamp
     updated_frontmatter = normalise_metadata(existing_frontmatter, os.path.basename(state_file), os.path.basename(state_file))
     
-    # Reassemble OKF v0.1 compliant content
+    # Reassemble OKF v0.2 compliant content
     new_frontmatter_block = serialise_frontmatter(updated_frontmatter, os.path.basename(state_file))
-    final_content = new_frontmatter_block + new_state_body.strip() + "\n"
+    final_content = new_frontmatter_block + re.sub(r'\n{3,}', '\n\n', new_state_body.strip()) + "\n"
 
     # Save atomically
     atomic_replace_file(state_file, final_content, os.path.basename(state_file))
