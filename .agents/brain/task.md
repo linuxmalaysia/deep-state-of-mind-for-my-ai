@@ -33,7 +33,8 @@ stale_after: "2027-12-31"
 - `[x]` Complete Harmonisation Phase 1 by adding Rule 32 Single-Writer pointers to `.cursorrules`, `CLAUDE.md` (fixing raw `+` diff corruption), and `.github/copilot-instructions.md` (`e6ea62de`).
 - `[x]` Complete Harmonisation Phase 3 by formalising consolidated `tools/mcp/server.py` + `credential_guardian.py` and adding `.agents/mcp_config.json.example` and `tools/mcp/README.md` (`ead61b0a`).
 - `[x]` Complete Harmonisation Phase 4 by upgrading `tools/dsom-onboard.sh` and `playbooks/dsom/onboard-dsom.yml` to lean 6-pillar DSOM v0.2 onboarding with Single-Writer brain seeding and zero-network `--local-source` DrvFs genesis (`f08d7fb9`).
-- `[x]` Document Phase 1–5 upstream alignment (including Phase 5 zero-native-C-dependency deferral) in `docs/governance/DSOM-PROTOCOL-EVOLUTION-AND-UPSTREAM-HARMONISATION-SPECIFICATION.md` and `.agents/brain/state-antigravity.md`.
+- `[x]` Document Phase 1–5 upstream alignment (including Phase 5 zero-native-C-dependency deferral) in `docs/governance/DSOM-PROTOCOL-EVOLUTION-AND-UPSTREAM-HARMONISATION-SPECIFICATION.md` and `.agents/brain/state-antigravity.md` (`5b2aaa3f`).
+- `[x]` Adopt Armin Ronacher's *What is Codemode* into `docs/governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md`, codify Rule 33 and Entry Point 26 across omni-docs and Triple-Ledger, and implement `discover_tools` + `query_palace_structured` in `tools/mcp/server.py` (`007b1dc0`).
 - `[x]` Run full DSOM verification gates (rule byte caps, docs links, OKF v0.2 checks, `validate-okf.sh`, Jest `19/19`, pytest suite) and push `main` to `origin`.
 
 ---

@@ -28,13 +28,13 @@ verified: true
 ---
 # AI Agent Registry & Sovereign Gateway
 
-> **Entry Point:** This root gateway stays under 4 KB so AI platforms never truncate injected rules. Read the full 32-rule constitution in [`.agents/AGENTS.md`](.agents/AGENTS.md) and spatial memory in [`.agents/brain/`](.agents/brain/).
+> **Entry Point:** This root gateway stays under 4 KB so AI platforms never truncate injected rules. Read the full 33-rule constitution in [`.agents/AGENTS.md`](.agents/AGENTS.md) and spatial memory in [`.agents/brain/`](.agents/brain/).
 
 ## Mechanical Boot Sequence
 
-1. **Genesis Read:** [`.agents/AGENTS.md`](.agents/AGENTS.md) (32 laws, Cognitive Twin persona, CLI auth, DTS 0.1 output standard).
+1. **Genesis Read:** [`.agents/AGENTS.md`](.agents/AGENTS.md) (33 laws, Cognitive Twin persona, CLI auth, DTS 0.1 output standard).
 2. **Memory Restoration:** `.agents/brain/` (`state-antigravity.md`, `task.md`, `walkthrough.md`, `palace_registry.md`, `active_context_manifest.md`). Exclude `jules_pr_history.md` from boot reads.
-3. **Master Onboarding Map:** [`START-HERE.md`](START-HERE.md) (25 entry points and Diátaxis compass).
+3. **Master Onboarding Map:** [`START-HERE.md`](START-HERE.md) (26 entry points and Diátaxis compass).
 
 ## Core Principles
 
@@ -56,5 +56,5 @@ verified: true
 - `openwiki/` — Optional just-in-time generated evidence index (do not hand-edit).
 
 ---
-*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-24*
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31*
 *Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*

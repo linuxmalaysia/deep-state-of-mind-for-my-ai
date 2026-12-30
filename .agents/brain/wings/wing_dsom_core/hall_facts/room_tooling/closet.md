@@ -102,6 +102,7 @@ The following high-fidelity guides are stored in `docs/tools/`:
 - [2026-08-02] GitHub Pages Alignment: Tool scripts updated (hibernation.sh and others). Cross-ref: palace_update_proposal_2026-08-02_0048.md (b5f42ae).
 - [2026-08-12] Added sitemap, openwiki emulator, and MCP server tools to the Tooling Registry.
 - [2026-12-31] Distilled Jules turndown lessons (relative doc links and Render Blueprint preference), summarised Aug–Dec 2026 tooling milestones, replaced Windows-only links with verified relative paths, and upgraded frontmatter to full OKF v0.2.
+- [2026-12-31] Added Codemode-ready structured JSON MCP tools (`discover_tools`, `query_palace_structured`) to `tools/mcp/server.py`, upgraded `tools/dsom-onboard.sh` and `playbooks/dsom/onboard-dsom.yml` to lean v0.2 zero-network onboarding, and aligned `.markdownlint.json` with OKF.
 
 ---
 *Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31*

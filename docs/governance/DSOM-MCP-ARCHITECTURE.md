@@ -83,11 +83,12 @@ To attach the DSOM-MCP server to Claude Desktop (or Cursor), the human operator 
 
 - **Zero-Network Surface:** The server runs exclusively on local `stdio`. No HTTP ports are opened.
 - **No External Exfiltration:** Unlike passing codebase context to third-party RAG providers, all semantic searching and reading happens strictly on the local machine.
+- **Codemode & Structured Output Standard (Rule 33):** Every DSOM MCP tool enforces fixed-schema JSON envelopes (`discover_tools`, `query_palace_structured`) invariant across batch sizes and forbids nested `eval`/`execute(code=...)` wrappers inside the MCP server. See [DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md](DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md).
 
 ---
-*Standard: DSOM For My AI Protocol v6.1 | Harisfazillah Jamel | LinuxMalaysia*
+*Standard: DSOM For My AI Protocol v11.0 | Harisfazillah Jamel | LinuxMalaysia*
 
 
 ---
-*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-08-14*
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31*
 *Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*

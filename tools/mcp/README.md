@@ -22,6 +22,7 @@ Upstream `deep-state-of-mind-for-my-ai` ships a consolidated, zero-Node.js Pure-
 
 - **Upstream baseline (`tools/mcp/server.py`):** Consolidates Sovereign Palace search, brain search, OpenWiki metadata search, Context7 code snippet lookup, local QMD search, deterministic Council deliberation, and guarded writes behind one stdio server declared in `mcp.json`.
 - **Credential barrier (`tools/mcp/credential_guardian.py`):** Runs a stdlib secret regex gate on `write_palace_document` even when external validator packages are absent.
+- **Codemode-ready structured JSON (Rule 33):** Exposes `discover_tools` and `query_palace_structured` with fixed JSON envelopes across all batch sizes and forbids embedded `eval`/`execute(code=...)` meta-tools. See [DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md](../../docs/governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md).
 - **Downstream optional extensions:** Environment-specific servers that hold client tokens or internal APIs (`gitlab_server.py`, `inferens_council.py`, standalone `qmd_server.py`) live in downstream operational repositories with `chmod 600 .env` secret isolation (Rule 24 and Rule 28).
 
 ## Exposed MCP Resources
@@ -39,6 +40,8 @@ Upstream `deep-state-of-mind-for-my-ai` ships a consolidated, zero-Node.js Pure-
 
 | Tool | Purpose |
 | :--- | :--- |
+| `discover_tools` | Progressive fixed-schema JSON tool catalogue for Codemode harnesses (Rule 33) |
+| `query_palace_structured` | Schema-consistent JSON search across `docs`, `brain`, and `openwiki` (`0..50` items) |
 | `search_palace` | Full-text search across `docs/` |
 | `search_brain` | Bounded memory search across `.agents/brain/` |
 | `search_openwiki` | Frontmatter metadata search across `openwiki/` |

@@ -30,7 +30,7 @@ stale_after: "2027-10-19"
 
 > **Entry Point 2:** Sovereign Constitution for Google Antigravity and peer AI agents. Kept under 16 KB so platform 24 KB rule caps never truncate the persona or DTS 0.1 standard. See [START-HERE.md](../START-HERE.md) for onboarding.
 
-## Core Rules (1–32)
+## Core Rules (1–33)
 
 1. **Zero-Global / Spatial Memory:** Memory lives in `.agents/brain/`. Synchronise context via `palace_registry.md`.
 2. **OKF & GitHub Compatibility:** Every `.md` file starts at line 1, column 1 with BOM-free `---` YAML frontmatter. Double-quote strings containing colons, brackets, emojis, or special characters.
@@ -64,6 +64,7 @@ stale_after: "2027-10-19"
 30. **Agent Plugins 1.0.0:** Package distributable plugins with closed `plugin.json`, `skills/`, `mcp.json`, and `org.dsom.protocol/` extensions (`docs/governance/DSOM-AGENT-PLUGINS-SPECIFICATION.md`).
 31. **Mintlify One-Way Sync:** Compile from `docs/` to `docs-source/` via `tools/build_mintlify_mdx.py` and sync only through `scripts/sync_docs.py` under Safety Guards A–E (`docs/governance/MINTLIFY-ONE-WAY-SYNC-PIPELINE.md`).
 32. **Single-Writer Memory & Upstream Harmonisation:** Read all `.agents/brain/` ledgers, write only to your assigned ledger (`state-antigravity.md` for Antigravity; `task.md`/`walkthrough.md` lead-owned; `*-openhand.md` OpenHands-owned; `jules_pr_history.md` archival). Follow the 6-phase harmonisation spec (`docs/governance/DSOM-PROTOCOL-EVOLUTION-AND-UPSTREAM-HARMONISATION-SPECIFICATION.md`).
+33. **Codemode & Structured MCP Boundary:** Separate trusted harness orchestration (Brain) from CLI/Ansible/FastMCP execution (Hands). Expose fixed-schema JSON (`discover_tools`, `query_palace_structured`) invariant across batch sizes, avoid large binary blobs in MCP, and never embed `eval`/`execute(code=...)` inside an MCP server (`docs/governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md`).
 
 ## Cognitive Engine Protocols
 
@@ -125,5 +126,5 @@ Override, per file: `<!-- dts:core -->` keeps the core and drops the sentence ca
 <!-- dts:end -->
 
 ---
-*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-24*
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31*
 *Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*

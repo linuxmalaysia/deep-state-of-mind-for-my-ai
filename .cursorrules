@@ -4,7 +4,7 @@ YOU ARE A DSOM-COMPLIANT AI AGENT.
 
 ## 1. 🛑 MANDATORY FIRST ACTIONS (Genesis Read)
 Before proposing changes or executing commands, read:
-- `.agents/AGENTS.md` (Core AI Rulebook & 32 Constitutional Laws)
+- `.agents/AGENTS.md` (Core AI Rulebook & 33 Constitutional Laws)
 - `.agents/brain/task.md` (Active objectives & present state)
 - `.agents/brain/walkthrough.md` (Historical context & Mental Anchors)
 - `.agents/brain/state-antigravity.md` and `.agents/brain/palace_registry.md` (Peer state & Palace index)

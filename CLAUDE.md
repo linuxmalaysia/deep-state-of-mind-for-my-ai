@@ -3,7 +3,7 @@ okf_version: 0.2
 type: documentation
 title: "Deep State of Mind (DSOM) Instructions for Claude Code & Claude Desktop"
 timestamp: "2026-12-31T00:00:00Z"
-description: "Universal DSOM gateway instructions for Claude Code and Claude Desktop covering the 32 laws, Single-Writer spatial memory, and DTS 0.1 output rules."
+description: "Universal DSOM gateway instructions for Claude Code and Claude Desktop covering the 33 laws, Single-Writer spatial memory, and DTS 0.1 output rules."
 topics: ["dsom", "documentation", "claude", "single-writer"]
 resource: "/CLAUDE.md"
 sources:
@@ -34,11 +34,11 @@ verified: true
 
 Upon initialisation, orient yourself by consulting these files:
 
-1. `.agents/AGENTS.md` — The 32 Constitutional Laws & Persona Matrix.
+1. `.agents/AGENTS.md` — The 33 Constitutional Laws & Persona Matrix.
 2. `.agents/brain/task.md` — Active session task list.
 3. `.agents/brain/walkthrough.md` — Session history & Mental Anchors.
 4. `.agents/brain/state-antigravity.md` and `.agents/brain/palace_registry.md` — Peer state & Palace index.
-5. `START-HERE.md` — Master onboarding map with 25 entry points.
+5. `START-HERE.md` — Master onboarding map with 26 entry points.
 
 ## 2. ⚖️ Core Execution Constraints
 

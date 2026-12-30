@@ -65,6 +65,7 @@ This closet defines the **Metacognitive Governance Framework** that ensures memo
 - [2026-08-08] Integrated the Tri-Phasic Mind model and the four core subsystems (docs/governance/DSOM-TRI-PHASIC-COGNITIVE-ARCHITECTURE.md) to formally expand our metacognitive ways of DSOM.
 - [2026-08-12] Verified and aligned Rules 25, 26, and 27 knowledge bases within the Palace closets.
 - [2026-12-31] Distilled Jules turndown lessons (confidentiality boundary and PR review triage), summarised Aug–Dec 2026 protocol evolution, replaced Windows-only links with verified relative paths, and upgraded frontmatter to full OKF v0.2.
+- [2026-12-31] Adopted Rule 33 (Codemode & Structured MCP Boundary) and Entry Point 26 (`docs/governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md`) separating Brain harness orchestration from Hands CLI/Ansible/FastMCP execution.
 
 ---
 *Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31*

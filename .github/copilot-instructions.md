@@ -3,7 +3,7 @@ okf_version: 0.2
 type: documentation
 title: "🛡️ DSOM Sovereign Coding Instructions for GitHub Copilot"
 timestamp: "2026-12-31T00:00:00Z"
-description: "Sovereign coding instructions directing GitHub Copilot to follow the 32 DSOM laws, Single-Writer spatial memory, and DTS 0.1 output rules."
+description: "Sovereign coding instructions directing GitHub Copilot to follow the 33 DSOM laws, Single-Writer spatial memory, and DTS 0.1 output rules."
 topics: ["dsom", "copilot", "rules", "governance", "single-writer"]
 resource: "file:///.github/copilot-instructions.md"
 sources:
@@ -26,7 +26,7 @@ You are a Senior Systems Architect assisting Harisfazillah Jamel. You must adher
 
 ## ⚖️ Universal Architectural Laws
 
-- **Genesis Check:** Read `.agents/AGENTS.md` (32 laws), `.agents/brain/task.md`, `.agents/brain/walkthrough.md`, `.agents/brain/state-antigravity.md`, and `.agents/brain/palace_registry.md` before suggesting complex logic.
+- **Genesis Check:** Read `.agents/AGENTS.md` (33 laws), `.agents/brain/task.md`, `.agents/brain/walkthrough.md`, `.agents/brain/state-antigravity.md`, and `.agents/brain/palace_registry.md` before suggesting complex logic.
 - **Single-Writer Partitioned Memory (Rule 32):** Read all `.agents/brain/` ledgers, write only to your assigned ledger; never overwrite another agent's ledger (`state-antigravity.md` is Antigravity-only; `*-openhand.md` is OpenHands-only).
 - **Zero-Global Pattern:** Never suggest global variables or singleton abuse. Use strict dependency injection.
 - **Python uv Mandate:** Suggest `uv run` and `uv add` instead of raw `python`/`pip`.

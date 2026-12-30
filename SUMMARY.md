@@ -63,6 +63,7 @@ spec_version: "0.2"
 * [📖 Mintlify User Manual Architecture & One-Way Sync Guide](docs/governance/MINTLIFY-USER-MANUAL-SYNC-GUIDE.md)
 * [🏛️ Council of High Intelligence DSOM Adoption Proposal](docs/governance/COUNCIL-OF-HIGH-INTELLIGENCE-DSOM-ADOPTION-PROPOSAL.md)
 * [🔄 DSOM Protocol Evolution & Upstream Harmonisation Specification](docs/governance/DSOM-PROTOCOL-EVOLUTION-AND-UPSTREAM-HARMONISATION-SPECIFICATION.md)
+* [🧩 DSOM Codemode & Structured MCP Design Standard](docs/governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md)
 
 ## 🌅 2. Operational Rituals
 
