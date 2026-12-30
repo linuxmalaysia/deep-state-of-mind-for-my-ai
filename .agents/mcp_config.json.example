@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "dsom-knowledge-server": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--with",
+        "fastmcp",
+        "--with",
+        "pyyaml",
+        "--with",
+        "pydantic",
+        "python",
+        "tools/mcp/server.py"
+      ],
+      "env": {
+        "DSOM_PALACE_ROOT": "."
+      }
+    }
+  }
+}

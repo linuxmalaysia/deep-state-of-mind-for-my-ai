@@ -3,99 +3,164 @@
 # ==============================================================================
 # Protocol    : Deep State of Mind (DSOM) For My AI
 # Author      : Harisfazillah Jamel (LinuxMalaysia)
-# Timestamp   : 2026-07-12
+# Timestamp   : 2026-12-31
 # License     : GNU General Public License v3.0
 # Standard    : UK English | DBP-standard Bahasa Melayu Malaysia (Piawai)
 # ==============================================================================
-- name: Onboard DSOM Framework into Target Repository
+- name: Onboard DSOM v0.2 Framework into Target Repository
   hosts: localhost
   connection: local
   gather_facts: true
   vars:
     dsom_repo_url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai.git"
     dsom_branch: "main"
-    # Overridden by extra-vars in the bootstrap script:
-    timestamp: "{{ ansible_date_time.date | default('YYYY-MM-DD') }}"
+    dsom_mode: "lean"
+    local_source: ""
+    # Overridden by extra-vars in tools/dsom-onboard.sh:
+    timestamp: "{{ ansible_date_time.date | default('2026-12-31') }}"
+    iso_timestamp: "{{ ansible_date_time.iso8601 | default('2026-12-31T00:00:00Z') }}"
+    stale_after: "2027-12-31"
 
   tasks:
-    - name: Create temporary workspace
+    - name: Create temporary workspace when remote clone is needed
       ansible.builtin.tempfile:
         state: directory
         suffix: dsom-clone
       register: dsom_tmp_dir
+      when: local_source | length == 0
 
-    - name: Clone DSOM Main Repository
+    - name: Clone DSOM Main Repository (skipped when local_source is provided)
       ansible.builtin.git:
         repo: "{{ dsom_repo_url }}"
         dest: "{{ dsom_tmp_dir.path }}"
         version: "{{ dsom_branch }}"
         depth: 1
+      environment:
+        GIT_TERMINAL_PROMPT: "0"
+        GCM_INTERACTIVE: "never"
+      when: local_source | length == 0
 
-    - name: Copy Files with Conflict Resolution
+    - name: Resolve baseline source path
+      ansible.builtin.set_fact:
+        dsom_source_path: "{{ local_source if (local_source | length > 0) else dsom_tmp_dir.path }}"
+
+    - name: Copy DSOM v0.2 Files with Conflict Resolution
       ansible.builtin.shell: |
-        set -e
-        SOURCE="{{ dsom_tmp_dir.path }}"
-        
-        # PWD is the directory where ansible-playbook is executed, representing the target repo root.
+        set -euo pipefail
+        SOURCE="{{ dsom_source_path }}"
         TARGET="$(pwd)"
         TIMESTAMP="{{ timestamp }}"
-        
-        echo "Source: $SOURCE"
-        echo "Target: $TARGET"
-        echo "Timestamp used: $TIMESTAMP"
-        
-        # Folders to explicitly synchronize
-        for DIR in "tools" "playbooks/dsom" "docs"; do
-          if [ -d "$SOURCE/$DIR" ]; then
-            cd "$SOURCE"
-            find "$DIR" -type f | while read -r FILE; do
-              DEST_FILE="$TARGET/$FILE"
-              mkdir -p "$(dirname "$DEST_FILE")"
-              
-              if [ -f "$DEST_FILE" ]; then
-                # Conflict logic: Append timestamp to the incoming DSOM file name
-                EXT="${FILE##*.}"
-                BASE="${FILE%.*}"
-                
-                # Check if file has no extension
-                if [ "$EXT" = "$FILE" ]; then
-                  cp "$SOURCE/$FILE" "${DEST_FILE}-${TIMESTAMP}"
-                  echo "Conflict: Saved $FILE as ${DEST_FILE}-${TIMESTAMP}"
-                else
-                  cp "$SOURCE/$FILE" "$TARGET/${BASE}-${TIMESTAMP}.${EXT}"
-                  echo "Conflict: Saved $FILE as $TARGET/${BASE}-${TIMESTAMP}.${EXT}"
-                fi
-              else
-                # No conflict: copy verbatim
-                cp "$SOURCE/$FILE" "$DEST_FILE"
-                echo "Added: $FILE"
-              fi
-            done
-          fi
-        done
-        
-        # Core root files to sync
-        cd "$SOURCE"
-        for FILE in ".gitattributes" ".markdownlint.json" "README.md" "CHANGELOG.md" "HISTORY.md" "SUMMARY.md"; do
-          if [ -f "$FILE" ]; then
-            DEST_FILE="$TARGET/$FILE"
-            if [ -f "$DEST_FILE" ]; then
-              EXT="${FILE##*.}"
-              BASE="${FILE%.*}"
-              # Ensure dots at start like .gitattributes are handled cleanly
-              if [[ "$FILE" == .* ]]; then
-                BASE="$FILE"
-                cp "$SOURCE/$FILE" "$TARGET/${BASE}-${TIMESTAMP}"
-              elif [ "$EXT" = "$FILE" ]; then
-                cp "$SOURCE/$FILE" "${DEST_FILE}-${TIMESTAMP}"
-              else
-                cp "$SOURCE/$FILE" "$TARGET/${BASE}-${TIMESTAMP}.${EXT}"
-              fi
+        MODE="{{ dsom_mode }}"
+
+        copy_file() {
+          local FILE="$1"
+          [ -f "$SOURCE/$FILE" ] || return 0
+          local DEST_FILE="$TARGET/$FILE"
+          mkdir -p "$(dirname "$DEST_FILE")"
+          if [ -f "$DEST_FILE" ]; then
+            local BASE_NAME
+            BASE_NAME="$(basename "$FILE")"
+            local DIR_NAME
+            DIR_NAME="$(dirname "$FILE")"
+            if [[ "$BASE_NAME" == .* && "$BASE_NAME" != *.*.* ]]; then
+              cp "$SOURCE/$FILE" "${DEST_FILE}-${TIMESTAMP}"
+              echo "Conflict: Saved $FILE as ${FILE}-${TIMESTAMP}"
+            elif [[ "$BASE_NAME" == *.* ]]; then
+              local EXT="${BASE_NAME##*.}"
+              local STEM="${BASE_NAME%.*}"
+              local CONFLICT_PATH="${DIR_NAME}/${STEM}-${TIMESTAMP}.${EXT}"
+              CONFLICT_PATH="${CONFLICT_PATH#./}"
+              cp "$SOURCE/$FILE" "$TARGET/$CONFLICT_PATH"
+              echo "Conflict: Saved $FILE as $CONFLICT_PATH"
             else
-              cp "$SOURCE/$FILE" "$DEST_FILE"
+              cp "$SOURCE/$FILE" "${DEST_FILE}-${TIMESTAMP}"
+              echo "Conflict: Saved $FILE as ${FILE}-${TIMESTAMP}"
             fi
+          else
+            cp "$SOURCE/$FILE" "$DEST_FILE"
+            echo "Added: $FILE"
           fi
-        done
+        }
+
+        if [ "$MODE" = "full" ]; then
+          for DIR in "tools" "playbooks/dsom" "docs" ".agents"; do
+            if [ -d "$SOURCE/$DIR" ]; then
+              while IFS= read -r FILE; do
+                copy_file "$FILE"
+              done < <(cd "$SOURCE" && find "$DIR" -type f ! -path '*/__pycache__/*' | sort)
+            fi
+          done
+          for FILE in ".gitattributes" ".markdownlint.json" ".markdownlintignore" ".cursorrules" "CLAUDE.md" ".github/copilot-instructions.md" "README.md" "CHANGELOG.md" "HISTORY.md" "SUMMARY.md" "START-HERE.md" "AGENTS.md" "llms.txt"; do
+            copy_file "$FILE"
+          done
+        else
+          # Lean 6-Pillar Downstream Footprint (Rule 28) + Universal Gateway Matrix
+          for FILE in \
+            "AGENTS.md" \
+            "CLAUDE.md" \
+            ".cursorrules" \
+            ".github/copilot-instructions.md" \
+            ".gitattributes" \
+            ".markdownlint.json" \
+            ".markdownlintignore" \
+            ".agents/AGENTS.md" \
+            ".agents/mcp_config.json.example" \
+            "tools/apply_okf_frontmatter.py" \
+            "tools/verify_dsom_okf.py" \
+            "tools/validate-okf.sh" \
+            "tools/palace-sync.sh" \
+            "tools/palace-sync.ps1" \
+            "tools/reanimate.sh" \
+            "tools/hibernation.sh" \
+            "tools/audit-pre-flight.sh" \
+            "tools/privacy-guardian.sh" \
+            "tools/mcp/server.py" \
+            "tools/mcp/credential_guardian.py" \
+            "tools/mcp/README.md"; do
+            copy_file "$FILE"
+          done
+        fi
+      args:
+        executable: /bin/bash
+
+    - name: Seed Single-Writer OKF v0.2 Brain Scaffold (non-destructive)
+      ansible.builtin.shell: |
+        set -euo pipefail
+        BRAIN_DIR="$(pwd)/.agents/brain"
+        ISO_TS="{{ iso_timestamp }}"
+        DATE_TS="{{ timestamp }}"
+        STALE="{{ stale_after }}"
+        mkdir -p "$BRAIN_DIR"
+
+        if [ ! -f "$BRAIN_DIR/state-antigravity.md" ]; then
+          cat > "$BRAIN_DIR/state-antigravity.md" <<EOF
+        ---
+        okf_version: 0.2
+        type: ledger
+        title: "🛸 Antigravity State Ledger (Single-Writer)"
+        timestamp: "$ISO_TS"
+        description: "Single-Writer state ledger owned exclusively by Google Antigravity under Rule 32."
+        topics: ["antigravity", "state", "single-writer", "ledger", "dsom"]
+        resource: "/.agents/brain/state-antigravity.md"
+        sources: [{author: "Harisfazillah Jamel (LinuxMalaysia)", id: dsom-core-spec, resource: "/.agents/AGENTS.md", title: "The Core AI Rulebook (DSOM)", type: documentation, url: "https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/.agents/AGENTS.md"}]
+        status: stable
+        generated: {by: "playbooks/dsom/onboard-dsom.yml", timestamp: "$ISO_TS"}
+        stale_after: "$STALE"
+        spec_version: "0.2"
+        concept_id: state_antigravity
+        verified: false
+        ---
+        # 🛸 Antigravity State Ledger (Single-Writer)
+
+        - **Writer:** Google Antigravity only (Rule 32, Read-All / Write-Mine).
+        - **Onboarded:** $DATE_TS via \`playbooks/dsom/onboard-dsom.yml\`.
+
+        ---
+        *Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | $DATE_TS*
+        *Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*
+        EOF
+          sed -i 's/^        //' "$BRAIN_DIR/state-antigravity.md"
+        fi
       args:
         executable: /bin/bash
 
@@ -103,3 +168,4 @@
       ansible.builtin.file:
         path: "{{ dsom_tmp_dir.path }}"
         state: absent
+      when: local_source | length == 0 and dsom_tmp_dir.path is defined

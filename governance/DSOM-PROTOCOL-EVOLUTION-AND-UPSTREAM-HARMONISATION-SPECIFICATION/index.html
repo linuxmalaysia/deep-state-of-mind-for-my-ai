@@ -1695,6 +1695,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6-upstream-implementation-alignment-log-2026-12-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Upstream Implementation Alignment Log (2026-12-31)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5471,6 +5482,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6-upstream-implementation-alignment-log-2026-12-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Upstream Implementation Alignment Log (2026-12-31)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5730,12 +5752,54 @@
 <h3 id="immediate-action-plan">Immediate Action Plan:</h3>
 <ol>
 <li><strong>Approve Specification:</strong> Review this document as the master architectural directive.</li>
-<li><strong>Execute Upstream PR/Commit:</strong> Package Phase 1–6 improvements into a dedicated branch <code>feature/dsom-v11-field-harmonisation</code> inside <code>/home/haris/kerja/deep-state-of-mind-for-my-ai</code>.</li>
+<li><strong>Execute Upstream PR/Commit:</strong> Package Phase 1–6 improvements into <code>main</code> inside <code>/home/haris/kerja/deep-state-of-mind-for-my-ai</code>.</li>
 <li><strong>Run Validation Suite:</strong> Execute OKF validation and Ansible onboarding dry-runs.</li>
 <li><strong>Broadcast to Fleet:</strong> Synchronise the 18 sibling repositories using the upgraded <code>dsom-onboard.sh</code> script.</li>
 </ol>
+<h2 id="6-upstream-implementation-alignment-log-2026-12-31">6. Upstream Implementation Alignment Log (2026-12-31)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Phase</th>
+<th style="text-align: left;">Upstream Resolution</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Phase 1: Core Rulebook &amp; Gateways</strong></td>
+<td style="text-align: left;">Dual <code>AGENTS.md</code> + <code>.agents/AGENTS.md</code> (32 rules, DTS 0.1) and Universal Gateway Matrix (<code>.cursorrules</code>, <code>CLAUDE.md</code>, <code>.github/copilot-instructions.md</code>) updated with Rule 32 Single-Writer pointers (<code>e6ea62de</code>).</td>
+<td style="text-align: left;">Done</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 2: Spatial Brain Refactoring</strong></td>
+<td style="text-align: left;"><code>.agents/brain/</code> active with <code>state-antigravity.md</code>, OKF v0.2 ledgers, and 9 OKF v0.2 Palace closets. <code>*-openhand.md</code> intentionally absent until OpenHands joins.</td>
+<td style="text-align: left;">Done</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 3: FastMCP Tooling Ingestion</strong></td>
+<td style="text-align: left;">Consolidated Pure-Python <code>tools/mcp/server.py</code> + <code>tools/mcp/credential_guardian.py</code> + root <code>mcp.json</code> adopted as canonical upstream server via <code>uv run</code>, paired with <code>.agents/mcp_config.json.example</code> and <code>tools/mcp/README.md</code> (<code>ead61b0a</code>). Credential-bearing split servers (<code>gitlab_server.py</code>, <code>inferens_council.py</code>, standalone <code>qmd_server.py</code>) stay in downstream operational repos (Rule 24 and Rule 28).</td>
+<td style="text-align: left;">Done (Consolidated)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 4: Onboarding Automation</strong></td>
+<td style="text-align: left;"><code>tools/dsom-onboard.sh</code> and <code>playbooks/dsom/onboard-dsom.yml</code> upgraded to default lean 6-pillar DSOM v0.2 onboarding (Rule 28), Single-Writer OKF v0.2 brain seeding, and zero-network <code>--local-source</code> / <code>local_source</code> DrvFs genesis (<code>f08d7fb9</code>).</td>
+<td style="text-align: left;">Done</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 5: Document Compilation</strong></td>
+<td style="text-align: left;"><code>tools/pdf/compile_doc.py</code> (WeasyPrint) intentionally deferred from upstream to uphold Rule 27 (zero native C-library dependencies such as Cairo/Pango on Termux and minimal CI). Publication paths remain available via <code>.agents/skills/dsom-technical-book-compiler/SKILL.md</code> (Pandoc) and global WeasyPrint skill <code>dsom-pdf-report-compiler</code>.</td>
+<td style="text-align: left;">Deferred by Design</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 6: Sibling Fleet Re-sync</strong></td>
+<td style="text-align: left;">Executed externally per downstream repository using <code>tools/dsom-onboard.sh --local-source</code> and <code>dsom-downstream-hardening</code>.</td>
+<td style="text-align: left;">External / Ready</td>
+</tr>
+</tbody>
+</table>
 <hr />
-<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-10-19</em>
+<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31</em>
 <em>Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0</em></p>
 
 
