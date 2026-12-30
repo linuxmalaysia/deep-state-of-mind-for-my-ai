@@ -108,33 +108,27 @@ Reconstructed from all 409 exported sessions (`taskOrigin`: `358` user, `50` pro
 
 ## 6-Phase Upstream Harmonisation Audit (2026-12-31)
 
-Audited against `docs/governance/DSOM-PROTOCOL-EVOLUTION-AND-UPSTREAM-HARMONISATION-SPECIFICATION.md` (Section 3):
+Audited and resolved against `docs/governance/DSOM-PROTOCOL-EVOLUTION-AND-UPSTREAM-HARMONISATION-SPECIFICATION.md` (Sections 3 and 6):
 
-| Phase | Target Deliverable in Spec | Live Status | Evidence & Gap |
+| Phase | Target Deliverable in Spec | Live Status | Evidence & Decision |
 |:---|:---|:---|:---|
-| **Phase 1: Core Rulebook & Gateways** | Dual `AGENTS.md` + Universal Gateway Matrix (`.cursorrules`, `CLAUDE.md`, `.github/copilot-instructions.md`) with Single-Writer invariant | **Mostly Done** | Dual `AGENTS.md` (`3,625 B`) and `.agents/AGENTS.md` (`12,934 B`) implement Rules 1–32 + DTS 0.1. All 3 foreign gateways point to `.agents/brain/task.md` & `walkthrough.md`, **gap:** none yet mention Rule 32 Single-Writer (`state-antigravity.md`, Read-All / Write-Mine). |
+| **Phase 1: Core Rulebook & Gateways** | Dual `AGENTS.md` + Universal Gateway Matrix (`.cursorrules`, `CLAUDE.md`, `.github/copilot-instructions.md`) with Single-Writer invariant | **Done (`e6ea62de`)** | Dual `AGENTS.md` (`3,625 B`) and `.agents/AGENTS.md` (`12,934 B`) implement Rules 1–32 + DTS 0.1. Added Rule 32 Single-Writer pointers to `.cursorrules`, `CLAUDE.md`, and `.github/copilot-instructions.md`, repaired the raw `+` diff corruption in `CLAUDE.md`, and aligned all gateways to `32` laws / `25` entry points. |
 | **Phase 2: Spatial Brain Refactoring** | `.agents/brain/` layout, `state-antigravity.md`, `state-openhand.md`, legacy `STATE.md` archived, OKF v0.2 ledgers | **Done (OpenHands deferred)** | `.agents/brain/` active; no monolithic `STATE.md` remains; `state-antigravity.md`, `task.md`, `walkthrough.md`, `palace_registry.md`, `active_context_manifest.md`, and all 9 closets conform to OKF v0.2. `*-openhand.md` intentionally absent until OpenHands joins (Rule 32). |
-| **Phase 3: FastMCP Tooling Ingestion** | `tools/mcp/gitlab_server.py`, `inferens_council.py`, `qmd_server.py`, `requirements.txt`, `README.md`, `.agents/mcp_config.json.example` | **Partial** | `tools/mcp/` currently holds consolidated `server.py` (`search_brain`, `qmd_search`, `run_council`, `search_code_snippets`) and `credential_guardian.py`, plus root `mcp.json`. **Gap:** the 3 standalone field servers, `tools/mcp/requirements.txt`, `tools/mcp/README.md`, and `.agents/mcp_config.json.example` do not exist here. Decision needed: adopt consolidated `server.py` + `uv` as canonical (update spec) or port the 3 split servers. |
-| **Phase 4: Onboarding Automation** | Upgrade `tools/dsom-onboard.sh` & `playbooks/dsom/onboard-dsom.yml` with OKF v0.2 templates, Multi-Tier Genesis, dual Antigravity registration, DrvFs zero-network clone | **Partial** | Both files exist (`2026-07-31` and `2026-07-12`), **gap:** neither injects OKF v0.2 templates, Multi-Tier Genesis, dual Antigravity UUID registration, DrvFs cloning, or Rule 28 Downstream Asymmetry. `onboard-dsom.yml` still omits `.agents/`, `AGENTS.md`, `START-HERE.md`, and `llms.txt`. |
-| **Phase 5: Publication-Grade PDF Compilation** | Ingest `tools/pdf/compile_doc.py` and `tools/pdf/white-theme.css` (Pandoc + WeasyPrint) | **Not Started in `tools/pdf/`** | `tools/pdf/` does not exist. Repo currently uses legacy `tools/build_sovereign_book.sh` (LuaLaTeX) and skill `.agents/skills/dsom-technical-book-compiler/SKILL.md` (Pandoc/Terminal & Cloud). Global skill `dsom-pdf-report-compiler` holds the WeasyPrint pattern outside this repo. |
-| **Phase 6: Sibling Fleet Re-sync** | Cascade DSOM v11.0 / v0.2 baseline to 18 sibling repositories | **External / Pending** | Executed per downstream repo outside this repository; partially governed via global `dsom-downstream-hardening` skill and `references/DSOM-Upstream-Audit-and-Remediation-Advisory-20261224.pdf`. |
+| **Phase 3: FastMCP Tooling Ingestion** | Pure-Python FastMCP server, workspace config template, and reference docs | **Done — Consolidated (`ead61b0a`)** | Adopted consolidated `uv`-native `tools/mcp/server.py` + `tools/mcp/credential_guardian.py` + root `mcp.json` as upstream canonical. Added `.agents/mcp_config.json.example` and OKF v0.2 `tools/mcp/README.md`. Credential-bearing split servers (`gitlab_server.py`, `inferens_council.py`, standalone `qmd_server.py`) stay downstream (Rule 24 & Rule 28). |
+| **Phase 4: Onboarding Automation** | Upgrade `tools/dsom-onboard.sh` & `playbooks/dsom/onboard-dsom.yml` with OKF v0.2 templates, Downstream Asymmetry, and zero-network genesis | **Done (`f08d7fb9`)** | Upgraded both scripts to default lean 6-pillar DSOM v0.2 onboarding (Rule 28, `--full` optional), non-destructive Single-Writer OKF v0.2 brain seeding, and zero-network `--local-source` / `local_source` DrvFs genesis. Smoke-tested into a clean Git repo (`4/4` OKF v0.2 brain files pass `--check`). |
+| **Phase 5: Publication-Grade PDF Compilation** | Ingest `tools/pdf/compile_doc.py` and `tools/pdf/white-theme.css` (Pandoc + WeasyPrint) | **Deferred by Design** | Intentionally excluded WeasyPrint C-library dependencies (Cairo/Pango) from upstream to uphold Rule 27 zero-binary portability on Termux and minimal CI. Publication workflows use `.agents/skills/dsom-technical-book-compiler/SKILL.md` (Pandoc) and global WeasyPrint skill `dsom-pdf-report-compiler`. |
+| **Phase 6: Sibling Fleet Re-sync** | Cascade DSOM v11.0 / v0.2 baseline to 18 sibling repositories | **External / Ready** | Ready to cascade externally per downstream repo using `tools/dsom-onboard.sh --local-source` and global `dsom-downstream-hardening` skill. |
 
-## Markdownlint Config & Rule Strategy Proposal (2026-12-31 — Proposal Only)
+## Markdownlint Config & Rule Strategy (Applied 2026-12-31 — `c08f856c`)
 
-Measured with `markdownlint-cli@0.50.1` against current `.markdownlint.json` (zero Markdown files mass-edited):
+Measured with `markdownlint-cli@0.50.1`:
 
-- **Baseline counts:** `3,021` findings repo-wide (`--ignore node_modules`); `2,916` findings across authored repo docs (`--ignore node_modules --ignore docs-source --ignore openwiki`).
-- **Top authored rules:** `MD013` (`1,666` — 57%), `MD022` (`240`), `MD032` (`220`), `MD025` (`209`), `MD031` (`110`), `MD030` (`86`), `MD040` (`85`), `MD009` (`64`), `MD004` (`56`), `MD026` (`41`), `MD024` (`41`), `MD034` (`35`), `MD012` (`21`), `MD051` (`14`).
-
-| Step | Proposed Action | Findings Eliminated | Rationale |
-|:---|:---|:---|:---|
-| 1. Fix `.markdownlint.json` `MD025` | Change `"MD025": { "front_matter_title": "^title:" }` to `"MD025": { "front_matter_title": "" }` | `-209` (`-222` full) | Current regex falsely treats YAML `title:` as a duplicate H1 on every OKF doc that also has `# Heading`. |
-| 2. Disable `MD013` in `.markdownlint.json` | Change `"MD013"` object (`line_length: 120`) to `"MD013": false` | `-1,666` (`-1,725` full) | Long prose lines with URLs, relative links, and DTS tables trigger noisy wraps and break semantic diff readability. |
-| 3. Add `.markdownlintignore` | Exclude `node_modules/`, `docs-source/`, `openwiki/`, `.agents/brain/palace_update_proposal_*.md`, `.agents/brain/walkthrough.md`, `CHANGELOG.md`, `HISTORY.md` | `~-250` generated/archival | Keeps linting focused on maintained docs and avoids touching pinned historical fixtures. |
-| 4. Fix real `MD051` broken anchors | Inspect and repair the `14` `MD051` invalid fragment links in a dedicated PR | `-14` | `MD051` flags real broken in-page anchors; high signal-to-noise value. |
-| 5. Gate PR diffs only for remaining rules | Run `markdownlint` in CI on PR-changed `.md` files only (`MD022`, `MD032`, `MD031`, `MD040`, `MD009`, `MD004`, `MD034`, `MD012`) | Zero mass churn | Prevents new spacing/fence/bare-URL regressions without creating a noisy 100-file historical reformatting PR. |
-
-Awaiting lead approval before editing `.markdownlint.json`, adding `.markdownlintignore`, or touching any Markdown files for lint cleanup.
+- **Before (`2026-12-31` baseline):** `3,021` findings repo-wide (`1,725` `MD013`, `222` `MD025`, `14` `MD051`).
+- **Applied (`c08f856c`):**
+  1. Set `"MD025": { "front_matter_title": "" }` and `"MD013": false` in `.markdownlint.json`.
+  2. Added `.markdownlintignore` excluding `node_modules/`, `docs-source/`, `openwiki/`, `.agents/brain/palace_update_proposal_*.md`, `.agents/brain/walkthrough.md`, `CHANGELOG.md`, and `HISTORY.md`.
+  3. Fixed all `14` `MD051` broken internal heading fragments across `START-HERE.md` (`7`) and `docs/START-HERE.md` (`7`).
+- **After (`c08f856c`):** `1,027` remaining findings (`-1,994` / `-66.0%`), **`0` `MD013`**, **`0` `MD051`**, and `39` real duplicate-H1 `MD025` findings (down from `222`). Remaining spacing/formatting rules follow diff-only cleanup on touched files.
 
 ## Session Log
 
@@ -145,7 +139,7 @@ Awaiting lead approval before editing `.markdownlint.json`, adding `.markdownlin
 - Inspected the 2 Windows-only proposals (`2026-08-22_2315`, `2026-08-23_0755`) read-only (`44/44` commits already in `main`), skipped redundant import, upgraded `tools/palace-sync.sh` and `tools/palace-sync.ps1` (UTF-8 BOM preserved) to v2.0 OKF v0.2 routing (`3.4%` uncategorised on 7-day commits), and reconciled the 28 legacy proposals in `palace_registry.md` (`be09117d`).
 - Fixed `.github/scripts/action_update_dsom.py` blank-line accumulation and upgraded its output to OKF v0.2 with regression tests (`72/72` passing, `0b6c536b`).
 - Fixed existing heading ID preservation in `docs/javascripts/extra.js` and aligned jsdom layout/symbol tests in `docs/javascripts/__tests__/extra.test.js` (`19/19` Jest passing, `5e5b5c0f`).
-- Completed the 6-phase Upstream Harmonisation audit, authored the Markdownlint config/rule strategy proposal (proposal only), and updated `.agents/brain/task.md` under lead authorisation.
+- Completed the 6-phase Upstream Harmonisation audit, executed approved markdownlint config cleanup + `.markdownlintignore` + `14` `MD051` anchor fixes (`c08f856c`, findings `-66%` from `3,021` to `1,027`), completed Harmonisation Phase 1 foreign gateways & `CLAUDE.md` repair (`e6ea62de`), Phase 3 consolidated FastMCP config/reference (`ead61b0a`), Phase 4 lean v0.2 zero-network onboarding (`f08d7fb9`), documented Phase 5 zero-C-dependency deferral in the Harmonisation spec, and updated `.agents/brain/task.md`.
 
 ### 2026-12-24 — Upstream Remediation (PRs 1–4), Field Promotions & /learn
 
@@ -173,7 +167,6 @@ Awaiting lead approval before editing `.markdownlint.json`, adding `.markdownlin
 - [jules_to_antigravity_migration.md](jules_to_antigravity_migration.md) — Jules turndown timeline and the Antigravity Handshake Ritual.
 - [jules_pr_history.md](jules_pr_history.md) — inherited PR history from Google Jules.
 - [palace_registry.md](palace_registry.md) — spatial index reconciled in this session.
-
 
 ---
 *Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31*

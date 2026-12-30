@@ -29,7 +29,11 @@ stale_after: "2027-12-31"
 - `[x]` Fix `.github/scripts/action_update_dsom.py` blank-line accumulation bug, upgrade output frontmatter to OKF v0.2, and pass all `72/72` unit/integration tests in `tests/test_action_update_dsom.py`.
 - `[x]` Fix existing heading ID preservation in `docs/javascripts/extra.js` and align jsdom scroll/symbol tests in `docs/javascripts/__tests__/extra.test.js` (`19/19` Jest tests passing).
 - `[x]` Audit the 6-phase Upstream Harmonisation Specification (`docs/governance/DSOM-PROTOCOL-EVOLUTION-AND-UPSTREAM-HARMONISATION-SPECIFICATION.md`) and record phase-by-phase status in `.agents/brain/state-antigravity.md`.
-- `[x]` Author the Markdownlint config and rule strategy proposal (`3,021` full / `2,916` authored findings; proposal only, zero mass edits) in `.agents/brain/state-antigravity.md`.
+- `[x]` Apply approved `.markdownlint.json` (`MD025` `front_matter_title: ""`, `MD013: false`), add `.markdownlintignore`, and fix all `14` `MD051` broken anchors across `START-HERE.md` and `docs/START-HERE.md` (`c08f856c`).
+- `[x]` Complete Harmonisation Phase 1 by adding Rule 32 Single-Writer pointers to `.cursorrules`, `CLAUDE.md` (fixing raw `+` diff corruption), and `.github/copilot-instructions.md` (`e6ea62de`).
+- `[x]` Complete Harmonisation Phase 3 by formalising consolidated `tools/mcp/server.py` + `credential_guardian.py` and adding `.agents/mcp_config.json.example` and `tools/mcp/README.md` (`ead61b0a`).
+- `[x]` Complete Harmonisation Phase 4 by upgrading `tools/dsom-onboard.sh` and `playbooks/dsom/onboard-dsom.yml` to lean 6-pillar DSOM v0.2 onboarding with Single-Writer brain seeding and zero-network `--local-source` DrvFs genesis (`f08d7fb9`).
+- `[x]` Document Phase 1–5 upstream alignment (including Phase 5 zero-native-C-dependency deferral) in `docs/governance/DSOM-PROTOCOL-EVOLUTION-AND-UPSTREAM-HARMONISATION-SPECIFICATION.md` and `.agents/brain/state-antigravity.md`.
 - `[x]` Run full DSOM verification gates (rule byte caps, docs links, OKF v0.2 checks, `validate-okf.sh`, Jest `19/19`, pytest suite) and push `main` to `origin`.
 
 ---

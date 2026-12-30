@@ -195,11 +195,23 @@ Once `deep-state-of-mind-for-my-ai` is upgraded to DSOM Protocol v0.2 / v11.0, u
 The evolution of DSOM in `opensource-software-consultant-linuxmalaysia` has transformed the framework into an enterprise-ready, multi-agent cognitive operating model. By merging these specifications back into `deep-state-of-mind-for-my-ai`, the foundational repository will reclaim its role as the authoritative, cutting-edge source of truth for sovereign AI governance.
 
 ### Immediate Action Plan:
+
 1. **Approve Specification:** Review this document as the master architectural directive.
-2. **Execute Upstream PR/Commit:** Package Phase 1–6 improvements into a dedicated branch `feature/dsom-v11-field-harmonisation` inside `/home/haris/kerja/deep-state-of-mind-for-my-ai`.
+2. **Execute Upstream PR/Commit:** Package Phase 1–6 improvements into `main` inside `/home/haris/kerja/deep-state-of-mind-for-my-ai`.
 3. **Run Validation Suite:** Execute OKF validation and Ansible onboarding dry-runs.
 4. **Broadcast to Fleet:** Synchronise the 18 sibling repositories using the upgraded `dsom-onboard.sh` script.
 
+## 6. Upstream Implementation Alignment Log (2026-12-31)
+
+| Phase | Upstream Resolution | Status |
+| :--- | :--- | :--- |
+| **Phase 1: Core Rulebook & Gateways** | Dual `AGENTS.md` + `.agents/AGENTS.md` (32 rules, DTS 0.1) and Universal Gateway Matrix (`.cursorrules`, `CLAUDE.md`, `.github/copilot-instructions.md`) updated with Rule 32 Single-Writer pointers (`e6ea62de`). | Done |
+| **Phase 2: Spatial Brain Refactoring** | `.agents/brain/` active with `state-antigravity.md`, OKF v0.2 ledgers, and 9 OKF v0.2 Palace closets. `*-openhand.md` intentionally absent until OpenHands joins. | Done |
+| **Phase 3: FastMCP Tooling Ingestion** | Consolidated Pure-Python `tools/mcp/server.py` + `tools/mcp/credential_guardian.py` + root `mcp.json` adopted as canonical upstream server via `uv run`, paired with `.agents/mcp_config.json.example` and `tools/mcp/README.md` (`ead61b0a`). Credential-bearing split servers (`gitlab_server.py`, `inferens_council.py`, standalone `qmd_server.py`) stay in downstream operational repos (Rule 24 and Rule 28). | Done (Consolidated) |
+| **Phase 4: Onboarding Automation** | `tools/dsom-onboard.sh` and `playbooks/dsom/onboard-dsom.yml` upgraded to default lean 6-pillar DSOM v0.2 onboarding (Rule 28), Single-Writer OKF v0.2 brain seeding, and zero-network `--local-source` / `local_source` DrvFs genesis (`f08d7fb9`). | Done |
+| **Phase 5: Document Compilation** | `tools/pdf/compile_doc.py` (WeasyPrint) intentionally deferred from upstream to uphold Rule 27 (zero native C-library dependencies such as Cairo/Pango on Termux and minimal CI). Publication paths remain available via `.agents/skills/dsom-technical-book-compiler/SKILL.md` (Pandoc) and global WeasyPrint skill `dsom-pdf-report-compiler`. | Deferred by Design |
+| **Phase 6: Sibling Fleet Re-sync** | Executed externally per downstream repository using `tools/dsom-onboard.sh --local-source` and `dsom-downstream-hardening`. | External / Ready |
+
 ---
-*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-10-19*
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31*
 *Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*
