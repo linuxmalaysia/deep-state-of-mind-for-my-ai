@@ -48,13 +48,13 @@ The ritual is defined in `jules_to_antigravity_migration.md`.
 
 ## Operational State Snapshot
 
-- **Branch / HEAD:** `main` (2026-12-31 SOD sprint: merged `chore/markdownlint-cli-0.50.1`, distilled Jules lessons, upgraded `palace-sync` v2.0, fixed `action_update_dsom.py`, fixed Jest `extra.js` suite `19/19`).
-- **Rule sizes:** `AGENTS.md` `3,625 B` (`< 4 KB`) and `.agents/AGENTS.md` `12,934 B` (`< 16 KB`), strictly below Antigravity's `24,000`-byte truncation cap.
+- **Branch / HEAD:** `main` (2026-12-31 EOD hibernation complete: backlog sprint, Markdownlint OKF alignment, Harmonisation Phases 1–5, Codemode Rule 33 / Entry Point 26, and `/learn all` through `f555be8e`).
+- **Rule sizes:** `AGENTS.md` `3,625 B` (`< 4 KB`) and `.agents/AGENTS.md` `13,329 B` (`< 16 KB`), strictly below Antigravity's `24,000`-byte truncation cap (`33` constitutional rules, `26` entry points).
 - **Remotes on this node:** `origin` (GitHub) only. The `gitlab` and `all` multi-remote setup in Rule 7 is absent here.
 - **Node:** WSL2 Ubuntu 26.04.1 LTS (`6.6.87.2-microsoft-standard-WSL2`), user `haris`, repository at `/home/haris/kerja/deep-state-of-mind-for-my-ai`, `uv` 0.13.9, Node v22.22.1, npm 9.2.0.
-- **Last lead session anchor:** 2026-12-31 (SOD Backlog Sprint `proceed all`; previous EOD anchor `2026-12-24`). `task.md` updated on `2026-12-31` under lead authorisation.
-- **Jules lifecycle:** Final shutdown day is 2026-12-31. All `409/409` sessions (`9.6 GB`, `405` patches) are archived locally and mirrored to `/mnt/d/WSL_Backups/jules-export`.
-- **Branch hygiene:** `chore/markdownlint-cli-0.50.1` merged into `main` (`npm ci` at `markdownlint-cli@0.50.1`; `npm audit --package-lock-only` reports `27` advisories: `4 low, 19 moderate, 4 high`); merged branch and superseded `dependabot/npm_and_yarn/npm_and_yarn-2c771cde01` scheduled for deletion on push.
+- **Last lead session anchor:** 2026-12-31 (EOD Hibernation across all project conversations: `ddb4effc` inheriting `1273acae`; zero other active project threads).
+- **Jules lifecycle:** Final shutdown day is 2026-12-31. All `409/409` sessions (`9.6 GB`, `405` patches) are archived locally and mirrored to `/mnt/d/WSL_Backups/jules-export`, and all 4 durable DSOM lessons are distilled into Palace closets.
+- **Branch hygiene:** `chore/markdownlint-cli-0.50.1` merged (`7f36a418`) and deleted alongside superseded `dependabot/npm_and_yarn/npm_and_yarn-2c771cde01`. GitHub Dependabot reports `5` moderate/low advisories on `main`.
 
 ## Jules Turndown Safety Audit (2026-12-14)
 
@@ -103,7 +103,7 @@ Reconstructed from all 409 exported sessions (`taskOrigin`: `358` user, `50` pro
 | Closets carrying `file:///d:/Users/...` links and partial OKF | Antigravity | **DONE (`e10a7ffe`)** — Zero `file:///d:` hits; all relative links resolved; all 9 closets pass `apply_okf_frontmatter.py --check --require-okf-v02`. |
 | `current_state.dsom` blank-line bloat & OKF v0.1 | CI (`action_update_dsom.py`) | **GENERATOR FIXED (`0b6c536b`)** — Eliminated blank-line compounding, upgraded output to OKF v0.2 (`72/72` tests pass). Output file regenerates automatically on next PR merge. |
 | Jest `docs/javascripts/__tests__/extra.test.js` (`3` failures) | Antigravity | **DONE (`5e5b5c0f`)** — Fixed existing heading ID overwrite in `extra.js` and aligned jsdom layout/symbol expectations (`19/19` pass). |
-| `checkpoint_summary.txt` refreshed 2026-12-24 | Antigravity | Active EOD anchor; refreshes at next EOD ritual. |
+| `checkpoint_summary.txt` refreshed 2026-12-31 | Antigravity | **DONE (EOD)** — Current `2026-12-31` Mental Anchor saved alongside `walkthrough.md` anchor and `hibernation-notes-2026-12-31.txt`. |
 | Peer ledgers (`*-openhand.md`) | OpenHands / Lead | Absent by design; create only if OpenHands rejoins this repository. |
 
 ## 6-Phase Upstream Harmonisation Audit (2026-12-31)
@@ -140,7 +140,9 @@ Measured with `markdownlint-cli@0.50.1`:
 - Fixed `.github/scripts/action_update_dsom.py` blank-line accumulation and upgraded its output to OKF v0.2 with regression tests (`72/72` passing, `0b6c536b`).
 - Fixed existing heading ID preservation in `docs/javascripts/extra.js` and aligned jsdom layout/symbol tests in `docs/javascripts/__tests__/extra.test.js` (`19/19` Jest passing, `5e5b5c0f`).
 - Completed the 6-phase Upstream Harmonisation audit, executed approved markdownlint config cleanup + `.markdownlintignore` + `14` `MD051` anchor fixes (`c08f856c`, findings `-66%` from `3,021` to `1,027`), completed Harmonisation Phase 1 foreign gateways & `CLAUDE.md` repair (`e6ea62de`), Phase 3 consolidated FastMCP config/reference (`ead61b0a`), Phase 4 lean v0.2 zero-network onboarding (`f08d7fb9`), documented Phase 5 zero-C-dependency deferral in the Harmonisation spec (`5b2aaa3f`), and updated `.agents/brain/task.md`.
-- Adopted Armin Ronacher's *What is Codemode* (`https://lucumr.pocoo.org/2026/10/6/codemode/`): authored `docs/governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md`, codified Rule 33 in `AGENTS.md` / `.agents/AGENTS.md` and Entry Point 26 across omni-docs (`START-HERE.md`, `SUMMARY.md`, `mkdocs.yml`, `llms.txt`, `README.md`, `CHANGELOG.md`, `HISTORY.md`), and implemented `discover_tools` plus `query_palace_structured` in `tools/mcp/server.py` (`007b1dc0`, `19/19` MCP tests passing).
+- Adopted Armin Ronacher's *What is Codemode* (`https://lucumr.pocoo.org/2026/10/6/codemode/`): authored `docs/governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md`, codified Rule 33 in `AGENTS.md` / `.agents/AGENTS.md` and Entry Point 26 across omni-docs (`START-HERE.md`, `SUMMARY.md`, `mkdocs.yml`, `llms.txt`, `README.md`, `CHANGELOG.md`, `HISTORY.md`), and implemented `discover_tools` plus `query_palace_structured` in `tools/mcp/server.py` (`007b1dc0`, `842addd4`, `19/19` MCP tests passing).
+- Completed `/learn all` (`f555be8e`): updated `.agents/skills/dsom-policy-adopter/SKILL.md`, `.agents/rules/pr-verification-and-omni-sync-gate.md`, and global on-demand skills `sovereign-mcp-and-agent-guardrails` and `dsom-downstream-hardening`.
+- Completed EOD Hibernation ritual for all project conversations (`walkthrough.md` `2026-12-31` anchor, `checkpoint_summary.txt`, `hibernation-notes-2026-12-31.txt`, `.palace-sync-marker` synced).
 
 ### 2026-12-24 — Upstream Remediation (PRs 1–4), Field Promotions & /learn
 

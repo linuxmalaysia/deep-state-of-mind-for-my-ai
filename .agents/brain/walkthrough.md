@@ -2,15 +2,15 @@
 okf_version: 0.2
 type: "walkthrough_ledger"
 title: "🗺️ DSOM Session Walkthrough"
-timestamp: "2026-12-13T13:45:00Z"
-topics: ["qmd", "search", "mcp", "testing", "ci"]
+timestamp: "2026-12-31T00:40:00Z"
+topics: ["qmd", "search", "mcp", "codemode", "harmonisation", "testing", "ci"]
 resource: "file:///.agents/brain/walkthrough.md"
 sources: [{author: "Harisfazillah Jamel (LinuxMalaysia)", id: "dsom_task_ledger", resource: "file:///.agents/brain/task.md", title: "DSOM Task List"}]
 spec_version: "0.2"
 concept_id: dsom_session_walkthrough
 status: stable
-stale_after: "2027-10-26"
-generated: {by: "DSOM Session Workflow", timestamp: "2026-12-13T13:45:00Z"}
+stale_after: "2027-12-31"
+generated: {by: "Google Antigravity", timestamp: "2026-12-31T00:40:00Z"}
 verified: true
 ---
 # DSOM Native MCP Architecture Complete
@@ -450,6 +450,25 @@ To ensure complete compliance with OpenViking and Warp skill specifications acro
 
 > **EOD Hibernation Complete (2026-12-24): All 4 upstream remediation PRs merged to main, /learn rules and skills persisted, OKF v0.2 strict checks and 982 pytest tests green, and Jules 409-session archive backed up off-distro.**
 
+## Mental Anchor — 2026-12-31 — Backlog Sprint, Harmonisation Phases 1–5, Markdownlint, Codemode (Rule 33) & /learn
+
+- **Conversation Consolidation (`ddb4effc` inheriting `1273acae`):** Closed all active workstreams for project `deep-state-of-mind-for-my-ai` (`3257e9d6-782c-479e-ae9a-fa8d1b22b727`). Confirmed via `ListConversations` that zero other running or unmerged conversations remain open in this project (all prior threads are idle historical records already reflected on `main`).
+- **Markdownlint PR, Config Alignment & `MD051` Fixes (`7f36a418`, `c08f856c`):** Merged `chore/markdownlint-cli-0.50.1` (`npm ci` synced), deleted merged branch plus superseded `dependabot/npm_and_yarn/npm_and_yarn-2c771cde01`, set `"MD025": { "front_matter_title": "" }` and `"MD013": false` in `.markdownlint.json`, added `.markdownlintignore`, and fixed all `14` `MD051` broken anchors in `START-HERE.md` and `docs/START-HERE.md` (total findings reduced `-66.0%` from `3,021` to `1,027`; `0` `MD013`, `0` `MD051`).
+- **Palace Closets, Jules Distillation & `palace-sync` v2.0 (`e10a7ffe`, `be09117d`):** Distilled all 4 Jules turndown lessons into `room_dsom_protocol` and `room_tooling`, replaced all 12 `file:///d:` links across 7 closets with checked relative paths, upgraded all 9 closets to strict OKF v0.2 (`--check` pass), inspected and skipped the 2 redundant Windows-only proposals (`44/44` commits already in `main`), reconciled the 28 legacy `PENDING AI REVIEW` proposals in `palace_registry.md`, and upgraded `tools/palace-sync.sh` and `tools/palace-sync.ps1` (UTF-8 BOM kept) to v2.0 OKF v0.2 routing (`3.4%` uncategorised on 7-day commits).
+- **CI Compaction Generator & Jest Fixes (`0b6c536b`, `5e5b5c0f`):** Eliminated consecutive blank-line compounding and upgraded output to OKF v0.2 in `.github/scripts/action_update_dsom.py` (`72/72` tests pass with `--with requests`). Fixed existing heading ID preservation in `docs/javascripts/extra.js` and aligned jsdom layout/symbol expectations in `docs/javascripts/__tests__/extra.test.js` (`19/19` Jest tests pass).
+- **Upstream Harmonisation Phases 1–5 (`e6ea62de`, `ead61b0a`, `f08d7fb9`, `5b2aaa3f`):**
+  - Phase 1: Added Rule 32 Single-Writer pointers across `.cursorrules`, `CLAUDE.md` (repaired raw `+` git-diff corruption), and `.github/copilot-instructions.md`.
+  - Phase 3: Formalised consolidated `tools/mcp/server.py` + `credential_guardian.py` + `mcp.json`, adding `.agents/mcp_config.json.example` and `tools/mcp/README.md`.
+  - Phase 4: Upgraded `tools/dsom-onboard.sh` and `playbooks/dsom/onboard-dsom.yml` to default lean 6-pillar DSOM v0.2 onboarding (Rule 28), Single-Writer OKF v0.2 brain seeding, and zero-network `--local-source` / `local_source` DrvFs genesis (smoke-tested in a clean Git repo).
+  - Phase 5: Deferred WeasyPrint `tools/pdf/` C-library dependencies by design to preserve Rule 27 portability; documented Pandoc and global WeasyPrint skill paths.
+- **Codemode & Structured MCP Adoption — Rule 33 & Entry Point 26 (`007b1dc0`, `842addd4`):** Adopted Armin Ronacher's *What is Codemode* into `docs/governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md`, codified Rule 33 in `AGENTS.md` (`3,625 B`) and `.agents/AGENTS.md` (`13,329 B`), synced Entry Point 26 across omni-docs and Triple-Ledger (`START-HERE.md`, `SUMMARY.md`, `mkdocs.yml`, `llms.txt`, `README.md`, `CHANGELOG.md`, `HISTORY.md`), and implemented `discover_tools` plus `query_palace_structured` in `tools/mcp/server.py` (`19/19` MCP tests pass).
+- **`/learn all` Persistence (`f555be8e`):** Updated workspace `.agents/skills/dsom-policy-adopter/SKILL.md` (`1,552` tokens) and `.agents/rules/pr-verification-and-omni-sync-gate.md` (`3,860 B`), plus global on-demand skills `~/.gemini/config/skills/sovereign-mcp-and-agent-guardrails/SKILL.md` and `~/.gemini/config/skills/dsom-downstream-hardening/SKILL.md` (`0` bytes added to global always-on rules).
+- **Final Verification Gates:** Rule byte caps OK (`3,625 B` / `13,329 B`), `check_docs_links.py` OK (`34` files, `0` dead links), OKF v0.2 `--check` PASS on all 6 strict directories, `validate-okf.sh` PASS, Rule 19 `0` breached skills (`52` files), `MD013=0` / `MD051=0`, Jest `19/19`, MCP `19/19`, `action_update_dsom` `72/72`, full `pytest` `989 passed` (`7` pre-existing historical pins, `0` regressions).
+
+### End-of-Year Sovereign Consolidation Mental Anchor
+
+> **EOD Hibernation Complete (2026-12-31): All 2026-12-31 backlog items, Harmonisation Phases 1–5, Markdownlint OKF alignment, Rule 33 Codemode & Structured MCP adoption, and /learn updates are verified, pushed to origin/main, and sealed across all project conversations.**
+
 ---
-*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-24*
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31*
 *Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*

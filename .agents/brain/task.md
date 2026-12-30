@@ -34,8 +34,9 @@ stale_after: "2027-12-31"
 - `[x]` Complete Harmonisation Phase 3 by formalising consolidated `tools/mcp/server.py` + `credential_guardian.py` and adding `.agents/mcp_config.json.example` and `tools/mcp/README.md` (`ead61b0a`).
 - `[x]` Complete Harmonisation Phase 4 by upgrading `tools/dsom-onboard.sh` and `playbooks/dsom/onboard-dsom.yml` to lean 6-pillar DSOM v0.2 onboarding with Single-Writer brain seeding and zero-network `--local-source` DrvFs genesis (`f08d7fb9`).
 - `[x]` Document Phase 1–5 upstream alignment (including Phase 5 zero-native-C-dependency deferral) in `docs/governance/DSOM-PROTOCOL-EVOLUTION-AND-UPSTREAM-HARMONISATION-SPECIFICATION.md` and `.agents/brain/state-antigravity.md` (`5b2aaa3f`).
-- `[x]` Adopt Armin Ronacher's *What is Codemode* into `docs/governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md`, codify Rule 33 and Entry Point 26 across omni-docs and Triple-Ledger, and implement `discover_tools` + `query_palace_structured` in `tools/mcp/server.py` (`007b1dc0`).
-- `[x]` Run full DSOM verification gates (rule byte caps, docs links, OKF v0.2 checks, `validate-okf.sh`, Jest `19/19`, pytest suite) and push `main` to `origin`.
+- `[x]` Adopt Armin Ronacher's *What is Codemode* into `docs/governance/DSOM-CODEMODE-AND-MCP-DESIGN-STANDARD.md`, codify Rule 33 and Entry Point 26 across omni-docs and Triple-Ledger, and implement `discover_tools` + `query_palace_structured` in `tools/mcp/server.py` (`007b1dc0`, `842addd4`).
+- `[x]` Persist `/learn all` updates across workspace rule/skill (`f555be8e`) and global on-demand skills (`sovereign-mcp-and-agent-guardrails`, `dsom-downstream-hardening`).
+- `[x]` Complete EOD Hibernation across all project conversations (`walkthrough.md` `2026-12-31` anchor, `checkpoint_summary.txt`, `hibernation-notes-2026-12-31.txt`, `.palace-sync-marker`), run verification gates, and push `main` to `origin`.
 
 ---
 *Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31*
