@@ -1,0 +1,10 @@
+# Generated documentation builds and third-party dependencies
+node_modules/
+docs-source/
+openwiki/
+
+# Auto-generated proposals and rolling append-only chronological logs
+.agents/brain/palace_update_proposal_*.md
+.agents/brain/walkthrough.md
+CHANGELOG.md
+HISTORY.md
