@@ -9,8 +9,15 @@
 
 """
 DSOM MCP Server
-Provides read-only access to the DSOM Sovereign Markdown Palace, Brain files,
+Provides access to the DSOM Sovereign Markdown Palace, Brain files,
 and OpenWiki Knowledge Graph via the Model Context Protocol.
+
+Rule 33 (Codemode & Structured MCP Boundary):
+- Keep tools narrow, deterministic, and schema-consistent across batch sizes.
+- Provide progressive discovery (`discover_tools`) and fixed-shape JSON output
+  (`query_palace_structured`) for harness-side Codemode orchestration.
+- Never expose arbitrary code-execution (`eval`/`execute(code=...)`) meta-tools
+  inside this MCP server (anti-Codemode-in-Codemode invariant).
 
 Run this server via uv to ensure isolated dependencies:
 uv run tools/mcp/server.py
@@ -107,7 +114,7 @@ def read_walkthrough() -> str:
 
 @mcp.resource("dsom://governance/agents")
 def read_agents_rulebook() -> str:
-    """Reads the full DSOM Core AI Rulebook (27 Constitutional Rules)."""
+    """Reads the full DSOM Core AI Rulebook (33 Constitutional Rules)."""
     if not AGENTS_FILE.exists():
         return "AGENTS.md file not found."
     return AGENTS_FILE.read_text(encoding="utf-8")
@@ -420,6 +427,220 @@ def run_council(
             return "Error: Invalid output_path. Path must reside within the repository root."
 
     return council_run_fn(topic=topic, context=context, output_path=output_path, mode=mode, triad=triad)
+
+
+# ----------------------------------------------------------------------
+# CODEMODE-READY PROGRESSIVE DISCOVERY & STRUCTURED JSON QUERY (RULE 33)
+# ----------------------------------------------------------------------
+
+_TOOL_CATALOGUE = [
+    {
+        "name": "discover_tools",
+        "category": "discovery",
+        "summary": "Return a fixed-shape JSON catalogue of DSOM MCP tools for progressive discovery.",
+        "supports_structured_output": True,
+        "mutating": False,
+        "parameters": ["query"],
+    },
+    {
+        "name": "query_palace_structured",
+        "category": "search",
+        "summary": "Search docs, brain, or openwiki and return a schema-consistent JSON envelope across all batch sizes.",
+        "supports_structured_output": True,
+        "mutating": False,
+        "parameters": ["query", "scope", "limit"],
+    },
+    {
+        "name": "search_palace",
+        "category": "search",
+        "summary": "Plain-text search across docs/ Markdown files.",
+        "supports_structured_output": False,
+        "mutating": False,
+        "parameters": ["query"],
+    },
+    {
+        "name": "search_brain",
+        "category": "search",
+        "summary": "Bounded plain-text search over .agents/brain/ memory files.",
+        "supports_structured_output": False,
+        "mutating": False,
+        "parameters": ["query", "limit"],
+    },
+    {
+        "name": "search_openwiki",
+        "category": "search",
+        "summary": "Search OpenWiki OKF frontmatter metadata (title, description, topics).",
+        "supports_structured_output": False,
+        "mutating": False,
+        "parameters": ["query"],
+    },
+    {
+        "name": "search_code_snippets",
+        "category": "search",
+        "summary": "Search actionable code snippets in references/llms-from-context7.txt.",
+        "supports_structured_output": False,
+        "mutating": False,
+        "parameters": ["query", "limit"],
+    },
+    {
+        "name": "fetch_context7_stream",
+        "category": "reference",
+        "summary": "Return Context7 live RAG stream URL or local offline snapshot preview.",
+        "supports_structured_output": False,
+        "mutating": False,
+        "parameters": ["tokens", "return_offline_sample"],
+    },
+    {
+        "name": "write_palace_document",
+        "category": "write",
+        "summary": "Write a Markdown document into the Palace under credential and OKF guardrails.",
+        "supports_structured_output": False,
+        "mutating": True,
+        "parameters": ["relative_path", "markdown_content"],
+    },
+    {
+        "name": "qmd_search",
+        "category": "search",
+        "summary": "Run local on-device QMD hybrid BM25/vector search over project collections.",
+        "supports_structured_output": False,
+        "mutating": False,
+        "parameters": ["query", "collection", "mode", "limit"],
+    },
+    {
+        "name": "run_council",
+        "category": "deliberation",
+        "summary": "Run deterministic multi-persona Council of High Intelligence deliberation.",
+        "supports_structured_output": False,
+        "mutating": False,
+        "parameters": ["topic", "context", "output_path", "mode", "triad"],
+    },
+]
+
+_VALID_STRUCTURED_SCOPES = ("all", "docs", "brain", "openwiki")
+
+
+@mcp.tool()
+def discover_tools(query: str = "") -> dict:
+    """Progressive tool discovery catalogue for Codemode harnesses (Rule 33).
+
+    Args:
+        query: Optional case-insensitive filter across tool name, category, and summary.
+
+    Returns:
+        Fixed-shape dictionary listing matching DSOM MCP tools without loading full schemas.
+    """
+    clean_query = (query or "").strip()
+    needle = clean_query.lower()
+    if needle:
+        matched = [
+            dict(entry)
+            for entry in _TOOL_CATALOGUE
+            if needle in entry["name"].lower()
+            or needle in entry["category"].lower()
+            or needle in entry["summary"].lower()
+        ]
+    else:
+        matched = [dict(entry) for entry in _TOOL_CATALOGUE]
+
+    return {
+        "ok": True,
+        "server": "DSOM-Palace-Server",
+        "protocol": "dsom-codemode-v1",
+        "query": clean_query,
+        "count": len(matched),
+        "truncated": False,
+        "tools": matched,
+        "error": None,
+    }
+
+
+@mcp.tool()
+def query_palace_structured(
+    query: str,
+    scope: str = "all",
+    limit: int = 10,
+) -> dict:
+    """Schema-consistent structured JSON search for Codemode probe-then-batch workflows (Rule 33).
+
+    Always returns the exact same envelope shape regardless of result count (0 to 50)
+    or error condition so harness-side Codemode scripts never break on shape changes.
+
+    Args:
+        query: Non-empty case-insensitive search substring.
+        scope: One of 'all', 'docs', 'brain', or 'openwiki'.
+        limit: Maximum number of matched items to return (clamped to 1..50).
+    """
+    clean_query = (query or "").strip()
+    clean_scope = (scope or "all").strip().lower()
+    clamped_limit = max(1, min(int(limit), 50))
+
+    def _envelope(ok: bool, items: list, total_matches: int, error: str | None) -> dict:
+        return {
+            "ok": ok,
+            "scope": clean_scope,
+            "query": clean_query,
+            "limit": clamped_limit,
+            "count": len(items),
+            "total_matches": total_matches,
+            "truncated": total_matches > len(items),
+            "items": items,
+            "error": error,
+        }
+
+    if not clean_query:
+        return _envelope(False, [], 0, "Query must be a non-empty string.")
+
+    if clean_scope not in _VALID_STRUCTURED_SCOPES:
+        return _envelope(
+            False,
+            [],
+            0,
+            f"Invalid scope '{clean_scope}'. Expected one of: {', '.join(_VALID_STRUCTURED_SCOPES)}.",
+        )
+
+    targets = []
+    if clean_scope in ("all", "docs") and DOCS_DIR.exists():
+        targets.append(("docs", DOCS_DIR, {".md"}))
+    if clean_scope in ("all", "brain") and BRAIN_DIR.exists():
+        targets.append(("brain", BRAIN_DIR, {".md", ".dsom", ".txt"}))
+    if clean_scope in ("all", "openwiki") and OPENWIKI_DIR.exists():
+        targets.append(("openwiki", OPENWIKI_DIR, {".md"}))
+
+    needle = clean_query.lower()
+    items = []
+    total_matches = 0
+    max_scan_matches = 500
+
+    for source_name, base_dir, valid_exts in targets:
+        if total_matches >= max_scan_matches:
+            break
+        for filepath in sorted(base_dir.rglob("*")):
+            if total_matches >= max_scan_matches:
+                break
+            if not filepath.is_file() or filepath.suffix.lower() not in valid_exts:
+                continue
+            try:
+                lines = filepath.read_text(encoding="utf-8").splitlines()
+            except Exception:
+                continue
+            rel_path = filepath.relative_to(PROJECT_ROOT).as_posix()
+            for idx, line in enumerate(lines, start=1):
+                if needle in line.lower():
+                    total_matches += 1
+                    if len(items) < clamped_limit:
+                        items.append(
+                            {
+                                "path": rel_path,
+                                "source": source_name,
+                                "line": idx,
+                                "snippet": line.strip()[:240],
+                            }
+                        )
+                    if total_matches >= max_scan_matches:
+                        break
+
+    return _envelope(True, items, total_matches, None)
+
 
 if __name__ == "__main__":
     # Start the FastMCP stdio server

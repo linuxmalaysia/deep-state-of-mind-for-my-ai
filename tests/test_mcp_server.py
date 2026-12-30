@@ -145,6 +145,99 @@ class McpServerResourceTests(unittest.TestCase):
         res = server.qmd_search(query="test")
         self.assertIn("Error: QMD binary not found", res)
 
+    def test_discover_tools_returns_fixed_schema_and_filters(self):
+        expected_top_keys = {"ok", "server", "protocol", "query", "count", "truncated", "tools", "error"}
+        expected_tool_keys = {"name", "category", "summary", "supports_structured_output", "mutating", "parameters"}
+
+        all_tools = server.discover_tools()
+        self.assertEqual(set(all_tools.keys()), expected_top_keys)
+        self.assertTrue(all_tools["ok"])
+        self.assertEqual(all_tools["protocol"], "dsom-codemode-v1")
+        self.assertIsNone(all_tools["error"])
+        self.assertEqual(all_tools["count"], len(all_tools["tools"]))
+        self.assertGreaterEqual(all_tools["count"], 10)
+        for entry in all_tools["tools"]:
+            self.assertEqual(set(entry.keys()), expected_tool_keys)
+
+        filtered = server.discover_tools("structured")
+        self.assertEqual(set(filtered.keys()), expected_top_keys)
+        self.assertEqual([t["name"] for t in filtered["tools"]], ["query_palace_structured"])
+
+        no_match = server.discover_tools("nonexistent-capability-xyz")
+        self.assertEqual(set(no_match.keys()), expected_top_keys)
+        self.assertTrue(no_match["ok"])
+        self.assertEqual(no_match["count"], 0)
+        self.assertEqual(no_match["tools"], [])
+
+    def test_discover_tools_enforces_no_codemode_in_codemode_invariant(self):
+        catalogue = server.discover_tools()
+        tool_names = {entry["name"].lower() for entry in catalogue["tools"]}
+        for forbidden in ("execute", "eval", "exec", "run_code", "eval_js", "eval_python"):
+            self.assertNotIn(forbidden, tool_names)
+
+    def test_query_palace_structured_schema_invariant_across_batch_sizes(self):
+        import tempfile
+
+        expected_top_keys = {"ok", "scope", "query", "limit", "count", "total_matches", "truncated", "items", "error"}
+        expected_item_keys = {"path", "source", "line", "snippet"}
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_root = pathlib.Path(tmpdir)
+            tmp_docs = tmp_root / "docs"
+            tmp_brain = tmp_root / ".agents" / "brain"
+            tmp_openwiki = tmp_root / "openwiki"
+            tmp_docs.mkdir(parents=True)
+            tmp_brain.mkdir(parents=True)
+            tmp_openwiki.mkdir(parents=True)
+
+            (tmp_docs / "guide.md").write_text(
+                "\n".join(f"Line {i}: dsom structured token" for i in range(1, 31)),
+                encoding="utf-8",
+            )
+            (tmp_brain / "notes.md").write_text("dsom brain note\n", encoding="utf-8")
+
+            with (
+                patch.object(server, "PROJECT_ROOT", tmp_root),
+                patch.object(server, "DOCS_DIR", tmp_docs),
+                patch.object(server, "BRAIN_DIR", tmp_brain),
+                patch.object(server, "OPENWIKI_DIR", tmp_openwiki),
+            ):
+                empty = server.query_palace_structured("absent-term-999", scope="all", limit=5)
+                probe = server.query_palace_structured("dsom", scope="docs", limit=5)
+                batch = server.query_palace_structured("dsom", scope="all", limit=25)
+
+                for payload in (empty, probe, batch):
+                    self.assertEqual(set(payload.keys()), expected_top_keys)
+                    self.assertTrue(payload["ok"])
+                    self.assertIsNone(payload["error"])
+                    self.assertEqual(payload["count"], len(payload["items"]))
+                    for item in payload["items"]:
+                        self.assertEqual(set(item.keys()), expected_item_keys)
+
+                self.assertEqual(empty["count"], 0)
+                self.assertFalse(empty["truncated"])
+                self.assertEqual(probe["count"], 5)
+                self.assertEqual(probe["total_matches"], 30)
+                self.assertTrue(probe["truncated"])
+                self.assertEqual(batch["count"], 25)
+                self.assertEqual(batch["total_matches"], 31)
+                self.assertTrue(batch["truncated"])
+
+    def test_query_palace_structured_errors_preserve_exact_envelope(self):
+        expected_top_keys = {"ok", "scope", "query", "limit", "count", "total_matches", "truncated", "items", "error"}
+
+        bad_scope = server.query_palace_structured("dsom", scope="invalid_scope")
+        self.assertEqual(set(bad_scope.keys()), expected_top_keys)
+        self.assertFalse(bad_scope["ok"])
+        self.assertEqual(bad_scope["items"], [])
+        self.assertIn("Invalid scope", bad_scope["error"])
+
+        empty_query = server.query_palace_structured("   ", scope="docs")
+        self.assertEqual(set(empty_query.keys()), expected_top_keys)
+        self.assertFalse(empty_query["ok"])
+        self.assertEqual(empty_query["items"], [])
+        self.assertIn("non-empty", empty_query["error"])
+
 
 if __name__ == "__main__":
     unittest.main()
