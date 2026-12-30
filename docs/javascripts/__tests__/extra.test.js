@@ -76,6 +76,17 @@ function setOffsetTop(element, value) {
     configurable: true,
     value,
   });
+  element.getBoundingClientRect = () => ({
+    top: value - window.scrollY,
+    bottom: value - window.scrollY,
+    left: 0,
+    right: 0,
+    width: 0,
+    height: 0,
+    x: 0,
+    y: value - window.scrollY,
+    toJSON() {},
+  });
 }
 
 /** Executes extra.js fresh (module cache reset) in the current jsdom document. */
@@ -257,14 +268,10 @@ describe('initTOC (Dynamic Table of Contents Card)', () => {
     runScript();
 
     const headings = document.querySelectorAll('h2');
-    // Both headings slugify to an empty string, so both first fall back to
-    // 'heading'. The de-dup loop then rebuilds candidates from the raw
-    // (empty) slug plus a counter suffix (`${id}-${counter}`), so the
-    // second heading ends up as '-1' rather than 'heading-1'. This test
-    // pins down that actual de-dup behavior so a future refactor of the
-    // slugging logic doesn't silently reintroduce duplicate ids.
+    // Both headings slugify to an empty string, so both fall back to the
+    // base id 'heading' and deduplicate cleanly to 'heading' and 'heading-1'.
     expect(headings[0].id).toBe('heading');
-    expect(headings[1].id).toBe('-1');
+    expect(headings[1].id).toBe('heading-1');
     expect(headings[0].id).not.toBe(headings[1].id);
   });
 });
