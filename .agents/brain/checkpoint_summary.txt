@@ -1,6 +1,6 @@
 [MENTAL ANCHOR - 2026-12-31]
 Project: Deep State of Mind (DSOM) For My AI Protocol
-Conversation Scope: Consolidated EOD for project 3257e9d6-782c-479e-ae9a-fa8d1b22b727 (active conversation ddb4effc inheriting 1273acae; zero other open or unmerged project conversations).
+Conversation Scope: Full 10-conversation EOD audit for project 3257e9d6-782c-479e-ae9a-fa8d1b22b727 (active ddb4effc inheriting 1273acae; 9 older idle threads audited against main; 2 minor historical carry-overs logged).
 Objective: 2026-12-31 Backlog Sprint, Markdownlint OKF Alignment, Harmonisation Phases 1-5, Codemode (Rule 33 / Entry Point 26) & /learn Persistence
 
 Active Phase: All planned upstream backlog items (#2-#9), Markdownlint config + 14 MD051 fixes, Harmonisation Phases 1-5, Armin Ronacher Codemode adoption (Rule 33, Entry Point 26, discover_tools + query_palace_structured in tools/mcp/server.py), and /learn all updates are committed and pushed on main (7f36a418 through f555be8e plus this EOD commit). AGENTS.md is 3,625 B (< 4 KB) and .agents/AGENTS.md is 13,329 B (< 16 KB), both strictly under Antigravity's 24,000 B cap. All 6 strict directories pass apply_okf_frontmatter.py --check --require-okf-v02, check_docs_links.py passes (0 dead links), validate-okf.sh passes, MD013=0, MD051=0, Jest passes 19/19, FastMCP passes 19/19, action_update_dsom passes 72/72, and full pytest passes 989 tests (7 pre-existing historical count/content pins, 0 regressions).
@@ -12,3 +12,4 @@ Next Steps for Next Agent (Next SOD):
 - Execute Phase 6 externally when cascading DSOM v11.0 / v0.2 to sibling repositories using tools/dsom-onboard.sh --local-source <path> and global dsom-downstream-hardening skill.
 - Decide on the 5 GitHub Dependabot moderate/low advisories on main and optional scheduled-automation replacement for retired Jules proactive digests (listed in state-antigravity.md).
 - Optionally clean the remaining 39 real duplicate-H1 MD025 findings in legacy HOWTO docs on a targeted diff-only PR.
+- Historical conversation carry-overs to decide: adopt/drop the 2026-04-09 STPA Doctrine draft (06ac1182) for docs/governance/AI-MASTER-PROTOCOL.md, and harden .github/workflows/openwiki-update.yml with persist-credentials: false (5c45dc98).
