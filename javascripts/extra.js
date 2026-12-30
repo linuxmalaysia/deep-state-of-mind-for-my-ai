@@ -105,10 +105,12 @@
       return;
     }
 
-    // Seed usedIds with existing element IDs on the document
+    // Seed usedIds with existing non-heading element IDs on the document
+    // so headings with pre-existing unique IDs keep their original ID.
+    const headingSet = new Set(headings);
     const usedIds = new Set();
     document.querySelectorAll('[id]').forEach((elem) => {
-      if (elem.id) {
+      if (!headingSet.has(elem) && elem.id) {
         usedIds.add(elem.id);
       }
     });

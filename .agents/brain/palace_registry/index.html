@@ -5188,7 +5188,7 @@
 <li>
 <p><strong>Room: <code>room_tooling</code></strong> <em>(NEW — Backfill 2026-04-08)</em>
   <em>Path:</em> <code>hall_facts/room_tooling/closet.md</code>
-  <em>Context:</em> Full toolchain evolution from <code>reanimate.sh</code> v1.4 (2026-01-08) to <code>palace-sync</code> v1.0 (2026-04-08).</p>
+  <em>Context:</em> Full toolchain evolution from <code>reanimate.sh</code> v1.4 (2026-01-08) to <code>palace-sync</code> v2.0 (2026-12-31), FastMCP, OpenWiki, Guardrails, and OKF verifiers.</p>
 </li>
 <li>
 <p><strong>Room: <code>room_council_governance</code></strong> <em>(NEW — 2026-12-13)</em>
@@ -5263,9 +5263,10 @@
 <hr />
 <h2 id="proposal-review-queue">📥 Proposal Review Queue</h2>
 <ul>
-<li>30 <code>palace_update_proposal_*.md</code> files exist (audited 2026-12-13): 28 still read <code>PENDING AI REVIEW</code> (2 of them partly ticked: <code>2026-04-08_2250</code>, <code>2026-07-17_0747</code>), 1 is <code>REVIEWED / COMPLETE</code> (<code>2026-08-02_0048</code>), and 1 is a hand-written record with no review status (<code>2026-11-06_0425</code>).</li>
-<li><code>palace-sync</code> v1.0 last produced a proposal on 2026-08-21. The 2026-11-06 proposal was written by hand.</li>
-<li><code>palace-sync</code> v1.0 routes <code>.agents/skills/</code>, <code>tests/</code>, <code>AGENTS.md</code>, and <code>.github/</code> commits to <code>room_uncategorised</code>, and targets <code>room_sovereign_fabric</code> instead of <code>room_sovereign_fabric_v9_8</code>.</li>
+<li><strong>Batch Reconciliation (2026-12-31):</strong> All 28 legacy pre-2026-08-21 <code>palace_update_proposal_*.md</code> files (<code>2026-04-08_1214</code> through <code>2026-08-21_2200</code>, excluding already-reviewed <code>2026-08-02_0048</code>) are formally reconciled and archived in this registry. Their historical milestones are captured in <code>walkthrough.md</code>, <code>CHANGELOG.md</code>, <code>HISTORY.md</code>, and the updated <code>wings/</code> closets. The raw proposal files stay unmodified on disk to preserve historical audit fidelity and pinned regression fixtures (<code>tests/test_okf_frontmatter_bom_reorder.py</code>).</li>
+<li><strong>Hand-Written Record (<code>2026-11-06_0425</code>):</strong> Retained as historical Council handover archive; distilled into <code>room_council_governance/closet.md</code> on <code>2026-12-13</code>.</li>
+<li><strong>Skipped Windows-Only Proposals (2026-12-31):</strong> Inspected <code>palace_update_proposal_2026-08-22_2315.md</code> (33 commits) and <code>palace_update_proposal_2026-08-23_0755.md</code> (11 commits) on the read-only Windows mirror (<code>/mnt/d/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/.agents/brain/</code>). All 44/44 commits are already merged in <code>main</code>; both files used <code>palace-sync.ps1</code> v1.0 (<code>topics:</code> before <code>description:</code>, &gt;70% <code>room_uncategorised</code>). Import skipped; their milestones are distilled into <code>room_dsom_protocol/closet.md</code> and <code>room_tooling/closet.md</code>.</li>
+<li><strong>Routing Upgrade (<code>palace-sync</code> v2.0, 2026-12-31):</strong> <code>tools/palace-sync.sh</code> and <code>tools/palace-sync.ps1</code> now emit full BOM-free OKF v0.2 frontmatter, route <code>*council*</code> to <code>room_council_governance</code>, target <code>room_sovereign_fabric_v9_8</code>, map <code>.agents/skills/</code>, <code>.agents/rules/</code>, <code>.agents/workflows/</code>, <code>AGENTS.md</code>, <code>START-HERE.md</code>, <code>llms.txt</code>, <code>templates/</code>, and <code>references/</code> to <code>room_dsom_protocol</code>, and map <code>tests/</code>, <code>scripts/</code>, <code>.github/</code>, and build configs to <code>room_tooling</code>.</li>
 </ul>
 <hr />
 <h2 id="retrieval-protocol-walking-the-palace">📜 Retrieval Protocol: "Walking the Palace"</h2>
@@ -5323,9 +5324,9 @@
 </tbody>
 </table>
 <hr />
-<p><em>Last Human Audit: 2026-04-08 | Last AI Reconciliation: 2026-12-13 (Google Antigravity) | Protocol Version: Palace v1.0 | Rooms: 9</em></p>
+<p><em>Last Human Audit: 2026-04-08 | Last AI Reconciliation: 2026-12-31 (Google Antigravity) | Protocol Version: Palace v2.0 | Rooms: 9</em></p>
 <hr />
-<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-13</em>
+<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31</em>
 <em>Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0</em></p>
 
 
