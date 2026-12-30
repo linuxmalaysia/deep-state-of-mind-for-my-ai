@@ -155,8 +155,8 @@ SKILL_OKF_COMPLIANCE_SNIPPETS = {
         "documents unless"
     ),
     "dsom-policy-adopter": (
-        "Run `uv run python tools/apply_okf_frontmatter.py docs/governance/` "
-        "to enforce strict OKF v0.1 YAML frontmatter schema compliance"
+        "Validate the new file via `tools/apply_okf_frontmatter.py` "
+        "(`validate_okf_v02_metadata()`) and `sh tools/validate-okf.sh`."
     ),
     "dsom-project-cloner": (
         "Execute `uv run python tools/apply_okf_frontmatter.py \"$TARGET_PATH\"`"
