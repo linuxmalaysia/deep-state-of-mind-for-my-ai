@@ -3,30 +3,33 @@
 # ==============================================================================
 # Protocol    : Deep State of Mind (DSOM) For My AI
 # Author      : Harisfazillah Jamel (LinuxMalaysia)
-# Timestamp   : 2026-07-12
+# Timestamp   : 2026-12-31
 # License     : GNU General Public License v3.0
 # Standard    : UK English | DBP-standard Bahasa Melayu Malaysia (Piawai)
 # ==============================================================================
 set -euo pipefail
 # ==============================================================================
-# 🏛️ DSOM Palace Sync Tool v1.0
+# 🏛️ DSOM Palace Sync Tool v2.0
 #
 # Author:  Harisfazillah Jamel (LinuxMalaysia)
 # Partner: Generated with assistance from Google Antigravity
 # License: GNU GPL v3.0 or later
 #
 # Description:
-#   Reads the git commit history and generates a Palace Update Proposal —
-#   a structured Markdown file mapping each commit to the relevant Palace Room.
+#   Reads the git commit history and generates an OKF v0.2 Palace Update
+#   Proposal mapping each commit to the relevant Palace Room.
 #   The AI then reviews this proposal and updates the corresponding closet.md files.
 #
 # Modes:
 #   Default (EOD Batch): Reads commits since the last sync marker.
 #   --backfill          : Reads the FULL git history from day zero.
+#   --since <ref>       : Reads commits since a specific Git revision or date.
+#   --output <path>     : Writes proposal to custom path without updating marker.
 #
 # Usage:
-#   bash tools/palace-sync.sh              # EOD batch sync
-#   bash tools/palace-sync.sh --backfill   # Full history backfill
+#   bash tools/palace-sync.sh                      # EOD batch sync
+#   bash tools/palace-sync.sh --backfill           # Full history backfill
+#   bash tools/palace-sync.sh --since HEAD~10      # Custom revision range
 # ==============================================================================
 
 # --- Colors ---
@@ -38,21 +41,34 @@ MAGENTA='\033[0;35m'
 DARKGRAY='\033[1;30m'
 NC='\033[0m'
 
-VERSION="v1.0"
+VERSION="v2.0"
 MODE="eod"
+SINCE_OVERRIDE=""
+OUTPUT_OVERRIDE=""
 
 # --- Parse arguments ---
-for arg in "$@"; do
-    case $arg in
+while [ $# -gt 0 ]; do
+    case "$1" in
         --backfill) MODE="backfill" ;;
+        --since)
+            shift
+            SINCE_OVERRIDE="${1:-}"
+            ;;
+        --output)
+            shift
+            OUTPUT_OVERRIDE="${1:-}"
+            ;;
         --help)
-            echo "Usage: bash tools/palace-sync.sh [--backfill]"
+            echo "Usage: bash tools/palace-sync.sh [--backfill] [--since <ref>] [--output <path>]"
             echo ""
-            echo "  (no args)    EOD Batch: sync commits since last run"
-            echo "  --backfill   Full scan: sync entire git history"
+            echo "  (no args)         EOD Batch: sync commits since last run"
+            echo "  --backfill        Full scan: sync entire git history"
+            echo "  --since <ref>     Scan commits in <ref>..HEAD (or --since=<date>)"
+            echo "  --output <path>   Write proposal to <path> and leave sync marker untouched"
             exit 0
             ;;
     esac
+    shift
 done
 
 # --- Setup ---
@@ -68,7 +84,8 @@ REGISTRY="$BRAIN_DIR/palace_registry.md"
 MARKER_FILE="$BRAIN_DIR/.palace-sync-marker"
 DATE_STAMP=$(date +"%Y-%m-%d")
 TIME_STAMP=$(date +"%Y-%m-%d_%H%M")
-PROPOSAL_FILE="$BRAIN_DIR/palace_update_proposal_${TIME_STAMP}.md"
+ISO_TIMESTAMP=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+PROPOSAL_FILE="${OUTPUT_OVERRIDE:-$BRAIN_DIR/palace_update_proposal_${TIME_STAMP}.md}"
 
 echo -e "${CYAN}======================================================================"
 echo -e "  🏛️ DSOM Palace Sync Tool — $VERSION"
@@ -82,9 +99,15 @@ echo ""
 map_path_to_room() {
     local filepath="$1"
 
-    # Ansible/Infrastructure
-    if echo "$filepath" | grep -qE "^(playbooks|inventory|roles|vault)/"; then
-        echo "wing_dsom_core|hall_events|room_sovereign_fabric"
+    # Council of High Intelligence governance, personas, emulator, and tests
+    if echo "$filepath" | grep -qiE "council"; then
+        echo "wing_dsom_core|hall_facts|room_council_governance"
+        return
+    fi
+
+    # Ansible/Infrastructure (aligned to room_sovereign_fabric_v9_8)
+    if echo "$filepath" | grep -qE "^(playbooks|inventory|roles|vault)/|^ansible\.cfg$"; then
+        echo "wing_dsom_core|hall_events|room_sovereign_fabric_v9_8"
         return
     fi
 
@@ -94,32 +117,20 @@ map_path_to_room() {
         return
     fi
 
-    # Tools
-    if echo "$filepath" | grep -qE "^tools/"; then
-        echo "wing_dsom_core|hall_facts|room_tooling"
-        return
-    fi
-
-    # Core documentation
-    if echo "$filepath" | grep -qE "^docs/AI-MASTER-PROTOCOL|^docs/OPERATIONAL"; then
-        echo "wing_dsom_core|hall_facts|room_dsom_protocol"
-        return
-    fi
-
     # Ledger files
     if echo "$filepath" | grep -qE "^(CHANGELOG|HISTORY)\.md$"; then
         echo "wing_dsom_core|hall_events|room_ledger"
         return
     fi
 
-    # Navigation/Summary
-    if echo "$filepath" | grep -qE "^(README|SUMMARY|mkdocs)"; then
-        echo "wing_dsom_core|hall_facts|room_dsom_protocol"
+    # Tooling, CI workflows, scripts, tests, and build/lint configs
+    if echo "$filepath" | grep -qE "^(tools|scripts|tests|\.github)/|^(package(-lock)?\.json|pyproject\.toml|uv\.lock|\.markdownlint\.json|\.readthedocs\.yaml|render\.yaml)$"; then
+        echo "wing_dsom_core|hall_facts|room_tooling"
         return
     fi
 
-    # General docs
-    if echo "$filepath" | grep -qE "^docs/"; then
+    # DSOM Protocol governance, skills, rules, workflows, gateways, templates, references, and docs
+    if echo "$filepath" | grep -qE "^(\.agents/(skills|rules|workflows|AGENTS\.md)|docs/|docs-source/|templates/|references/)|^(AGENTS|CLAUDE|README|SUMMARY|START-HERE|LEGAL-NOTICE|SECURITY)\.md$|^(llms\.txt|mkdocs\.yml|plugin\.json|mcp\.json|\.cursorrules)$"; then
         echo "wing_dsom_core|hall_facts|room_dsom_protocol"
         return
     fi
@@ -129,7 +140,17 @@ map_path_to_room() {
 }
 
 # --- Determine git log range ---
-if [ "$MODE" = "backfill" ]; then
+if [ -n "$SINCE_OVERRIDE" ]; then
+    if git -C "$REPO_ROOT" rev-parse --verify "${SINCE_OVERRIDE}^{commit}" >/dev/null 2>&1; then
+        echo -e "${YELLOW}🔍 Custom range: scanning commits since ${SINCE_OVERRIDE}...${NC}"
+        GIT_LOG_ARGS="${SINCE_OVERRIDE}..HEAD"
+        SINCE_LABEL="$SINCE_OVERRIDE"
+    else
+        echo -e "${YELLOW}🔍 Custom date range: scanning commits since ${SINCE_OVERRIDE}...${NC}"
+        GIT_LOG_ARGS="--since=${SINCE_OVERRIDE}"
+        SINCE_LABEL="$SINCE_OVERRIDE"
+    fi
+elif [ "$MODE" = "backfill" ]; then
     echo -e "${YELLOW}📚 Backfill mode: scanning FULL git history...${NC}"
     GIT_LOG_ARGS=""
     SINCE_LABEL="the beginning of the project"
@@ -173,6 +194,22 @@ CURRENT_HEAD=$(git -C "$REPO_ROOT" rev-parse HEAD)
 echo -e "${CYAN}📝 Building Palace Update Proposal...${NC}"
 
 {
+    echo "---"
+    echo "okf_version: 0.2"
+    echo "type: spatial_manifest"
+    echo "title: \"🏛️ Palace Update Proposal ($DATE_STAMP)\""
+    echo "timestamp: \"$ISO_TIMESTAMP\""
+    echo "description: \"Automated Palace room sync proposal generated during EOD ritual.\""
+    echo "topics: [\"dsom\", \"palace-sync\", \"spatial-memory\", \"proposal\", \"okf\"]"
+    echo "resource: \"/.agents/brain/$(basename "$PROPOSAL_FILE")\""
+    echo "sources: [{author: \"Harisfazillah Jamel (LinuxMalaysia)\", id: palace-registry, resource: \"/.agents/brain/palace_registry.md\", title: \"Palace Registry: Sovereign Retrieval Map\", type: architecture_concept, url: \"https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/.agents/brain/palace_registry.md\"}]"
+    echo "status: draft"
+    echo "generated: {by: \"tools/palace-sync.sh\", timestamp: \"$ISO_TIMESTAMP\"}"
+    echo "stale_after: \"$DATE_STAMP\""
+    echo "spec_version: \"0.2\""
+    echo "concept_id: palace_update_proposal_${TIME_STAMP//-/_}"
+    echo "verified: false"
+    echo "---"
     echo "# 🏛️ Palace Update Proposal"
     echo ""
     echo "> **Generated:** $TIME_STAMP  "
@@ -271,11 +308,17 @@ fi
     echo "- [ ] This proposal file committed to Git alongside closet updates"
     echo ""
     echo "---"
-    echo "*Generated by palace-sync.sh $VERSION | DSOM Protocol v6.1*"
+    echo "*Generated by palace-sync.sh $VERSION | DSOM Protocol v11.0*"
+    echo ""
+    echo "---"
+    echo "*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | $DATE_STAMP*"
+    echo "*Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*"
 } >> "$PROPOSAL_FILE"
 
 # --- Update sync marker ---
-echo "$CURRENT_HEAD" > "$MARKER_FILE"
+if [ -z "$OUTPUT_OVERRIDE" ]; then
+    echo "$CURRENT_HEAD" > "$MARKER_FILE"
+fi
 
 # --- Summary ---
 ROOM_COUNT=${#ROOM_COMMITS[@]}

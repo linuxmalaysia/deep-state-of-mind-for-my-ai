@@ -1,21 +1,29 @@
-﻿# Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-06-19
+﻿# Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31
 # Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0
 
 <#
 .SYNOPSIS
-    DSOM Palace Sync Tool v1.0 (PowerShell)
+    DSOM Palace Sync Tool v2.0 (PowerShell)
 
 .DESCRIPTION
-    Reads the git commit history and generates a Palace Update Proposal -
+    Reads the git commit history and generates an OKF v0.2 Palace Update Proposal -
     a structured Markdown file mapping each commit to the relevant Palace Room.
     The AI then reviews this proposal and updates the corresponding closet.md files.
 
     Modes:
       Default (EOD Batch): Reads commits since the last sync marker.
       -Backfill           : Reads the FULL git history from day zero.
+      -Since <ref>        : Reads commits since a specific Git revision or date.
+      -Output <path>      : Writes proposal to custom path without updating marker.
 
 .PARAMETER Backfill
     Switch to enable full history backfill mode.
+
+.PARAMETER Since
+    Optional Git revision or date passed to git log.
+
+.PARAMETER Output
+    Optional custom output path (leaves .palace-sync-marker untouched).
 
 .EXAMPLE
     .\tools\palace-sync.ps1              # EOD batch sync
@@ -24,17 +32,19 @@
 .NOTES
     Author:  Harisfazillah Jamel (LinuxMalaysia)
     Partner: Generated with assistance from Google Antigravity
-    Version: v1.0
+    Version: v2.0
     License: GNU GPL v3.0 or later
 #>
 
 [CmdletBinding()]
 param(
-    [switch]$Backfill
+    [switch]$Backfill,
+    [string]$Since = "",
+    [string]$Output = ""
 )
 
 $ErrorActionPreference = "Stop"
-$VERSION = "v1.0"
+$VERSION = "v2.0"
 $MODE = if ($Backfill) { "BACKFILL" } else { "EOD" }
 
 # --- Setup ---
@@ -53,7 +63,8 @@ $Registry      = Join-Path $BrainDir "palace_registry.md"
 $MarkerFile    = Join-Path $BrainDir ".palace-sync-marker"
 $DateStamp     = Get-Date -Format "yyyy-MM-dd"
 $TimeStamp     = Get-Date -Format "yyyy-MM-dd_HHmm"
-$ProposalFile  = Join-Path $BrainDir "palace_update_proposal_${TimeStamp}.md"
+$IsoTimestamp  = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+$ProposalFile  = if ($Output) { $Output } else { Join-Path $BrainDir "palace_update_proposal_${TimeStamp}.md" }
 
 Write-Host ""
 Write-Host "  ======================================================================" -ForegroundColor Cyan
@@ -67,25 +78,22 @@ Write-Host ""
 function Get-PalaceRoom {
     param([string]$FilePath)
 
-    if ($FilePath -match "^(playbooks|inventory|roles|vault)/") {
-        return @{ Wing="wing_dsom_core"; Hall="hall_events"; Room="room_sovereign_fabric" }
+    if ($FilePath -imatch "council") {
+        return @{ Wing="wing_dsom_core"; Hall="hall_facts"; Room="room_council_governance" }
+    }
+    if ($FilePath -match "^(playbooks|inventory|roles|vault)/|^ansible\.cfg$") {
+        return @{ Wing="wing_dsom_core"; Hall="hall_events"; Room="room_sovereign_fabric_v9_8" }
     }
     if ($FilePath -match "^\.agents/brain/") {
         return @{ Wing="wing_dsom_core"; Hall="hall_events"; Room="room_brain_artifacts" }
     }
-    if ($FilePath -match "^tools/") {
-        return @{ Wing="wing_dsom_core"; Hall="hall_facts"; Room="room_tooling" }
-    }
-    if ($FilePath -match "^docs/AI-MASTER-PROTOCOL|^docs/OPERATIONAL") {
-        return @{ Wing="wing_dsom_core"; Hall="hall_facts"; Room="room_dsom_protocol" }
-    }
     if ($FilePath -match "^(CHANGELOG|HISTORY)\.md$") {
         return @{ Wing="wing_dsom_core"; Hall="hall_events"; Room="room_ledger" }
     }
-    if ($FilePath -match "^(README|SUMMARY|mkdocs)") {
-        return @{ Wing="wing_dsom_core"; Hall="hall_facts"; Room="room_dsom_protocol" }
+    if ($FilePath -match "^(tools|scripts|tests|\.github)/|^(package(-lock)?\.json|pyproject\.toml|uv\.lock|\.markdownlint\.json|\.readthedocs\.yaml|render\.yaml)$") {
+        return @{ Wing="wing_dsom_core"; Hall="hall_facts"; Room="room_tooling" }
     }
-    if ($FilePath -match "^docs/") {
+    if ($FilePath -match "^(\.agents/(skills|rules|workflows|AGENTS\.md)|docs/|docs-source/|templates/|references/)|^(AGENTS|CLAUDE|README|SUMMARY|START-HERE|LEGAL-NOTICE|SECURITY)\.md$|^(llms\.txt|mkdocs\.yml|plugin\.json|mcp\.json|\.cursorrules)$") {
         return @{ Wing="wing_dsom_core"; Hall="hall_facts"; Room="room_dsom_protocol" }
     }
     return @{ Wing="wing_dsom_core"; Hall="hall_discoveries"; Room="room_uncategorised" }
@@ -95,7 +103,17 @@ function Get-PalaceRoom {
 $GitSinceArg = ""
 $SinceLabel  = ""
 
-if ($MODE -eq "BACKFILL") {
+if ($Since) {
+    $null = git -C $RepoRoot rev-parse --verify "$($Since)^{commit}" 2>$null
+    if ($LASTEXITCODE -eq 0) {
+        Write-Host "  🔍 Custom range: scanning commits since $Since..." -ForegroundColor Yellow
+        $GitSinceArg = "$($Since)..HEAD"
+    } else {
+        Write-Host "  🔍 Custom date range: scanning commits since $Since..." -ForegroundColor Yellow
+        $GitSinceArg = "--since=$Since"
+    }
+    $SinceLabel = $Since
+} elseif ($MODE -eq "BACKFILL") {
     Write-Host "  📚 Backfill mode: scanning FULL git history..." -ForegroundColor Yellow
     $SinceLabel = "the beginning of the project"
 } else {
@@ -141,21 +159,25 @@ $CurrentHead = (git -C $RepoRoot rev-parse HEAD).Trim()
 Write-Host "  📝 Building Palace Update Proposal..." -ForegroundColor Cyan
 
 # --- Build proposal header ---
+$ProposalName = Split-Path $ProposalFile -Leaf
 $ProposalLines = [System.Collections.Generic.List[string]]::new()
 $ProposalLines.Add("---")
 $ProposalLines.Add("okf_version: 0.2")
 $ProposalLines.Add("type: spatial_manifest")
 $ProposalLines.Add("title: `"🏛️ Palace Update Proposal ($DateStamp)`"")
-$ProposalLines.Add("timestamp: `"$DateStamp`"")
-$ProposalLines.Add("topics: [`"dsom`", `"palace-sync`", `"spatial-memory`", `"proposal`", `"okf`"]")
+$ProposalLines.Add("timestamp: `"$IsoTimestamp`"")
 $ProposalLines.Add("description: `"Automated Palace room sync proposal generated during EOD ritual.`"")
-$ProposalLines.Add("sources: [`".agents/brain/palace_registry.md`"]")
-$ProposalLines.Add("generated: `"tools/palace-sync.ps1`"")
-$ProposalLines.Add("verified: true")
-$ProposalLines.Add("status: `"pending`"")
+$ProposalLines.Add("topics: [`"dsom`", `"palace-sync`", `"spatial-memory`", `"proposal`", `"okf`"]")
+$ProposalLines.Add("resource: `"/.agents/brain/$ProposalName`"")
+$ProposalLines.Add("sources: [{author: `"Harisfazillah Jamel (LinuxMalaysia)`", id: palace-registry, resource: `"/.agents/brain/palace_registry.md`", title: `"Palace Registry: Sovereign Retrieval Map`", type: architecture_concept, url: `"https://github.com/linuxmalaysia/deep-state-of-mind-for-my-ai/blob/main/.agents/brain/palace_registry.md`"}]")
+$ProposalLines.Add("status: draft")
+$ProposalLines.Add("generated: {by: `"tools/palace-sync.ps1`", timestamp: `"$IsoTimestamp`"}")
 $ProposalLines.Add("stale_after: `"$DateStamp`"")
+$ProposalLines.Add("spec_version: `"0.2`"")
+$ConceptStamp = $TimeStamp -replace '-', '_'
+$ProposalLines.Add("concept_id: palace_update_proposal_${ConceptStamp}")
+$ProposalLines.Add("verified: false")
 $ProposalLines.Add("---")
-$ProposalLines.Add("")
 $ProposalLines.Add("# 🏛️ Palace Update Proposal")
 $ProposalLines.Add("")
 $ProposalLines.Add("> **Generated:** $TimeStamp  ")
@@ -257,14 +279,20 @@ $ProposalLines.Add("- [ ] ``palace_registry.md`` updated if new Rooms were creat
 $ProposalLines.Add("- [ ] This proposal file committed to Git alongside closet updates")
 $ProposalLines.Add("")
 $ProposalLines.Add("---")
-$ProposalLines.Add("*Generated by palace-sync.ps1 $VERSION | DSOM Protocol v6.1*")
+$ProposalLines.Add("*Generated by palace-sync.ps1 $VERSION | DSOM Protocol v11.0*")
+$ProposalLines.Add("")
+$ProposalLines.Add("---")
+$ProposalLines.Add("*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | $DateStamp*")
+$ProposalLines.Add("*Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*")
 
 # --- Write proposal file (BOM-less UTF-8) ---
 $Utf8NoBom = [System.Text.UTF8Encoding]::new($false)
-[System.IO.File]::WriteAllText($ProposalFile, ($ProposalLines -join "`n"), $Utf8NoBom)
+[System.IO.File]::WriteAllText($ProposalFile, (($ProposalLines -join "`n") + "`n"), $Utf8NoBom)
 
 # --- Update sync marker ---
-[System.IO.File]::WriteAllText($MarkerFile, $CurrentHead, $Utf8NoBom)
+if (-not $Output) {
+    [System.IO.File]::WriteAllText($MarkerFile, $CurrentHead, $Utf8NoBom)
+}
 
 # --- Summary ---
 Write-Host ""

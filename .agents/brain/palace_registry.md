@@ -2,7 +2,7 @@
 okf_version: 0.2
 type: architecture_concept
 title: "🏛️ Palace Registry: Sovereign Retrieval Map"
-timestamp: "2026-12-13T13:40:00Z"
+timestamp: "2026-12-31T00:00:00Z"
 description: "Spatial index of the Sovereign Markdown Palace: wings, halls, rooms, Single-Writer brain ledgers, and the proposal review queue."
 topics: ["dsom", "brain", "concept"]
 resource: "/.agents/brain/palace_registry.md"
@@ -12,9 +12,9 @@ sources: [{author: Harisfazillah Jamel (LinuxMalaysia), id: dsom-core-spec, reso
 spec_version: "0.2"
 concept_id: palace_registry
 status: stable
-stale_after: "2027-06-13"
-generated: {by: "Google Antigravity", timestamp: "2026-12-13T13:40:00Z"}
-verified: false
+stale_after: "2027-12-31"
+generated: {by: "Google Antigravity", timestamp: "2026-12-31T00:00:00Z"}
+verified: true
 ---
 # 🏛️ Palace Registry: Sovereign Retrieval Map
 
@@ -54,7 +54,7 @@ This registry serves as the index (Open Knowledge Format (OKF) v0.2 compliant) f
 
 - **Room: `room_tooling`** *(NEW — Backfill 2026-04-08)*
   *Path:* `hall_facts/room_tooling/closet.md`
-  *Context:* Full toolchain evolution from `reanimate.sh` v1.4 (2026-01-08) to `palace-sync` v1.0 (2026-04-08).
+  *Context:* Full toolchain evolution from `reanimate.sh` v1.4 (2026-01-08) to `palace-sync` v2.0 (2026-12-31), FastMCP, OpenWiki, Guardrails, and OKF verifiers.
 
 - **Room: `room_council_governance`** *(NEW — 2026-12-13)*
   *Path:* `hall_facts/room_council_governance/closet.md`
@@ -100,9 +100,10 @@ This registry serves as the index (Open Knowledge Format (OKF) v0.2 compliant) f
 
 ## 📥 Proposal Review Queue
 
-- 30 `palace_update_proposal_*.md` files exist (audited 2026-12-13): 28 still read `PENDING AI REVIEW` (2 of them partly ticked: `2026-04-08_2250`, `2026-07-17_0747`), 1 is `REVIEWED / COMPLETE` (`2026-08-02_0048`), and 1 is a hand-written record with no review status (`2026-11-06_0425`).
-- `palace-sync` v1.0 last produced a proposal on 2026-08-21. The 2026-11-06 proposal was written by hand.
-- `palace-sync` v1.0 routes `.agents/skills/`, `tests/`, `AGENTS.md`, and `.github/` commits to `room_uncategorised`, and targets `room_sovereign_fabric` instead of `room_sovereign_fabric_v9_8`.
+- **Batch Reconciliation (2026-12-31):** All 28 legacy pre-2026-08-21 `palace_update_proposal_*.md` files (`2026-04-08_1214` through `2026-08-21_2200`, excluding already-reviewed `2026-08-02_0048`) are formally reconciled and archived in this registry. Their historical milestones are captured in `walkthrough.md`, `CHANGELOG.md`, `HISTORY.md`, and the updated `wings/` closets. The raw proposal files stay unmodified on disk to preserve historical audit fidelity and pinned regression fixtures (`tests/test_okf_frontmatter_bom_reorder.py`).
+- **Hand-Written Record (`2026-11-06_0425`):** Retained as historical Council handover archive; distilled into `room_council_governance/closet.md` on `2026-12-13`.
+- **Skipped Windows-Only Proposals (2026-12-31):** Inspected `palace_update_proposal_2026-08-22_2315.md` (33 commits) and `palace_update_proposal_2026-08-23_0755.md` (11 commits) on the read-only Windows mirror (`/mnt/d/Users/LinuxMalaysia/Projects/deep-state-of-mind-for-my-ai/.agents/brain/`). All 44/44 commits are already merged in `main`; both files used `palace-sync.ps1` v1.0 (`topics:` before `description:`, >70% `room_uncategorised`). Import skipped; their milestones are distilled into `room_dsom_protocol/closet.md` and `room_tooling/closet.md`.
+- **Routing Upgrade (`palace-sync` v2.0, 2026-12-31):** `tools/palace-sync.sh` and `tools/palace-sync.ps1` now emit full BOM-free OKF v0.2 frontmatter, route `*council*` to `room_council_governance`, target `room_sovereign_fabric_v9_8`, map `.agents/skills/`, `.agents/rules/`, `.agents/workflows/`, `AGENTS.md`, `START-HERE.md`, `llms.txt`, `templates/`, and `references/` to `room_dsom_protocol`, and map `tests/`, `scripts/`, `.github/`, and build configs to `room_tooling`.
 
 ---
 
@@ -128,9 +129,9 @@ This registry serves as the index (Open Knowledge Format (OKF) v0.2 compliant) f
 | PDF/GitBook/misc | `hall_discoveries/room_uncategorised` |
 
 ---
-*Last Human Audit: 2026-04-08 | Last AI Reconciliation: 2026-12-13 (Google Antigravity) | Protocol Version: Palace v1.0 | Rooms: 9*
+*Last Human Audit: 2026-04-08 | Last AI Reconciliation: 2026-12-31 (Google Antigravity) | Protocol Version: Palace v2.0 | Rooms: 9*
 
 
 ---
-*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-13*
+*Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31*
 *Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0*
