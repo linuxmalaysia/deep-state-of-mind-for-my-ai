@@ -33,7 +33,7 @@ verified: true
 ## Mechanical Boot Sequence
 
 1. **Genesis Read:** [`.agents/AGENTS.md`](.agents/AGENTS.md) (33 laws, Cognitive Twin persona, CLI auth, DTS 0.1 output standard).
-2. **Memory Restoration:** `.agents/brain/` (`state-antigravity.md`, `task.md`, `walkthrough.md`, `palace_registry.md`, `active_context_manifest.md`). Exclude `jules_pr_history.md` from boot reads.
+2. **Memory Restoration:** `.agents/brain/` (`low_tier_llm_onboarding_brief.md` first for fast/smaller models, then `state-antigravity.md`, `task.md`, `walkthrough.md`, `palace_registry.md`, `active_context_manifest.md`). Exclude `jules_pr_history.md` from boot reads.
 3. **Master Onboarding Map:** [`START-HERE.md`](START-HERE.md) (26 entry points and Diátaxis compass).
 
 ## Core Principles

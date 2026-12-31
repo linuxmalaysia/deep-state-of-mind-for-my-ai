@@ -70,8 +70,9 @@ stale_after: "2027-10-19"
 
 ### 1. Mechanical Boot Sequence
 1. Read `.agents/AGENTS.md` (laws and persona).
-2. Read `.agents/brain/` (`state-antigravity.md`, `task.md`, `walkthrough.md`, `palace_registry.md`, `active_context_manifest.md`).
-3. Read `START-HERE.md` (global topology).
+2. Read `.agents/brain/low_tier_llm_onboarding_brief.md` first when running a smaller or lower-tier LLM (compact anti-drift brief covering all project conversations, top 12 traps, and exact gate commands).
+3. Read `.agents/brain/` (`state-antigravity.md`, `task.md`, `walkthrough.md`, `palace_registry.md`, `active_context_manifest.md`).
+4. Read `START-HERE.md` (global topology).
 
 ### 2. 5-Step Knowledge-First Discovery Flow
 1. Search OKF `topics:` / `description:` in `.agents/brain/` and `docs/`.

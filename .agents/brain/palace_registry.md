@@ -25,6 +25,7 @@ This registry serves as the index (Open Knowledge Format (OKF) v0.2 compliant) f
 ## 🏗️ Wings & Halls
 
 ### 1. `wing_dsom_core`
+
 **The architectural and philosophical engine of the framework.**
 
 | Hall | Content Type | Status |
@@ -90,6 +91,7 @@ This registry serves as the index (Open Knowledge Format (OKF) v0.2 compliant) f
 
 | Ledger | Writer | Status |
 | :--- | :--- | :--- |
+| `low_tier_llm_onboarding_brief.md` | Google Antigravity (frontier sync) | ACTIVE (compact anti-drift brief for lower-tier LLMs) |
 | `task.md`, `walkthrough.md` | Human lead session | ACTIVE |
 | `state-antigravity.md` | Google Antigravity | ACTIVE (created 2026-12-13) |
 | `state-openhand.md`, `task-openhand.md`, `walkthrough-openhand.md` | OpenHands | ABSENT (create only when OpenHands joins) |
@@ -130,7 +132,6 @@ This registry serves as the index (Open Knowledge Format (OKF) v0.2 compliant) f
 
 ---
 *Last Human Audit: 2026-04-08 | Last AI Reconciliation: 2026-12-31 (Google Antigravity) | Protocol Version: Palace v2.0 | Rooms: 9*
-
 
 ---
 *Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31*
