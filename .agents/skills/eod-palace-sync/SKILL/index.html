@@ -5165,31 +5165,25 @@
 <p>Use this skill when the user declares "End of Day" (EOD), "Save memory", or requests to update the palace and hibernate the agent.</p>
 <h2 id="instructions">Instructions</h2>
 <ol>
-<li><strong>Walkthrough Update:</strong> Append the day's major accomplishments, tested commands, and E2E results to <code>.agents/brain/walkthrough.md</code>.</li>
-<li><strong>Anchor Creation:</strong> Update <code>.agents/brain/checkpoint_summary.txt</code> with a clear, concise "[MENTAL ANCHOR]" for the next agent to resume from.</li>
-<li><strong>Palace Sync:</strong> Update any modified architectural rules inside the specific <code>closet.md</code> spatial rooms.</li>
-<li><strong>Memory Dump Generation:</strong> Compile a comprehensive checkpoint summary documenting project details, instructions, frameworks, and active phases.</li>
-<li>Save this summary directly to <code>.agents/brain/checkpoint_summary.txt</code>.</li>
-<li>Ensure <code>HISTORY.md</code>, <code>CHANGELOG.md</code>, <code>README.md</code>, and <code>.agents/brain/task.md</code> are up to date.</li>
-<li>Instruct the user to execute the final git commit and push via the EOD script:
-   <div class="highlight"><pre><span></span><code><span class="c"># On Windows</span>
-<span class="p">.\</span><span class="n">tools</span><span class="p">\</span><span class="n">eod-palace</span><span class="p">.</span><span class="n">ps1</span>
-</code></pre></div>
-   <div class="highlight"><pre><span></span><code><span class="c1"># On Linux/macOS</span>
-bash<span class="w"> </span>tools/eod-palace.sh
-</code></pre></div></li>
-<li>Confirm to the user that state has been fully externalized and archived.</li>
+<li><strong>Project-Scoped Multi-Conversation Audit (Rule 119):</strong> When closing the day across project conversations, query <code>ListConversations</code> filtered strictly by the active <code>projectId</code> (never inspect unrelated projects). Check every unarchived sibling thread's artifacts and transcripts against <code>main</code> even when <code>RUN_STATUS_IDLE</code>, and log unmerged carry-overs in <code>.agents/brain/hibernation-notes-YYYY-MM-DD.txt</code>.</li>
+<li><strong>Walkthrough &amp; Ledger Sync (Rule 32):</strong> Append dated accomplishments, tested commands, and E2E results to <code>.agents/brain/walkthrough.md</code> (preserving <code># DSOM Native MCP Architecture Complete</code>), update <code>.agents/brain/state-antigravity.md</code> (Antigravity's single-writer ledger), and update <code>.agents/brain/task.md</code> (keeping completed <code>[x]</code> entries and footer date <code>&gt;= timestamp</code>).</li>
+<li><strong>Anchor &amp; Low-Tier Brief Refresh:</strong> Update <code>.agents/brain/checkpoint_summary.txt</code> with a concise <code>[MENTAL ANCHOR]</code>. When major rules, traps, or gates change, refresh <code>.agents/brain/low_tier_llm_onboarding_brief.md</code> while keeping it strictly <code>&lt; 4,000</code> <code>cl100k_base</code> tokens and <code>0</code> <code>markdownlint</code> errors.</li>
+<li><strong>Palace &amp; Triple-Ledger Sync:</strong> Update affected <code>closet.md</code> rooms (OKF v0.2) and check <code>README.md</code>, <code>CHANGELOG.md</code>, and <code>HISTORY.md</code> (Rule 8) match completed milestones.</li>
+<li><strong>Pre-Push Gates &amp; Defensive GitOps (Rules 4, 7, 24):</strong> Run <code>sh tools/validate-okf.sh</code> and <code>npx --no-install markdownlint</code> on changed <code>.md</code> files. Export <code>GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never</code>, stage files explicitly (never <code>git add .</code>), commit atomically, rebase on <code>origin/main</code>, and push — or run <code>bash tools/eod-palace.sh</code> (Linux/WSL2) or <code>.\tools\eod-palace.ps1</code> (Windows).</li>
+<li><strong>Optional Non-Destructive Archiving:</strong> After pushing, report any older idle conversations in the same <code>projectId</code> and offer to archive them (<code>UpdateConversation</code> with <code>archived: true</code>, never delete, excluding the active thread) only after explicit user confirmation.</li>
 </ol>
 <h2 id="architecture-implementation">Architecture &amp; Implementation</h2>
-<p>If <code>tools/eod-palace.ps1</code> or <code>tools/eod-palace.sh</code> are missing, agents must reconstruct them with the following logic:
-1. <strong>Validation:</strong> Check that <code>.agents/brain/task.md</code> has completed tasks (<code>[x]</code>), and <code>.agents/brain/walkthrough.md</code> contains today's <code>yyyy-MM-dd</code> anchor.
-2. <strong>Summary Verification:</strong> Check that <code>.agents/brain/checkpoint_summary.txt</code> exists. If it does not, output a massive terminal warning instructing the user to prompt the AI to generate it.
-3. <strong>Palace Sync:</strong> Run <code>.\tools\palace-sync.ps1</code> to generate any update proposals.
-4. <strong>Staging:</strong> <code>git add</code> the core artifacts: <code>task.md</code>, <code>walkthrough.md</code>, <code>palace_registry.md</code>, <code>checkpoint_summary.txt</code>, and <code>implementation_plan.md</code>.
-5. <strong>Commit &amp; Push:</strong> Execute <code>git commit -m "eod: &lt;contents of checkpoint_summary&gt;"</code> and <code>git push origin main</code>.
-<em>(Note: On Linux/macOS, <code>eod-palace.sh</code> simply wraps <code>ansible-playbook playbooks/dsom/eod-palace.yml</code> with <code>ANSIBLE_NOCOWS=1</code>)</em></p>
+<p>If <code>tools/eod-palace.ps1</code> or <code>tools/eod-palace.sh</code> are missing, agents must reconstruct them with the following logic:</p>
+<ol>
+<li><strong>Validation:</strong> Check that <code>.agents/brain/task.md</code> has completed tasks (<code>[x]</code>), and <code>.agents/brain/walkthrough.md</code> contains today's <code>yyyy-MM-dd</code> anchor.</li>
+<li><strong>Summary Verification:</strong> Check that <code>.agents/brain/checkpoint_summary.txt</code> exists. If it does not, output a massive terminal warning instructing the user to prompt the AI to generate it.</li>
+<li><strong>Palace Sync:</strong> Run <code>.\tools\palace-sync.ps1</code> to generate any update proposals.</li>
+<li><strong>Staging:</strong> <code>git add</code> the core artifacts: <code>task.md</code>, <code>walkthrough.md</code>, <code>palace_registry.md</code>, <code>checkpoint_summary.txt</code>, and <code>implementation_plan.md</code>.</li>
+<li><strong>Commit &amp; Push:</strong> Execute <code>git commit -m "eod: &lt;contents of checkpoint_summary&gt;"</code> and <code>git push origin main</code>.</li>
+</ol>
+<p><em>(Note: On Linux/macOS, <code>eod-palace.sh</code> wraps <code>ansible-playbook playbooks/dsom/eod-palace.yml</code> with <code>ANSIBLE_NOCOWS=1</code>.)</em></p>
 <hr />
-<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-06-19</em>
+<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31</em>
 <em>Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0</em></p>
 
 

@@ -5036,7 +5036,7 @@
 <li><strong>Mirrored doc parity:</strong> When editing <code>docs/OKF-ADOPTION-GUIDE.md</code>, apply the exact same body edit to <code>references/OKF-ADOPTION-GUIDE.md</code>.</li>
 <li><strong>Rule 14 omni-doc sync:</strong> Register every new Diátaxis or governance doc in <code>SUMMARY.md</code>, <code>docs/SUMMARY.md</code>, <code>mkdocs.yml</code>, <code>START-HERE.md</code>, its quadrant <code>index.md</code>, and <code>llms.txt</code>.</li>
 <li><strong>Rule 13 footer date:</strong> Refresh the <code>YYYY-MM-DD</code> signature date on every edited Markdown file.</li>
-<li><strong>Rule 23 rule byte caps:</strong> Check <code>wc -c AGENTS.md .agents/AGENTS.md</code> and keep <code>AGENTS.md &lt;= 4,000 B</code> and <code>.agents/AGENTS.md &lt;= 16,000 B</code>.</li>
+<li><strong>Rule 23 byte caps &amp; <code>&lt; 4,000</code>-token gates:</strong> Check <code>wc -c AGENTS.md .agents/AGENTS.md</code> (<code>AGENTS.md &lt;= 4,000 B</code>, <code>.agents/AGENTS.md &lt;= 16,000 B</code>), keep <code>.agents/brain/low_tier_llm_onboarding_brief.md</code> strictly <code>&lt; 4,000</code> <code>cl100k_base</code> tokens, and keep every <code>.agents/skills/*/SKILL.md</code> <code>&lt; 4,000</code> tokens (Rule 19).</li>
 <li><strong>Directory-only <code>--check</code> invariant:</strong> Always pass a directory (never a single file) to <code>tools/apply_okf_frontmatter.py --check --require-okf-v02</code> and confirm the reported file count is <code>&gt; 0</code>. Passing a single file walks zero entries and prints a false pass (<code>0 Markdown file(s) conform</code>).</li>
 <li><strong>Nested Palace closet link depth:</strong> Links inside <code>.agents/brain/wings/wing_dsom_core/&lt;hall&gt;/&lt;room&gt;/closet.md</code> require <code>../../../../</code> for <code>.agents/brain/</code> and <code>../../../../../../</code> for repo root. Check every relative link resolves on disk.</li>
 <li><strong>Post-rebase hash alignment:</strong> Rebase and push code commits before writing short commit hashes into <code>.agents/brain/</code> ledgers, or re-align any hash rewritten by <code>git pull --rebase</code>.</li>
@@ -5048,6 +5048,7 @@
 <li><code>npx --no-install markdownlint &lt;new_and_edited_md_files&gt;</code> (zero errors, zero <code>MD051</code> repo-wide)</li>
 <li><code>npm run test:js</code> (<code>19/19</code>)</li>
 <li><code>uv run --with pytest --with pyyaml --with tiktoken --with fastmcp --with pydantic --with requests python -m pytest -q --tb=no -p no:cacheprovider tests/</code></li>
+<li><code>for p in .agents/skills/ .agents/brain/low_tier_llm_onboarding_brief.md; do uv run --with tiktoken .agents/skills/dsom-token-calculator/scripts/calculate-tokens.py "$p"; done</code> (one path per call, since <code>calculate-tokens.py</code> reads <code>sys.argv[1]</code> only; <code>0</code> <code>[BLOCKED]</code>)</li>
 </ul>
 </li>
 </ol>

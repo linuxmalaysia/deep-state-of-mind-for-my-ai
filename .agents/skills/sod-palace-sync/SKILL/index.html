@@ -5165,28 +5165,24 @@
 <p>Use this skill when the user declares "Start of Day" (SOD), "Wake up", "Reanimate", or initiates a new working session.</p>
 <h2 id="instructions">Instructions</h2>
 <ol>
-<li><strong>Context Loading:</strong> Immediately read <code>.agents/brain/palace_registry.md</code> to map the workspace.</li>
-<li><strong>Anchor Retrieval:</strong> Read <code>.agents/brain/checkpoint_summary.txt</code> to find the latest "[MENTAL ANCHOR]" left by the previous session.</li>
-<li><strong>Task Initialization:</strong> Create or update <code>.agents/brain/task.md</code> outlining the immediate objectives based on the Mental Anchor.</li>
-<li><strong>Environment Check:</strong> Ensure the daily mechanical scripts have been run by the user or run them if appropriate:
-   <div class="highlight"><pre><span></span><code><span class="c"># On Windows</span>
-<span class="p">.\</span><span class="n">tools</span><span class="p">\</span><span class="n">sod-palace</span><span class="p">.</span><span class="n">ps1</span>
-</code></pre></div>
-   <div class="highlight"><pre><span></span><code><span class="c1"># On Linux/macOS</span>
-bash<span class="w"> </span>tools/sod-palace.sh
-</code></pre></div></li>
-<li>Acknowledge your Reanimation and state: "Sovereign State Synchronised. Awaiting instructions."</li>
+<li><strong>Low-Tier Fast-Boot (First on Smaller Models):</strong> Read <code>.agents/brain/low_tier_llm_onboarding_brief.md</code> first when running on smaller or faster models so anti-drift traps and exact verification commands load in a single <code>&lt; 4,000</code>-token read.</li>
+<li><strong>Spatial Memory &amp; Anchor Retrieval (Rule 32):</strong> Read <code>.agents/brain/state-antigravity.md</code>, <code>.agents/brain/checkpoint_summary.txt</code>, the latest <code>.agents/brain/hibernation-notes-*.txt</code> (if present), and <code>.agents/brain/palace_registry.md</code>. Exclude <code>.agents/brain/jules_pr_history.md</code> from boot reads.</li>
+<li><strong>Task &amp; Repo Check (Rule 24):</strong> Review <code>.agents/brain/task.md</code> (read-only unless authorised by the user), export <code>GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never</code>, and check <code>git status -sb &amp;&amp; git log --oneline -n 5</code>.</li>
+<li><strong>Daily Mechanical Ritual (Optional):</strong> Run <code>bash tools/sod-palace.sh</code> (Linux/WSL2) or <code>.\tools\sod-palace.ps1</code> (Windows) when a full pre-flight sync is requested.</li>
+<li><strong>Confirm Reanimation:</strong> State: "Sovereign State Synchronised. Awaiting instructions."</li>
 </ol>
 <h2 id="architecture-implementation">Architecture &amp; Implementation</h2>
-<p>If <code>tools/sod-palace.ps1</code> or <code>tools/sod-palace.sh</code> are missing, agents must reconstruct them with the following logic:
-1. <strong>Git Pull:</strong> Perform a <code>git pull --rebase origin main</code> to sync local state.
-2. <strong>Pre-flight Audit:</strong> Execute <code>.tools/audit-pre-flight.ps1</code> (or the equivalent Linux checks).
-3. <strong>Registry Check:</strong> Verify that <code>.agents/brain/palace_registry.md</code> exists.
-4. <strong>Reanimation Manifest:</strong> Execute <code>.\tools\reanimate.ps1</code> to bundle the workspace context into a timestamped <code>sod_manifest_&lt;date&gt;.txt</code> file.
-5. <strong>Prompt User:</strong> Instruct the human to upload the newly generated manifest and initialize the AI via the DSOM protocol.
-<em>(Note: On Linux/macOS, <code>sod-palace.sh</code> simply wraps <code>ansible-playbook playbooks/dsom/sod-palace.yml</code> with <code>ANSIBLE_NOCOWS=1</code>)</em></p>
+<p>If <code>tools/sod-palace.ps1</code> or <code>tools/sod-palace.sh</code> are missing, agents must reconstruct them with the following logic:</p>
+<ol>
+<li><strong>Git Pull:</strong> Perform a <code>git pull --rebase origin main</code> to sync local state.</li>
+<li><strong>Pre-flight Audit:</strong> Execute <code>tools/audit-pre-flight.ps1</code> (or the equivalent Linux checks).</li>
+<li><strong>Registry Check:</strong> Check that <code>.agents/brain/palace_registry.md</code> exists.</li>
+<li><strong>Reanimation Manifest:</strong> Execute <code>.\tools\reanimate.ps1</code> to bundle the workspace context into a timestamped <code>sod_manifest_&lt;date&gt;.txt</code> file.</li>
+<li><strong>Prompt User:</strong> Instruct the human to upload the newly generated manifest and initialise the AI via the DSOM protocol.</li>
+</ol>
+<p><em>(Note: On Linux/macOS, <code>sod-palace.sh</code> wraps <code>ansible-playbook playbooks/dsom/sod-palace.yml</code> with <code>ANSIBLE_NOCOWS=1</code>.)</em></p>
 <hr />
-<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-06-19</em>
+<p><em>Deep State of Mind (DSOM) For My AI Protocol | Harisfazillah Jamel (LinuxMalaysia) | 2026-12-31</em>
 <em>Standard: UK English | DBP-standard Bahasa Melayu Malaysia (Piawai) | GNU General Public License v3.0</em></p>
 
 
